@@ -403,3 +403,18 @@ It deletes the tape whatever fails. Its five tests carry the exact keys
 `judges/required-P1-cloud.json` names. Before migration 003 is applied to production, the
 three listing tests are expected to fail: 001's broad read policies list those rows.
 `ops/mission/contract.md` changes by this appended section.
+
+### A18 · 2026-12-10 · CI's verify job stays on Ubuntu 24.04
+
+GitHub's `ubuntu-latest` runner image moved from Ubuntu 24.04 to 26.04. The last green verify
+run (16 Nov) ran on image ubuntu-24.04. The run at `5e05b61` (10 Dec) ran on ubuntu-26.04 and
+failed at "Install Chromium", before any judge ran: Playwright 1.58.2 reports "Playwright does
+not support chromium on ubuntu26.04-x64". No product or judge change caused it, and every PR
+and push to main fails the same way.
+
+`.github/workflows/ci.yml` now names `runs-on: ubuntu-24.04` for the verify job, with a comment
+saying why. Nothing else in it changes: the same steps, the same Playwright version and
+projects, the same judges, so verify runs exactly what it ran before. `mission-guard.yml` stays
+on `ubuntu-latest`, since it runs only git and Python. Moving verify to 26.04 waits for a
+Playwright upgrade that supports it, which is its own change. `ops/mission/contract.md` changes
+by this appended section.
