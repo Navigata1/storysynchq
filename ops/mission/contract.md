@@ -384,3 +384,37 @@ tests for it, which pin:
 - for a kept tape, the reason.
 
 No existing assertion changes. `ops/mission/contract.md` changes by this appended section.
+
+### A17 · 2026-11-08 · P1: C3b and C4's judge is written
+
+P1's judge `tests/a2-cloud.spec.ts` (judges/order.json) is new. It is the first registered
+change on a branch that holds no `src/` change, so it precedes any `src/` change it may share a
+PR with (S1b K40). It is collected only under `cloud_e2e.sh` (A2_CLOUD_E2E=1 with production's
+public URL and anon key). It also needs a grown-up test account the operator provides,
+A2_CLOUD_EMAIL and A2_CLOUD_PASSWORD, and fails without one rather than pass on nothing.
+
+It publishes one public test tape as that account: a storybook row, its 128-bit link
+(`shareLinkRow`) and a page_media row. It then pins three things:
+- C3b: anonymous listing of storybooks, shared_links and page_media returns none of it;
+- C4: the link opens the tape in a fresh browser context with no account;
+- once the tape is deleted, the same link opens nothing.
+
+It deletes the tape whatever fails. Its five tests carry the exact keys
+`judges/required-P1-cloud.json` names. Before migration 003 is applied to production, the
+three listing tests are expected to fail: 001's broad read policies list those rows.
+`ops/mission/contract.md` changes by this appended section.
+
+### A18 · 2026-12-10 · CI's verify job stays on Ubuntu 24.04
+
+GitHub's `ubuntu-latest` runner image moved from Ubuntu 24.04 to 26.04. The last green verify
+run (16 Nov) ran on image ubuntu-24.04. The run at `5e05b61` (10 Dec) ran on ubuntu-26.04 and
+failed at "Install Chromium", before any judge ran: Playwright 1.58.2 reports "Playwright does
+not support chromium on ubuntu26.04-x64". No product or judge change caused it, and every PR
+and push to main fails the same way.
+
+`.github/workflows/ci.yml` now names `runs-on: ubuntu-24.04` for the verify job, with a comment
+saying why. Nothing else in it changes: the same steps, the same Playwright version and
+projects, the same judges, so verify runs exactly what it ran before. `mission-guard.yml` stays
+on `ubuntu-latest`, since it runs only git and Python. Moving verify to 26.04 waits for a
+Playwright upgrade that supports it, which is its own change. `ops/mission/contract.md` changes
+by this appended section.
