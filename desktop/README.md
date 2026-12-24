@@ -11,16 +11,18 @@ This is a working test build, not a release. Nobody has signed it, and no person
 
 ```sh
 cd desktop/linux
-makepkg -si
+makepkg -sir   # r: take the build tools away again afterwards
 ```
 
 That installs `storysync`, its icon, its place in the launcher and the `.storysync` file type, and
-brings four GStreamer sound plugins (about 31 MB) that a new Omarchy does not have.
+brings four GStreamer sound plugins that a new Omarchy does not have (10 MB to download, 32 MB on
+disk).
 `pacman -R storysync` takes the app away again.
 
 From a terminal, open a tape with `storysync my-story.storysync` or `gio open my-story.storysync`.
-`xdg-open` takes the file for a plain zip and opens something else. On an NVIDIA card WebKitGTK can
-crash at startup with "Error 71"; try `__NV_DISABLE_EXPLICIT_SYNC=1 storysync`.
+`xdg-open` takes the file for a plain zip and opens something else. On an NVIDIA card,
+WebKitGTK before 2.54.2 crashed at startup with "Error 71". Nobody has checked the fix with this app;
+if it still crashes, try `__NV_DISABLE_EXPLICIT_SYNC=1 storysync`.
 
 ## Windows, macOS and other Linux
 
@@ -75,7 +77,7 @@ in every browser. It waits for pull request #13, which rewrites the same line.
   `navigator.serviceWorker`: the app already has every page.
 - **macOS 26.** Its AAC encoder hands back a whole MPEG-4 descriptor where two bytes belong, and the
   published voice cannot be decoded, even by the same Mac. The test caught it on 24 December 2026.
-  `src-tauri/src/mac-sound.js` drops the descriptor. This is the fault pull request #13 fixes for
+  `src-tauri/src/mac-sound.js` drops the descriptor, and the test now passes. This is the fault pull request #13 fixes for
   Safari. macOS 15 has no AAC encoder, so it publishes its own recording and is not affected.
 - **Any Linux without a named Downloads folder.** Saved tapes went astray. The shell falls back to
   `~/Downloads` and makes it.

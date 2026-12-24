@@ -47,7 +47,7 @@ addEventListener("load", async () => {
     let bytes = 0, description;
     // The engine's own encoder, under any repair the shell has put over it.
     const over = Object.getPrototypeOf(AudioEncoder);
-    const encoder = new (over === Function.prototype ? AudioEncoder : over)({
+    const encoder = new (over.prototype?.configure ? over : AudioEncoder)({
       output: (chunk, meta) => {
         bytes += chunk.byteLength;
         const d = meta?.decoderConfig?.description;

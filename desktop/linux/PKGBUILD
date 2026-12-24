@@ -1,5 +1,5 @@
 # StorySync for Arch and Omarchy, built from the checkout this file sits in:
-#   cd desktop/linux && makepkg -si
+#   cd desktop/linux && makepkg -sir
 # A release version for the AUR would take a tagged source instead (see ../README.md).
 pkgname=storysync
 pkgver=0.1.0
