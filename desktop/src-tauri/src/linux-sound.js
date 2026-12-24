@@ -2,11 +2,11 @@
 //
 // 1. Fed by the microphone directly, MediaRecorder writes an empty file. Fed the same sound by way
 //    of the audio graph, it works. So the app gets the microphone through the graph.
-const media = navigator.mediaDevices;
-const open = media?.getUserMedia.bind(media);
+//    The change goes on the prototype: WebKit may hand out a new mediaDevices object later.
+const open = window.MediaDevices?.prototype.getUserMedia;
 if (open) {
-  media.getUserMedia = async (wanted) => {
-    const microphone = await open(wanted);
+  MediaDevices.prototype.getUserMedia = async function (wanted) {
+    const microphone = await open.call(this, wanted);
     const graph = new AudioContext();
     const out = graph.createMediaStreamDestination();
     graph.createMediaStreamSource(microphone).connect(out);

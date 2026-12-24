@@ -24,9 +24,10 @@ addEventListener("load", async () => {
   };
 
   // The stand-in microphone: a rising and falling tone. What this proves is everything after it.
-  const media = navigator.mediaDevices;
-  if (media) {
-    media.getUserMedia = async () => {
+  // It goes on the prototype because WebKit on macOS can hand out a new mediaDevices later.
+  if (navigator.mediaDevices) {
+    delete navigator.mediaDevices.getUserMedia;
+    MediaDevices.prototype.getUserMedia = async () => {
       const graph = new AudioContext();
       await graph.resume();
       const tone = graph.createOscillator(), swell = graph.createGain(), beat = graph.createOscillator();
@@ -105,6 +106,7 @@ addEventListener("load", async () => {
       const heard = await new OfflineAudioContext(1, 1, 48000).decodeAudioData(sound.slice(0));
       const peak = heard.getChannelData(0).reduce((top, v) => Math.max(top, Math.abs(v)), 0);
       say(`published voice: ${text.audioCodec}, ${sound.byteLength} bytes, ${heard.duration.toFixed(2)}s, peak ${peak.toFixed(2)}`);
+      if (peak < 0.05) throw new Error("a published voice is silent");
     }
     document.querySelector('[data-pc-focus="download"]').click();
     await wait(3000);
