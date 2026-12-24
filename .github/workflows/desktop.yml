@@ -65,7 +65,7 @@ jobs:
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev patchelf xvfb pulseaudio imagemagick \
+          sudo apt-get install -y libwebkit2gtk-4.1-dev librsvg2-dev patchelf xvfb pulseaudio imagemagick at-spi2-core \
             gstreamer1.0-plugins-base gstreamer1.0-plugins-good gstreamer1.0-plugins-bad gstreamer1.0-libav
 
       - name: Build the test version
@@ -78,7 +78,6 @@ jobs:
           Xvfb :9 -screen 0 1440x900x24 &
           pulseaudio --start --exit-idle-time=-1
           pactl load-module module-null-sink
-          mkdir -p ~/Downloads
           echo "DISPLAY=:9" >> "$GITHUB_ENV"
           echo "WEBKIT_DISABLE_SANDBOX_THIS_IS_DANGEROUS=1" >> "$GITHUB_ENV"
 
@@ -105,8 +104,10 @@ jobs:
           }
           run() { # name, tape
             STORYSYNC_PROBE="report/$1.txt" desktop/src-tauri/target/release/storysync "${@:2}" & app=$!
-            for n in 1 2 3 4 5 6 7 8; do sleep 5; kill -0 $app 2>/dev/null || break; shot "report/$1-$n.png" || true; done
+            for n in $(seq 16); do sleep 5; kill -0 $app 2>/dev/null || break; shot "report/$1-$n.png" || true; done
+            kill $app 2>/dev/null || true
             wait $app || true
+            [ -f "report/$1.txt" ] || echo "FAILED: no report, see the screenshots" > "report/$1.txt"
             cat "report/$1.txt"
             # Read by the pull request: a note survives where a log may not be readable.
             while read -r line; do echo "::notice title=$1 on ${{ matrix.system }}::$line"; done < "report/$1.txt"

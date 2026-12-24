@@ -431,3 +431,18 @@ It is not a mission judge and decides no claim. In particular it does not settle
 WebKit): it runs a desktop webview with a stand-in microphone, not Safari with a person. `ci.yml`
 and `mission-guard.yml` are unchanged, and so is every test. `ops/mission/ROOTSUMS` gains the new
 file's line, and `ops/mission/contract.md` changes by this appended section.
+
+### A20 · 2026-12-24 · The desktop workflow reports a hang instead of waiting on it
+
+The first run of `.github/workflows/desktop.yml` found two faults in the app, both now fixed in
+`desktop/src-tauri/src/main.rs`. On Ubuntu, with no Downloads folder named by the system, the
+saved tape went to the wrong place. On Windows, from the second start, the website's service
+worker answered for the app's own pages, so a tape opened on an error page and the step waited
+until its limit.
+
+The workflow changes in three ways. It no longer makes `~/Downloads` for the app, because the app
+must cope without one. It installs `at-spi2-core` on Ubuntu, without which the window waits for
+half a minute. It gives each run 80 seconds, then stops the app and records "FAILED: no report".
+What must be true to pass is the same: the tape is saved, and it plays to the end. No mission
+judge changes. `ops/mission/ROOTSUMS` carries the workflow's new sum, and
+`ops/mission/contract.md` changes by this appended section.

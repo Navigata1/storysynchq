@@ -6,8 +6,9 @@
 use std::{path::PathBuf, sync::Mutex};
 use tauri::{
     ipc::Response,
+    path::PathResolver,
     webview::{DownloadEvent, PermissionKind, PermissionResponse},
-    AppHandle, Manager, RunEvent, State, WebviewUrl, WebviewWindow, WebviewWindowBuilder,
+    AppHandle, Manager, RunEvent, State, WebviewUrl, WebviewWindow, WebviewWindowBuilder, Wry,
 };
 
 /// The tape waiting to be opened, if the app was started by one.
@@ -41,11 +42,15 @@ fn open_window(app: &AppHandle, page: &str) -> tauri::Result<WebviewWindow> {
         .title("StorySync")
         .inner_size(1280.0, 800.0)
         .min_inner_size(360.0, 560.0)
+        .prevent_overflow()
+        // The website's offline helper. Windows would let it run here, and from the second start it
+        // would answer for pages that are inside this program, from a network that has none of them.
+        .initialization_script("delete Navigator.prototype.serviceWorker")
         .initialization_script(include_str!("open-tape.js"))
         .on_download(|view, event| {
             // Without this the webview drops saved tapes. They go where other downloads go.
             if let DownloadEvent::Requested { destination, .. } = event {
-                if let (Ok(dir), Some(name)) = (view.path().download_dir(), destination.file_name()) {
+                if let (Some(dir), Some(name)) = (downloads(view.path()), destination.file_name()) {
                     *destination = free_name(dir.join(name));
                 }
             }
@@ -76,6 +81,14 @@ fn open_window(app: &AppHandle, page: &str) -> tauri::Result<WebviewWindow> {
         }
     })?;
     Ok(window)
+}
+
+/// The system's Downloads folder, or `Downloads` in the home folder where the system names none
+/// (a Linux without xdg-user-dirs).
+fn downloads(paths: &PathResolver<Wry>) -> Option<PathBuf> {
+    let dir = paths.download_dir().or_else(|_| paths.home_dir().map(|home| home.join("Downloads"))).ok()?;
+    std::fs::create_dir_all(&dir).ok()?;
+    Some(dir)
 }
 
 /// `story.storysync`, then `story (1).storysync`: never write over a tape someone already saved.
