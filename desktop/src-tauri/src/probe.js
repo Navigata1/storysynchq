@@ -44,13 +44,22 @@ addEventListener("load", async () => {
     if (!("AudioEncoder" in window)) return "no AudioEncoder";
     const config = { codec: "mp4a.40.2", sampleRate: 48000, numberOfChannels: 1, bitrate: 96000 };
     if (!(await AudioEncoder.isConfigSupported(config)).supported) return "AudioEncoder without AAC";
-    let bytes = 0;
-    const encoder = new AudioEncoder({ output: (chunk) => (bytes += chunk.byteLength), error: () => {} });
+    let bytes = 0, description;
+    // The engine's own encoder, under any repair the shell has put over it.
+    const over = Object.getPrototypeOf(AudioEncoder);
+    const encoder = new (over === Function.prototype ? AudioEncoder : over)({
+      output: (chunk, meta) => {
+        bytes += chunk.byteLength;
+        const d = meta?.decoderConfig?.description;
+        if (d) description ??= [...new Uint8Array(d.buffer ?? d)].map((b) => b.toString(16).padStart(2, "0")).join("");
+      },
+      error: () => {},
+    });
     encoder.configure(config);
     const data = new Float32Array(48000).map((_, i) => 0.4 * Math.sin((i / 48000) * 2 * Math.PI * 440));
     encoder.encode(new AudioData({ format: "f32-planar", sampleRate: 48000, numberOfFrames: 48000, numberOfChannels: 1, timestamp: 0, data }));
     await encoder.flush();
-    return { oneSecondInBytes: bytes };
+    return { oneSecondInBytes: bytes, description };
   });
   await measure("playsAac", async () => new Audio().canPlayType('audio/mp4; codecs="mp4a.40.2"') || "no");
   await measure("audioClock", async () => {

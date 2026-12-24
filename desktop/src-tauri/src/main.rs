@@ -43,6 +43,7 @@ fn open_window(app: &AppHandle, page: &str) -> tauri::Result<WebviewWindow> {
         .inner_size(1280.0, 800.0)
         .min_inner_size(360.0, 560.0)
         .prevent_overflow()
+        .center()
         // The website's offline helper. Windows would let it run here, and from the second start it
         // would answer for pages that are inside this program, from a network that has none of them.
         .initialization_script("delete Navigator.prototype.serviceWorker")
@@ -66,6 +67,10 @@ fn open_window(app: &AppHandle, page: &str) -> tauri::Result<WebviewWindow> {
     {
         window = window.initialization_script(include_str!("linux-sound.js"));
     }
+    #[cfg(target_os = "macos")]
+    {
+        window = window.initialization_script(include_str!("mac-sound.js"));
+    }
     if cfg!(feature = "probe") && std::env::var_os("STORYSYNC_PROBE").is_some() {
         // A file named by STORYSYNC_SCRIPT runs instead of the probe: it drives the app for a test.
         let script = std::env::var("STORYSYNC_SCRIPT").ok().and_then(|p| std::fs::read_to_string(p).ok());
@@ -75,7 +80,7 @@ fn open_window(app: &AppHandle, page: &str) -> tauri::Result<WebviewWindow> {
     #[cfg(target_os = "linux")]
     window.with_webview(|view| {
         use webkit2gtk::{SettingsExt, WebViewExt};
-        // WebKitGTK ships with recording switched off.
+        // Recording is on by default now. Older versions of WebKitGTK shipped with it off.
         if let Some(settings) = WebViewExt::settings(&view.inner()) {
             settings.set_enable_media_stream(true);
         }

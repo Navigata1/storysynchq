@@ -14,8 +14,13 @@ cd desktop/linux
 makepkg -si
 ```
 
-That installs `storysync`, its icon, its place in the launcher and the `.storysync` file type.
-`pacman -R storysync` takes all of it away again.
+That installs `storysync`, its icon, its place in the launcher and the `.storysync` file type, and
+brings four GStreamer sound plugins (about 31 MB) that a new Omarchy does not have.
+`pacman -R storysync` takes the app away again.
+
+From a terminal, open a tape with `storysync my-story.storysync` or `gio open my-story.storysync`.
+`xdg-open` takes the file for a plain zip and opens something else. On an NVIDIA card WebKitGTK can
+crash at startup with "Error 71"; try `__NV_DISABLE_EXPLICIT_SYNC=1 storysync`.
 
 ## Windows, macOS and other Linux
 
@@ -63,10 +68,22 @@ all four, on Linux only.
 The third one belongs in the website too (`src/lib/audio/transcode.ts`): counting packets is right
 in every browser. It waits for pull request #13, which rewrites the same line.
 
+## What the other systems needed
+
+- **Windows.** The website's service worker runs inside WebView2 and, from the second start, answered
+  for the app's own pages from the network, so a tape opened on a 404. The shell removes
+  `navigator.serviceWorker`: the app already has every page.
+- **macOS 26.** Its AAC encoder hands back a whole MPEG-4 descriptor where two bytes belong, and the
+  published voice cannot be decoded, even by the same Mac. The test caught it on 24 December 2026.
+  `src-tauri/src/mac-sound.js` drops the descriptor. This is the fault pull request #13 fixes for
+  Safari. macOS 15 has no AAC encoder, so it publishes its own recording and is not affected.
+- **Any Linux without a named Downloads folder.** Saved tapes went astray. The shell falls back to
+  `~/Downloads` and makes it.
+
 ## What is missing
 
-- **A public web address for shared tapes.** Links made in the app start with `tauri://localhost`
-  and open nowhere else. Share the `.storysync` file until that address is a setting.
+- **A public web address for shared tapes.** Links made in the app start with the app's own address
+  (`tauri://localhost`, or `http://tauri.localhost` on Windows) and open nowhere else. Share the `.storysync` file until that address is a setting.
 - **A voice for tapes without a recording.** WebKitGTK has no speech voices, so the demo tape is
   silent in the Linux app.
 - **A licence.** `linux/PKGBUILD` says `LicenseRef-none-chosen-yet` until the owner picks one.
