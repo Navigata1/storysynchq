@@ -418,3 +418,16 @@ projects, the same judges, so verify runs exactly what it ran before. `mission-g
 on `ubuntu-latest`, since it runs only git and Python. Moving verify to 26.04 waits for a
 Playwright upgrade that supports it, which is its own change. `ops/mission/contract.md` changes
 by this appended section.
+
+### A19 · 2026-12-24 · A desktop build workflow joins CI, beside verify
+
+`.github/workflows/desktop.yml` is new. It builds the desktop shell in `desktop/` on
+windows-2025, macos-15, macos-26 and ubuntu-24.04, has that app make a three-page tape, save it
+and play it back, and uploads the reports and unsigned installers. It runs only when a pull
+request changes `desktop/`, `next.config.ts`, `src/lib/audio/` or the workflow itself, or when
+someone starts it by hand. It reads the repository and nothing else: no secrets, no writes.
+
+It is not a mission judge and decides no claim. In particular it does not settle C2b (AAC in
+WebKit): it runs a desktop webview with a stand-in microphone, not Safari with a person. `ci.yml`
+and `mission-guard.yml` are unchanged, and so is every test. `ops/mission/ROOTSUMS` gains the new
+file's line, and `ops/mission/contract.md` changes by this appended section.

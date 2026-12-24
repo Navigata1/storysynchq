@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=StorySync
+Comment=Make and play storybooks that read themselves aloud
+Exec=storysync %f
+Icon=storysync
+Terminal=false
+Categories=Education;
+MimeType=application/vnd.storysync+zip;
+Keywords=story;book;read;aloud;tape;
+StartupWMClass=storysync

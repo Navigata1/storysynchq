@@ -1,0 +1,73 @@
+# StorySync on the desktop
+
+The website, unchanged, in a window of its own. The shell ([Tauri 2](https://v2.tauri.app)) adds the
+three things a browser tab cannot give: double-click a `.storysync` file to open it, save tapes to a
+real folder, and record on Linux in a format every phone can play. The program is about 9 MB because
+it uses the web engine each system already has.
+
+This is a working test build, not a release. Nobody has signed it, and no person has used it yet.
+
+## Omarchy and Arch
+
+```sh
+cd desktop/linux
+makepkg -si
+```
+
+That installs `storysync`, its icon, its place in the launcher and the `.storysync` file type.
+`pacman -R storysync` takes all of it away again.
+
+## Windows, macOS and other Linux
+
+`.github/workflows/desktop.yml` builds them. Open its latest run on GitHub and take
+`storysync-unsigned-<system>` from the bottom of the page. Windows will warn about an unknown
+publisher. macOS will refuse at first; allow it under System Settings → Privacy & Security.
+
+To build one yourself: Node 24, Rust, and Tauri's
+[prerequisites](https://v2.tauri.app/start/prerequisites/) for your system.
+
+```sh
+npm ci
+STORYSYNC_EXPORT=1 npm run build           # the website as plain files, in out/
+cd desktop
+npx @tauri-apps/cli@2.13.1 build           # the app and its installer
+```
+
+## How it is tested
+
+`journey.js` drives the real app: three pictures, words, three recordings, the grown-up question,
+the finished tape, the saved file. Then the app is started with that file and has to play it to the
+last page. It uses a stand-in microphone (a tone), because the machines that run it have none.
+
+```sh
+cd desktop/src-tauri && cargo build --release --features probe && cd ../..
+STORYSYNC_SCRIPT=desktop/journey.js STORYSYNC_PROBE=make.txt desktop/src-tauri/target/release/storysync
+STORYSYNC_SCRIPT=desktop/journey.js STORYSYNC_PROBE=play.txt desktop/src-tauri/target/release/storysync ~/Downloads/my-story.storysync
+STORYSYNC_PROBE=probe.json desktop/src-tauri/target/release/storysync   # what this webview can do
+```
+
+The `probe` feature is off in every normal build, so an installed app has no way to run a script.
+
+## What WebKitGTK gets wrong
+
+Measured on Arch, 24 December 2026, WebKitGTK 2.54.6. `src-tauri/src/linux-sound.js` works around
+all four, on Linux only.
+
+| What the app asks for | What WebKitGTK 2.54.6 does | What the shell does |
+|---|---|---|
+| Record the microphone | Writes a file of 0 bytes | Passes the microphone through the audio graph first |
+| Record straight to AAC | States the wrong length (2.995 s for 4.16 s) | Records Opus; the app's own AAC step makes the published file |
+| Encode AAC | Gives the 46 or so packets in each second the same timestamp | Counts the packets and stamps them |
+| Say when a sound has ended | Sometimes never says it, so the page never turns | Says it when the sound has stopped at its end |
+
+The third one belongs in the website too (`src/lib/audio/transcode.ts`): counting packets is right
+in every browser. It waits for pull request #13, which rewrites the same line.
+
+## What is missing
+
+- **A public web address for shared tapes.** Links made in the app start with `tauri://localhost`
+  and open nowhere else. Share the `.storysync` file until that address is a setting.
+- **A voice for tapes without a recording.** WebKitGTK has no speech voices, so the demo tape is
+  silent in the Linux app.
+- **A licence.** `linux/PKGBUILD` says `LicenseRef-none-chosen-yet` until the owner picks one.
+- **Signing and updates**, on Windows and macOS.
