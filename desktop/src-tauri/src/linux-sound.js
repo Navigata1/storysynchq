@@ -1,4 +1,5 @@
-// Four faults in WebKitGTK 2.54's sound tools, all measured on Arch (see ../../README.md):
+// Five faults in WebKitGTK's sound tools: 1 to 4 measured on Arch with 2.54, 5 on Ubuntu 24.04
+// (see ../../README.md):
 //
 // 1. Fed by the microphone directly, MediaRecorder writes an empty file. Fed the same sound by way
 //    of the audio graph, it works. So the app gets the microphone through the graph.
@@ -27,11 +28,14 @@ if (supported) MediaRecorder.isTypeSupported = (type) => !type.startsWith("audio
 
 // 3. The AAC encoder gives every packet cut from one slice of sound the slice's own timestamp, so
 //    46 packets claim the same instant. AAC-LC packets always hold 1024 samples: count them.
+// 5. On Ubuntu it once said it was finished with a second of sound still to come, and the app closed
+//    the file without it. The same count tells when a voice is whole. If the rest never arrives the
+//    encoder fails, and the app saves the voice as WAV: a bigger file, with every word in it.
 const Encoder = window.AudioEncoder;
 if (Encoder) {
   window.AudioEncoder = class extends Encoder {
     constructor({ output, error }) {
-      const clock = { packets: 0, rate: 48000, aac: false };
+      const clock = { packets: 0, heard: 0, rate: 48000, aac: false };
       super({
         error,
         output(chunk, meta) {
@@ -46,8 +50,19 @@ if (Encoder) {
       this.clock = clock;
     }
     configure(config) {
-      Object.assign(this.clock, { packets: 0, rate: config.sampleRate, aac: config.codec === "mp4a.40.2" });
+      Object.assign(this.clock, { packets: 0, heard: 0, rate: config.sampleRate, aac: config.codec === "mp4a.40.2" });
       super.configure(config);
+    }
+    encode(sound) {
+      this.clock.heard += sound.numberOfFrames / sound.sampleRate;
+      super.encode(sound);
+    }
+    async flush() {
+      await super.flush();
+      const { clock } = this;
+      const missing = () => clock.aac && clock.packets < Math.floor((clock.heard * clock.rate) / 1024);
+      for (const end = Date.now() + 5000; missing() && Date.now() < end; ) await new Promise((ok) => setTimeout(ok, 20));
+      if (missing()) throw new DOMException("Part of the voice never came back", "EncodingError");
     }
   };
 }

@@ -61,6 +61,27 @@ addEventListener("load", async () => {
     await encoder.flush();
     return { oneSecondInBytes: bytes, description };
   });
+  // Three seconds make at least 140 packets. How many are there when the encoder says it is finished?
+  await measure("aacPacketsWhenFinished", async () => {
+    if (!("AudioEncoder" in window)) return "no AudioEncoder";
+    const over = Object.getPrototypeOf(AudioEncoder), counts = {};
+    for (const [who, Encoder] of [["engine", over.prototype?.configure ? over : AudioEncoder], ["app", AudioEncoder]]) {
+      for (const end = Date.now() + 3500; Date.now() < end; ) {
+        let packets = 0;
+        const encoder = new Encoder({ output: () => packets++, error: () => {} });
+        encoder.configure({ codec: "mp4a.40.2", sampleRate: 48000, numberOfChannels: 1, bitrate: 96000 });
+        for (let second = 0; second < 3; second++) {
+          const data = new Float32Array(48000).map((_, i) => 0.4 * Math.sin((i / 48000) * 2 * Math.PI * 440));
+          encoder.encode(new AudioData({ format: "f32-planar", sampleRate: 48000, numberOfFrames: 48000, numberOfChannels: 1, timestamp: second * 1e6, data }));
+        }
+        await encoder.flush();
+        const name = `${who} ${packets}`;
+        counts[name] = (counts[name] ?? 0) + 1;
+        encoder.close();
+      }
+    }
+    return counts;
+  });
   await measure("playsAac", async () => new Audio().canPlayType('audio/mp4; codecs="mp4a.40.2"') || "no");
   await measure("audioClock", async () => {
     const ctx = new AudioContext();

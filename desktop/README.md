@@ -57,15 +57,16 @@ The `probe` feature is off in every normal build, so an installed app has no way
 
 ## What WebKitGTK gets wrong
 
-Measured on Arch, 24 December 2026, WebKitGTK 2.54.6. `src-tauri/src/linux-sound.js` works around
-all four, on Linux only.
+The first four measured on Arch, 24 December 2026, WebKitGTK 2.54.6; the last on Ubuntu 24.04 the same
+day. `src-tauri/src/linux-sound.js` works around all five, on Linux only.
 
-| What the app asks for | What WebKitGTK 2.54.6 does | What the shell does |
+| What the app asks for | What WebKitGTK does | What the shell does |
 |---|---|---|
 | Record the microphone | Writes a file of 0 bytes | Passes the microphone through the audio graph first |
 | Record straight to AAC | States the wrong length (2.995 s for 4.16 s) | Records Opus; the app's own AAC step makes the published file |
 | Encode AAC | Gives the 46 or so packets in each second the same timestamp | Counts the packets and stamps them |
 | Say when a sound has ended | Sometimes never says it, so the page never turns | Says it when the sound has stopped at its end |
+| Finish encoding | Once, in six takes, it said it was done a second early, and the voice was cut short | Waits for the last packet. If it never comes, the app saves the voice as WAV, whole |
 
 The third one belongs in the website too (`src/lib/audio/transcode.ts`): counting packets is right
 in every browser. It waits for pull request #13, which rewrites the same line.

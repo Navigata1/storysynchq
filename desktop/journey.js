@@ -107,6 +107,7 @@ addEventListener("load", async () => {
       const peak = heard.getChannelData(0).reduce((top, v) => Math.max(top, Math.abs(v)), 0);
       say(`published voice: ${text.audioCodec}, ${sound.byteLength} bytes, ${heard.duration.toFixed(2)}s, peak ${peak.toFixed(2)}`);
       if (peak < 0.05) throw new Error("a published voice is silent");
+      if (heard.duration < 2.5) throw new Error("a published voice is cut short"); // each take is three seconds
     }
     document.querySelector('[data-pc-focus="download"]').click();
     await wait(3000);
