@@ -643,6 +643,30 @@ test.describe("front page · the rail", () => {
     await expect(page.getByText("Here is how to make")).toContainText("The day we got the dog");
   });
 
+  test("while the bags swing in, what can be pressed stays on the screen", async ({ page }) => {
+    for (const [width, height] of [[768, 1024], [844, 390], [667, 375]]) {
+      await page.setViewportSize({ width, height });
+      await open(page);
+      const past = await page.evaluate(() => {
+        const swings = document.getAnimations().filter((a) => a instanceof CSSAnimation && a.animationName === "hung-up");
+        const out: string[] = [];
+        for (let ms = 0; ms <= 1800; ms += 50) {
+          for (const swing of swings) {
+            swing.pause();
+            swing.currentTime = ms;
+          }
+          for (const bag of document.querySelectorAll<HTMLElement>(".bags :is(a, button)")) {
+            const box = bag.getBoundingClientRect();
+            if (box.width && (box.left < -0.5 || box.right > innerWidth + 0.5)) out.push(`${ms}ms: ${bag.textContent}`);
+          }
+        }
+        return { swings: swings.length, out };
+      });
+      expect(past.swings, "they do swing").toBeGreaterThan(0);
+      expect(past.out, `${width}x${height}`).toEqual([]);
+    }
+  });
+
   test("a phone turned upright shows the finished bag in the middle", async ({ page }) => {
     await page.setViewportSize({ width: 844, height: 390 });
     await open(page);

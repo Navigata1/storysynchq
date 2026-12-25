@@ -88,6 +88,7 @@ desktop › front-page.spec.ts › front page · the rail › a bag nobody has m
 desktop › front-page.spec.ts › front page · the rail › a phone turned upright shows the finished bag in the middle
 desktop › front-page.spec.ts › front page · the rail › on a phone the rail slides: it opens at the finished bag, and every bag can be reached
 desktop › front-page.spec.ts › front page · the rail › on a phone, a bag reached with the keyboard comes to the middle, and a tap still works
+desktop › front-page.spec.ts › front page · the rail › while the bags swing in, what can be pressed stays on the screen
 desktop › front-page.spec.ts › front page · the voice itself › a voice that never arrives does not hold the story for ever, nor the page after it, and is asked for anew
 desktop › front-page.spec.ts › front page · the voice itself › no voice to be had: the words keep time in silence, and it is asked for again on the next visit
 desktop › front-page.spec.ts › front page · the voice itself › the melody's code never arrives: the story is read without it
@@ -1020,6 +1021,7 @@ mobile › front-page.spec.ts › front page · the rail › a bag nobody has ma
 mobile › front-page.spec.ts › front page · the rail › a phone turned upright shows the finished bag in the middle
 mobile › front-page.spec.ts › front page · the rail › on a phone the rail slides: it opens at the finished bag, and every bag can be reached
 mobile › front-page.spec.ts › front page · the rail › on a phone, a bag reached with the keyboard comes to the middle, and a tap still works
+mobile › front-page.spec.ts › front page · the rail › while the bags swing in, what can be pressed stays on the screen
 mobile › front-page.spec.ts › front page · the voice itself › a voice that never arrives does not hold the story for ever, nor the page after it, and is asked for anew
 mobile › front-page.spec.ts › front page · the voice itself › no voice to be had: the words keep time in silence, and it is asked for again on the next visit
 mobile › front-page.spec.ts › front page · the voice itself › the melody's code never arrives: the story is read without it

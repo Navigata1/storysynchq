@@ -106,7 +106,8 @@ html:has(.landing) { scroll-behavior: smooth; scroll-padding-bottom: 76px; }
   .bag > * { display: block; width: 100%; transform-origin: 50% 2.6%; transform: rotate(calc((var(--a, 0) + var(--tilt, 0)) * 1deg)); will-change: transform; }
   .bag--star { --w: var(--big); z-index: 1; }
   /* hung up one after another when the page opens: over the rail, onto the hook, then a swing that dies away */
-  .bag { transform-origin: 50% 2.6%; animation: hung-up 1.4s var(--late, 0s) backwards; }
+  /* the drawing swings, the link or button stays put: a thumb finds it, also at the edge of the screen */
+  .bag > * > svg { transform-origin: 50% 2.6%; animation: hung-up 1.4s var(--late, 0s) backwards; }
   .bag:nth-child(2) { --late: .09s; --lean: 9; }
   .bag:nth-child(3) { --late: .18s; --lean: 5.5; }
   .bag:nth-child(4) { --late: .27s; --lean: 9; }
@@ -263,7 +264,7 @@ html:has(.landing) { scroll-behavior: smooth; scroll-padding-bottom: 76px; }
 
   .crayons { width: calc(100% - 40px); }
   .crayon { position: relative; display: block; width: 100%; margin-top: 4px; margin-left: var(--x, 0); rotate: var(--r, 0deg); transition: transform .3s var(--out); }
-  .crayon svg { width: 100%; overflow: visible; }
+  .crayon svg { width: 100%; overflow: visible; pointer-events: none; } /* its wax reaches over the next one */
   .crayon span { position: absolute; left: 14%; top: 14%; bottom: 16%; width: 60%; padding: 0 8px 0 16px; display: flex; align-items: center; justify-content: space-between; background: #fff; border-radius: 99px; font-weight: 700; font-size: clamp(15px, 1.2vw, 21px); line-height: 1; }
   .crayon i { display: none; align-items: center; gap: 5px; padding: 7px 8px 7px 7px; border-radius: 99px; background: var(--ink); color: #fff; font-size: max(13px, .82em); font-style: normal; }
   .crayon i::before { content: ""; width: .7em; height: .7em; background: currentColor; }
