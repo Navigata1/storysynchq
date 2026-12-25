@@ -5,7 +5,7 @@ Open `index.html` in a browser. Nothing to install or build, and it works from t
 | Page | What it is |
 |---|---|
 | `index.html` | One place to open everything below, with the recommendation |
-| `1-library/` | The hang-up bag. The recommended front page |
+| `1-library/` | The hang-up bag. The recommended front page, and since 25 December 2026 the app's own (`src/components/landing/`) |
 | `3-one-page/` | House lights. How one story runs from a child to a studio |
 | `2-blank-tape/` | The blank tape. For people who build things |
 | `studio/` | A working prototype of the redesigned studio. Nothing in it is saved |

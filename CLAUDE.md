@@ -35,17 +35,19 @@ docs/design-direction.md— two-register design language (studio chrome / tape s
 docs/10x-plan.md        — Fable 5.1 reassessment: gaps, falsifiable bars, gauntlet protocol
 docs/vision/             — Vision Reel: 10 reference screens, brief, and HANDOFF.md (build-to-vision spec)
 src/app/                — thin routes; each page renders one component tree
-  page.tsx          — `/`         Landing (cassette-into-deck hero, the two doors)
+  page.tsx          — `/`         The front page: hang-up bags on a library rail; the demo story plays in place
   read/page.tsx     — `/read`     ReadRoom + Player (share code · .storysync file · demo tape)
   studio/page.tsx   — `/studio`   The Digital Studio (create → record → publish)
   protocol/page.tsx — `/protocol` The SSYNC protocol page (packet diagram, codec rule, schemas)
   classic/page.tsx  — `/classic`  The previous single-file app, preserved as-is
   layout.tsx        — Root layout (Geist + Fraunces + IBM Plex Mono, metadata)
+  studio-fonts.ts   — preloads those faces; imported by every page that uses them (all but `/`)
   globals.css       — Global styles + design tokens
 src/components/
   studio-kit/       — shared studio-chrome primitives (Reel, TapeLabel, GlassPanel, Transport…)
                       in kit.tsx/kit.css; tokens.ts mirrors the :root --ss-* tokens (globals.css); every NEW shared component gets its own studio-kit/<Name>.tsx (+ <name>.css), imported from that file directly
-  landing/          — Landing + deck insert animation
+  landing/          — the front page (drawn in docs/launch/1-library): Wall (the rail and the open book), Yours (record
+                      page one), KitchenTable, OpenBag; Deck plays it, Library is its one shared state
   player/           — Player (dual-bus, read-along, page-turn cue), ReadRoom, timing presets
   studio/           — Stage, ToolRail, Filmstrip, Transport, Inspector, ParentGate, PublishCard, draft autosave
   protocol/         — ProtocolPage, PacketDiagram, DownloadDemo
@@ -60,7 +62,7 @@ public/
   protocol/
     v1.schema.json  — SSYNC v1 JSON schema (bare document)
     v2.schema.json  — SSYNC v2 schema (.storysync container manifest + codec rule + signature)
-  demo/             — demo storybook data + images
+  demo/             — demo storybook data + images + the house reading (voice/, brave-little-star.voice.json)
 tests/              — Playwright: legacy suites (/classic), builder gates (wp-*), blind-critic
                       gates (critic-*), fable-pass, storysync-roundtrip (Node-side)
   fixtures/         — Vision Reel tapes (.storysync + sources, facts, page helpers); illustrative, tests only
@@ -84,10 +86,11 @@ tests/              — Playwright: legacy suites (/classic), builder gates (wp-
 - iOS Safari blocks audio without user interaction → reader splash is "Tap to Begin," then `audioContext.resume()`.
 - MediaRecorder output differs per browser → the AAC/M4A normalization rule above is load-bearing. Never hardcode a recording mime type.
 - localStorage quota (~5 MB) → images MUST be compressed before storing as data URLs.
-- No external audio files yet — music beds are Web Audio-generated; licensed track library is Phase 3.
+- The only audio files are the demo tape's eight readings (`public/demo/voice/`) — music beds are Web Audio-generated; licensed track library is Phase 3.
 - Images are not run through next/image optimization yet.
 
 ## 4. Design & Style Guidelines
+For every page except `/`, which is a library in daylight with its own colours and type (`src/components/landing/landing.css`; see `agent_docs/decisions.md`, 2026-12-25).
 - **Background:** Deep navy #0a0e1a
 - **Surface:** Glassmorphic cards (backdrop-blur-xl, bg-white/5, border-white/10)
 - **Primary accent:** Warm gold #F59E0B · **Secondary accent:** Soft violet #7C6BFF

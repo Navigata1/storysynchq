@@ -892,3 +892,33 @@ deleting the story forgets it everywhere.**
   background. **Both wait for the owner.**
 - Left alone on purpose: `src/lib/audio/transcode.ts`. PR #13 rewrites the lines that would hold the
   permanent fix for WebKitGTK's repeated AAC timestamps, so that fix follows #13.
+
+## 2026-12-25 · The hang-up bag is the front page
+- The owner asked for it ("Build the front page"). `/` is now The hang-up bag, drawn first in
+  `docs/launch/1-library/`: read-along bags on a library rail, in daylight. It replaces the
+  cassette-into-deck landing, whose hero, bands, sky and nav are deleted with the kit's `Cassette`,
+  which nothing else used. The studio, the reader and /protocol keep the two registers of
+  `docs/design-direction.md`; whether they follow into daylight is still open.
+- Press play no longer goes to `/read?demo=1`. The story comes off the rail and reads itself where
+  you are. `/read` stays one press away ("Open a story") at every size.
+- The demo tape has a voice on this page: eight AAC readings by an open computer voice (Kokoro),
+  with a time for every word, in `public/demo/voice/` and `public/demo/brave-little-star.voice.json`.
+  The manifest itself is unchanged, so `/read?demo=1` still uses the browser's voice. The page says
+  the voice is a computer's. A person should read it one day.
+- Page one can be recorded here. The take lives in the page's memory: not stored, not sent, gone
+  when you leave, also when Back brings the page out of the browser's memory (PRIVACY.md). Anything
+  saved to the library or shared still goes through the Creator and its parental gate.
+- The page has its own style sheet and two self-hosted faces (Caprasimo, Andika). All of its rules
+  sit inside `.landing`, so they cannot reach another page after an in-app visit. The exception is
+  the `art-*` classes: they colour shapes inside `<symbol>`, and the copies `<use>` makes do not
+  match a rule that starts from an ancestor.
+- The front page uses none of the studio's fonts, so the root layout no longer preloads them. The
+  pages that use them import `src/app/studio-fonts.ts`, which preloads the same seven files there.
+- It differs from the drawing in one way that matters: on a phone the rail slides sideways, so all
+  five bags can be reached. The drawing hid two of them.
+- The service worker is v3. It keeps the demo voice once it has been heard, and no longer answers a
+  missing sound with the home page.
+- A page whose voice fails to load, or takes more than six seconds, runs its words in silence and
+  asks for the voice again on the next visit. A melody that is late comes in when it is here. The recorder keeps a take when its microphone is
+  unplugged part way, and closes the microphone when a recording cannot start.
+- Judged by `tests/front-page.spec.ts` and the unchanged landing checks (contract A21).
