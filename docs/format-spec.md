@@ -74,7 +74,7 @@ Therefore, in a **published** `.storysync`:
    mono, 48 kHz, ~96 kbps.
 2. When the authoring environment cannot encode AAC, narration **MAY** fall
    back to 16-bit PCM WAV, 16 kHz mono (`audioCodec: "wav"`). WAV is larger but
-   plays everywhere; it is the *only* permitted fallback.
+   meant to play everywhere; it is the *only* permitted fallback.
 3. Narration **MUST NOT** be Opus, WebM, or Ogg. Those codecs are valid only in
    unpublished editor drafts that never leave the authoring device.
 

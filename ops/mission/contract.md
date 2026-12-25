@@ -384,3 +384,13 @@ tests for it, which pin:
 - for a kept tape, the reason.
 
 No existing assertion changes. `ops/mission/contract.md` changes by this appended section.
+
+### A17 · 2026-12-25 · CI's runner is pinned to the image the pinned Playwright supports
+
+`.github/workflows/ci.yml` changes one line and its comment, ported unchanged from PR #13:
+`verify` runs on `ubuntu-24.04`, not `ubuntu-latest`. GitHub's `ubuntu-latest` is now Ubuntu
+26.04, and the repo's pinned Playwright (1.58.2) refuses to install Chromium there ("Playwright
+does not support chromium on ubuntu26.04-x64"), so `verify` failed on PR #14 at "Install
+Chromium" before any test ran (run 51753572916). No step, check, judge or assertion changes.
+PR #13 carries the same change under its own A17: whichever of the two merges second drops its
+copy. `ops/mission/contract.md` changes by this appended section.

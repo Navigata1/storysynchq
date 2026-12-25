@@ -662,7 +662,7 @@ const BEATS: Beat[] = [
   {
     index: "02",
     title: "Record your voice",
-    copy: "One tap per page. Their voice, their pauses, their giggles — recorded to the story and normalized to a format every browser can play.",
+    copy: "One tap per page. Their voice, their pauses, their giggles — recorded to the story and normalized to a format meant to play in every browser.",
     vignette: <RecordVignette />,
   },
   {
@@ -757,11 +757,12 @@ export default function Landing() {
             </h2>
             <p className="ls-lede">
               One file holds the pages, the images, the narration, the music bed and the timing,
-              described by a manifest anyone can read. Published narration is always AAC/M4A, so a
-              tape recorded on an Android phone plays on a grandparent&rsquo;s iPad.
+              described by a manifest anyone can read. Published narration is always AAC/M4A, a
+              rule meant to let a tape recorded on an Android phone play on a
+              grandparent&rsquo;s iPad.
             </p>
             <p className="ls-lede ls-lede--quiet">
-              The spec is open and the player is plain web. Write your own reader if you like —
+              Anyone can read the spec, and the player is plain web. Write your own reader if you like —
               nobody needs our servers to hear a story.
             </p>
             <div className="ls-protocol-links">

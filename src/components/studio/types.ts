@@ -292,7 +292,7 @@ export function codecBadge(
     return { label: "no voice", tone: "none", hint: "This page reads with the browser voice." };
   }
   if (audioCodec === "aac") {
-    return { label: "AAC · M4A", tone: "published", hint: "Publish-compliant. Plays everywhere." };
+    return { label: "AAC · M4A", tone: "published", hint: "Publish-compliant. Meant to play everywhere." };
   }
   if (audioCodec === "wav") {
     return { label: "WAV", tone: "published", hint: "Permitted fallback when AAC encoding is unavailable." };

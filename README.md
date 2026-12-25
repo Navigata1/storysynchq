@@ -7,8 +7,9 @@ StorySyncHQ is two things:
 
 1. **The SSYNC protocol** — an open format for immersive storybooks. v1 is a bare JSON
    document; v2 is the `.storysync` container (a ZIP with `manifest.json` + `assets/`)
-   plus one load-bearing rule: published narration is always AAC/M4A, so a tape recorded
-   on an Android phone plays on an iPhone and vice versa. Spec: [`docs/format-spec.md`](docs/format-spec.md).
+   plus one load-bearing rule: published narration is always AAC/M4A (WAV as the only
+   fallback), a rule meant to let a tape recorded on an Android phone play on an iPhone and
+   vice versa. Spec: [`docs/format-spec.md`](docs/format-spec.md).
    Schemas: [`public/protocol/`](public/protocol/).
 2. **The web app** — a reader and a creator that implement the protocol, built for a
    four-year-old with a parent beside them, with an Advanced mode for everyone else.

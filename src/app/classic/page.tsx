@@ -3211,7 +3211,7 @@ function StoryCreator({
               </div>
               {Object.keys(narrations).length > 0 && (
                 <p className="text-white/25 text-xs">
-                  On save or download, recordings are normalized to AAC so they play on every device — iPhone, Android, desktop.
+                  On save or download, recordings are normalized to AAC, which is meant to play on every device — iPhone, Android, desktop.
                 </p>
               )}
             </div>
