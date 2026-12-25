@@ -1,0 +1,275 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StorySync studio</title>
+<meta name="claude:search" content="A working prototype of the StorySync studio, where a person makes a picture book that reads itself aloud. One dial opens the same story at five depths: Listen, Tell, Arrange, Direct and Build. Any change shows at every depth, one key puts anything back, and two depths can be open side by side.">
+<meta name="description" content="A prototype of the StorySync studio: one story, five depths, one dial, for a child and a producer at the same time.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#573347">
+<link rel="preload" as="image" href="../kit/art/p1.webp">
+<link rel="stylesheet" href="../kit/type.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg aria-hidden="true" width="0" height="0">
+  <symbol id="i-camera" viewBox="0 0 24 24"><path d="M8.6 4h6.8l1.5 2.6H20a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V8.6a2 2 0 0 1 2-2h3.1z" fill="currentColor"/><circle cx="12" cy="13" r="4.3" fill="none" stroke="var(--lens, #fff)" stroke-width="2.2"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M9.5 4.5L4 10l5.5 5.5M4.6 10H14a5.5 5.5 0 0 1 0 11h-3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-on" viewBox="0 0 24 24"><path d="M14.5 4.5L20 10l-5.5 5.5M19.4 10H10a5.5 5.5 0 0 0 0 11h3" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="5" cy="12" r="2.3"/><circle cx="12" cy="12" r="2.3"/><circle cx="19" cy="12" r="2.3"/></g></symbol>
+  <symbol id="i-fold" viewBox="0 0 24 24"><path d="M5.5 9l6.5 6.5L18.5 9" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4.5v15M4.5 12h15" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <!-- an album page with its four corners, waiting for a picture -->
+  <symbol id="album" viewBox="0 0 120 120">
+    <rect width="120" height="120" fill="#fbf2e0"/><rect x="13" y="13" width="94" height="94" fill="#f1e3c8"/>
+    <g fill="#c43f59"><path d="M9 9h21L9 30zM111 9v21L90 9zM9 111V90l21 21zM111 111H90l21-21z"/></g>
+    <g fill="#8c2540"><path d="M30 9L9 30v-3.2L26.8 9zM90 9l21 21v-3.2L93.2 9zM9 90l21 21h-3.2L9 93.2zM111 90l-21 21h3.2L111 93.2z"/></g>
+  </symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L18.8 12z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.2 5.5v13M15.8 5.5v13" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.2" y="2" width="7.6" height="12.4" rx="3.8" fill="currentColor"/><path d="M4.8 11.2a7.2 7.2 0 0 0 14.4 0M12 18.6V22M8.4 22h7.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <!-- the mark a page keeps once somebody has read it: the same on the picture, the board and the page edges -->
+  <symbol id="i-yours" viewBox="0 0 48 48"><circle cx="24" cy="25.5" r="22" fill="#1a0e28" opacity=".35"/><circle cx="24" cy="24" r="22" fill="#fffaf0"/><circle cx="24" cy="24" r="18.4" fill="#1f8577"/><g fill="none" stroke="#fffaf0" stroke-width="2.6" stroke-linecap="round"><rect x="20" y="12" width="8" height="14.4" rx="4" fill="#fffaf0" stroke="none"/><path d="M16 22.6a8 8 0 0 0 16 0M24 30.8v4M20.2 34.8h7.6"/></g></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2.4" fill="currentColor"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 3c-4 0-6.2 3-6.2 6.8 0 4-1.3 5.4-2.3 6.7h17c-1-1.3-2.3-2.7-2.3-6.7C18.2 6 16 3 12 3z" fill="currentColor"/><path d="M9.6 19a2.5 2.5 0 0 0 4.8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+
+  <symbol id="m-none" viewBox="0 0 32 32"><path d="M23.4 8.6a10.5 10.5 0 1 1-14.8 14.8A10.5 10.5 0 0 1 23.4 8.6zL8.6 23.4" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="m-Wonder" viewBox="0 0 32 32"><path d="M16 5l3.3 7 7.7.9-5.7 5.2 1.5 7.6L16 22l-6.8 3.7 1.5-7.6L5 12.9l7.7-.9z" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+  <symbol id="m-Adventure" viewBox="0 0 32 32"><path d="M8 4v25" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M10 5l17 6-17 7z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="m-Calm" viewBox="0 0 32 32"><path d="M3 12c4.3-4 8.7-4 13 0s8.7 4 13 0M3 21c4.3-4 8.7-4 13 0s8.7 4 13 0" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></symbol>
+  <symbol id="m-Joy" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6.5" fill="currentColor"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8L9 9M23 23l2.2 2.2M25.2 6.8L23 9M9 23l-2.2 2.2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="m-Hush" viewBox="0 0 32 32"><path d="M20.5 4.5A12 12 0 1 0 27.8 20 9.8 9.8 0 0 1 20.5 4.5z" fill="currentColor"/></symbol>
+  <symbol id="m-Rain" viewBox="0 0 32 32"><g fill="currentColor"><path d="M10 4c3 4.4 4 6 4 7.8a4 4 0 0 1-8 0C6 10 7 8.4 10 4z"/><path d="M22.5 9c3 4.4 4 6 4 7.8a4 4 0 0 1-8 0c0-1.8 1-3.4 4-7.8z"/><path d="M12.5 18c2.8 4 3.8 5.6 3.8 7.3a3.8 3.8 0 0 1-7.6 0c0-1.7 1-3.3 3.8-7.3z"/></g></symbol>
+  <symbol id="m-Suspense" viewBox="0 0 32 32"><path d="M16 4a7.5 7.5 0 0 0-4 13.8L9 28h14l-3-10.2A7.5 7.5 0 0 0 16 4z" fill="currentColor"/></symbol>
+  <symbol id="m-Melancholy" viewBox="0 0 32 32"><path d="M27 5C13 4 5 11 7 22c9 3 19-2 20-17z" fill="currentColor"/><path d="M4 28L17 14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+
+  <symbol id="star" viewBox="0 0 32 32"><path d="M16 5l3.3 7 7.7.9-5.7 5.2 1.5 7.6L16 22l-6.8 3.7 1.5-7.6L5 12.9l7.7-.9z" stroke-width="2.6" stroke-linejoin="round" stroke="currentColor" fill="currentColor"/></symbol>
+  <!-- a page made of words alone wears the book's endpaper -->
+  <symbol id="endpaper" viewBox="0 0 120 120" preserveAspectRatio="xMidYMid slice">
+    <rect width="120" height="120" fill="#b4495f"/>
+    <g color="#f3c777">
+      <use href="#star" x="4" y="4" width="22" height="22"/><use href="#star" x="64" y="4" width="22" height="22"/>
+      <use href="#star" x="34" y="34" width="22" height="22"/><use href="#star" x="94" y="34" width="22" height="22"/>
+      <use href="#star" x="4" y="64" width="22" height="22"/><use href="#star" x="64" y="64" width="22" height="22"/>
+      <use href="#star" x="34" y="94" width="22" height="22"/><use href="#star" x="94" y="94" width="22" height="22"/>
+    </g>
+    <g fill="#e08c94"><circle cx="45" cy="15" r="4"/><circle cx="105" cy="15" r="4"/><circle cx="15" cy="45" r="4"/><circle cx="75" cy="45" r="4"/><circle cx="45" cy="75" r="4"/><circle cx="105" cy="75" r="4"/><circle cx="15" cy="105" r="4"/><circle cx="75" cy="105" r="4"/></g>
+  </symbol>
+</svg>
+
+<h1 class="sr">StorySync studio</h1>
+
+<main class="app">
+  <!-- One side is one view of the story with its own dial. page.js copies it for Side by side. -->
+  <section class="side" data-depth="2" aria-label="The story">
+    <div class="view">
+
+      <!-- Arrange, Direct and Build share one bar, so the title never moves between them -->
+      <div class="bar">
+        <div class="slot at-play" data-slot="play"></div>
+        <input class="title" type="text" aria-label="Title of the story" autocomplete="off" spellcheck="false" value="The Brave Little Star">
+        <p class="live" role="status"></p>
+        <button class="mini" type="button" aria-pressed="false">Small cards</button>
+        <div class="zoom" role="group" aria-label="How much of the tape to show"><button type="button" data-zoom="all">Whole tape</button><button type="button" data-zoom="page">One page</button><button type="button" data-zoom="close">Close up</button></div>
+      </div>
+
+      <section class="room listen" data-room="1" aria-label="Listen">
+        <p class="book part">The Brave Little Star</p>
+        <div class="fit part"><p class="words" data-words></p></div>
+        <p class="void part">This tape is blank. Turn the lights up to Tell and take the first picture.</p>
+        <div class="slot at-page" data-slot="page"></div>
+        <div class="slot at-play" data-slot="play"></div>
+      </section>
+
+      <section class="room tell on" data-room="2" aria-label="Tell">
+        <div class="fit part"><div class="read"><p class="words" data-words>Once upon a time, in a sky full of stars, there was one little star who shone just a bit brighter than the rest.</p></div></div>
+        <div class="hear"><div class="slot at-play" data-slot="play">
+          <button class="play" type="button" aria-label="Hear this page">
+            <svg class="disc" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="edge" cx="50" cy="53" r="38"/><circle class="face" cx="50" cy="49" r="38"/>
+              <g class="ring" transform="rotate(-90 50 50)"><circle class="track" cx="50" cy="50" r="46.5"/><circle class="rest" cx="50" cy="50" r="46.5" pathLength="100"/><circle class="done" cx="50" cy="50" r="46.5" pathLength="100"/></g>
+              <use class="g-play" href="#i-play" x="29" y="28" width="42" height="42"/><use class="g-pause" href="#i-pause" x="30" y="29" width="40" height="40"/><use class="g-stop" href="#i-stop" x="29" y="28" width="42" height="42"/>
+            </svg>
+          </button>
+        </div><span class="cap part" aria-hidden="true">Hear it</span></div>
+        <div class="slot at-page" data-slot="page">
+          <span class="page"><span class="leaves"><span class="leaf"><img src="../kit/art/p1.webp" width="1024" height="1024" alt="A tiny star shining brighter than all the others in a beautiful night sky"></span></span><svg class="yours" aria-hidden="true" hidden><use href="#i-yours"/></svg></span>
+          <div class="snap" hidden>
+            <button class="shoot" type="button"><span><svg aria-hidden="true"><use href="#i-camera"/></svg></span><b>Take the first picture</b></button>
+            <button class="choose" type="button">Choose pictures</button>
+          </div>
+        </div>
+        <div class="edges part" role="slider" tabindex="0" aria-label="Pages" aria-valuemin="1"></div>
+        <div class="mic part">
+          <svg class="lamp" viewBox="0 0 300 700" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+            <path class="cone" d="M96 118h108l210 1200H-114z"/><path class="cord" d="M150-400v458"/>
+            <path class="shade" d="M150 48c-10 0-15 5-15 13v7c-26 6-44 24-47 50h124c-3-26-21-44-47-50v-7c0-8-5-13-15-13z"/>
+            <path class="glint" d="M118 84c-9 7-15 16-17 26h9c2-9 6-16 13-22z"/><ellipse class="bulb" cx="150" cy="118" rx="24" ry="9"/>
+          </svg>
+          <button class="rec" type="button"><span class="swell" aria-hidden="true"></span><svg aria-hidden="true"><use href="#i-mic"/></svg><span class="sr">Record this page</span></button>
+          <p class="told"><span aria-live="polite">A computer reads this page for now. Press, and read it in your own voice.</span> <button class="agree" type="button" hidden>The voice is right</button></p>
+        </div>
+        <div class="onward part">
+          <button class="next" type="button"><span class="peek"><img src="../kit/art/s2.webp" alt="" width="400" height="400"></span><b class="cap">Next picture</b></button>
+          <button class="also" type="button" hidden>Add a picture</button>
+        </div>
+      </section>
+
+      <section class="room arrange" data-room="3" aria-label="Arrange">
+        <ol class="wall part" aria-label="The pages, in order"></ol>
+      </section>
+
+      <section class="room direct" data-room="4" aria-label="Direct">
+        <div class="slot at-page" data-slot="page"></div>
+        <div class="desk part">
+          <p class="clock"><b data-time>0:00.0</b> <span data-total></span></p>
+          <button class="rec-here" type="button"><svg aria-hidden="true"><use href="#i-mic"/></svg><span>Record page 1</span></button>
+          <div class="lines"><p class="words" data-words></p><textarea spellcheck="true" placeholder="Write what happens here"></textarea></div>
+          <p class="void">Nothing is on the tape yet.</p>
+        </div>
+        <div class="tracks part">
+          <div class="heads">
+            <span class="h-map">Whole tape</span><span class="h-scene">Scenes</span><span></span><span>Pictures</span><span>Words</span>
+            <div class="fader"><button type="button" data-mute="voice" aria-pressed="false">Voice</button><output></output><input type="range" min="0" max="100" value="100" data-mix="voice" aria-label="Voice level"><i class="meter" aria-hidden="true"></i></div>
+            <div class="fader"><button type="button" data-mute="melody" aria-pressed="false">Melody</button><output></output><input type="range" min="0" max="100" value="100" data-mix="melody" aria-label="Melody level"></div>
+            <div class="fader"><button type="button" data-mute="chime" aria-pressed="false">Chime</button><output></output><input type="range" min="0" max="100" value="100" data-mix="chime" aria-label="Chime level"></div>
+          </div>
+          <div class="lane">
+            <div class="map" aria-hidden="true"><div class="strips"></div><i class="frame"></i><i class="here"></i></div>
+            <div class="reel"><div class="tape">
+              <div class="flags"></div>
+              <div class="ruler" aria-hidden="true"></div>
+              <div class="clips"></div>
+              <i class="needle"><b role="slider" tabindex="0" aria-label="Playhead" aria-valuemin="0"></b></i>
+            </div></div>
+            <button class="begin" type="button"><svg aria-hidden="true"><use href="#i-camera"/></svg>Add pictures</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="room build" data-room="5" aria-label="Build">
+        <div class="slot at-page" data-slot="page"></div>
+        <div class="tree part"><h2>The file</h2><ul class="files"></ul></div>
+        <div class="code part">
+          <div class="sheet"><pre class="ink" aria-hidden="true"></pre><textarea class="type" aria-label="manifest.json, editable" spellcheck="false" autocomplete="off" autocapitalize="off" wrap="off"></textarea></div>
+        </div>
+        <div class="checker part">
+          <p class="verdict" role="status"></p>
+          <button class="begin" type="button">Add a page</button>
+          <div class="kept" hidden><button type="button">Show my unfinished edit</button><p></p></div>
+          <div class="answers"></div>
+        </div>
+      </section>
+    </div>
+
+    <p class="slip" role="status"></p>
+
+    <footer class="dial">
+      <div class="near">
+        <button class="undo" type="button" hidden><svg aria-hidden="true"><use href="#i-back"/></svg><span></span></button>
+        <button class="redo" type="button" hidden title="Put it forward again"><svg aria-hidden="true"><use href="#i-on"/></svg><span>Put it forward again</span></button>
+        <a class="exit" href="../index.html">All pages</a>
+      </div>
+      <div class="lights" role="group" aria-label="House lights">
+        <div class="groove"><div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="run"><button class="knob" type="button" role="slider" aria-label="How much of the studio to show" aria-valuemin="1" aria-valuemax="5" aria-valuenow="2" aria-valuetext="Tell, for a child with a grown-up"></button></div></div>
+        <div class="stops">
+          <button type="button" aria-pressed="false"><b>Listen</b><span>Anyone</span></button>
+          <button type="button" aria-pressed="true"><b>Tell</b><span>A child with a grown-up</span></button>
+          <button type="button" aria-pressed="false"><b>Arrange</b><span>A parent or teacher</span></button>
+          <button type="button" aria-pressed="false"><b>Direct</b><span>An author or producer</span></button>
+          <button type="button" aria-pressed="false"><b>Build</b><span>A developer</span></button>
+        </div>
+      </div>
+      <div class="far">
+        <button class="pair" type="button" aria-pressed="false">Side by side</button>
+        <button class="finish" type="button" hidden>Finish</button>
+        <button class="blanker" type="button">Start with a blank tape</button>
+        <p class="note">A prototype. Nothing you do here is saved.</p>
+      </div>
+    </footer>
+  </section>
+</main>
+
+<div class="moods" popover role="group" aria-label="Feeling of the music">
+  <button type="button" data-mood="Wonder"><svg aria-hidden="true"><use href="#m-Wonder"/></svg>Wonder</button>
+  <button type="button" data-mood="Adventure"><svg aria-hidden="true"><use href="#m-Adventure"/></svg>Adventure</button>
+  <button type="button" data-mood="Calm"><svg aria-hidden="true"><use href="#m-Calm"/></svg>Calm</button>
+  <button type="button" data-mood="Joy"><svg aria-hidden="true"><use href="#m-Joy"/></svg>Joy</button>
+  <button type="button" data-mood="Hush"><svg aria-hidden="true"><use href="#m-Hush"/></svg>Hush</button>
+  <button type="button" data-mood="Rain"><svg aria-hidden="true"><use href="#m-Rain"/></svg>Rain</button>
+  <button type="button" data-mood="Suspense"><svg aria-hidden="true"><use href="#m-Suspense"/></svg>Suspense</button>
+  <button type="button" data-mood="Melancholy"><svg aria-hidden="true"><use href="#m-Melancholy"/></svg>Melancholy</button>
+</div>
+
+<div class="menu" popover role="group" aria-label="More for this page">
+  <button type="button" data-act="picture">Change the picture</button>
+  <button type="button" data-act="add">Add pictures after this page</button>
+  <button type="button" data-act="words">Add a page of words after it</button>
+  <button type="button" data-act="scene">Start a scene here</button>
+  <button type="button" data-act="first">Move to the start</button>
+  <button type="button" data-act="last">Move to the end</button>
+  <button type="button" data-act="out">Take this page out</button>
+</div>
+
+<dialog class="last" aria-labelledby="last-title">
+  <div class="tape-side">
+    <div class="cassette">
+      <svg viewBox="0 0 640 410" aria-hidden="true">
+        <path class="drop" d="M34 40h572a22 22 0 0 1 22 22v310a22 22 0 0 1-22 22H34a22 22 0 0 1-22-22V62a22 22 0 0 1 22-22z"/>
+        <path class="shell-edge" d="M34 14h572a22 22 0 0 1 22 22v320a22 22 0 0 1-22 22H34a22 22 0 0 1-22-22V36a22 22 0 0 1 22-22z"/>
+        <path class="shell" d="M34 4h572a22 22 0 0 1 22 22v320a22 22 0 0 1-22 22H34a22 22 0 0 1-22-22V26A22 22 0 0 1 34 4z"/>
+        <path class="shell-light" d="M34 8h572a18 18 0 0 1 18 18v3a18 18 0 0 0-18-17H34a18 18 0 0 0-18 17v-3A18 18 0 0 1 34 8z"/>
+        <path class="foot-edge" d="M138 368l20-78h324l20 78z"/><path class="foot" d="M146 368l18-72h312l18 72z"/>
+        <g class="hole"><circle cx="196" cy="342" r="11"/><circle cx="444" cy="342" r="11"/><rect x="262" y="332" width="17" height="17" rx="3"/><rect x="361" y="332" width="17" height="17" rx="3"/></g>
+        <g class="screw"><circle cx="36" cy="28" r="7"/><circle cx="604" cy="28" r="7"/><circle cx="36" cy="344" r="7"/><circle cx="604" cy="344" r="7"/><path d="M31.5 28h9M599.5 28h9M36 339.5v9M604 339.5v9"/></g>
+        <path class="label" d="M66 38h508a12 12 0 0 1 12 12v204a12 12 0 0 1-12 12H66a12 12 0 0 1-12-12V50a12 12 0 0 1 12-12z"/>
+        <path class="band" d="M54 160h532v66H54z"/>
+        <rect class="window" x="172" y="152" width="296" height="84" rx="14"/>
+        <circle class="wound" cx="222" cy="194" r="37"/><circle class="wound" cx="418" cy="194" r="37"/><rect class="glass" x="262" y="170" width="116" height="48" rx="5"/>
+        <g class="hub"><circle cx="222" cy="194" r="25"/><circle class="bore" cx="222" cy="194" r="15.5"/><path d="M235.9 202.0L229.4 198.2M222.0 210.0L222.0 202.5M208.1 202.0L214.6 198.2M208.1 186.0L214.6 189.8M222.0 178.0L222.0 185.5M235.9 186.0L229.4 189.8"/></g>
+        <g class="hub"><circle cx="418" cy="194" r="25"/><circle class="bore" cx="418" cy="194" r="15.5"/><path d="M431.9 202.0L425.4 198.2M418.0 210.0L418.0 202.5M404.1 202.0L410.6 198.2M404.1 186.0L410.6 189.8M418.0 178.0L418.0 185.5M431.9 186.0L425.4 189.8"/></g>
+      </svg>
+      <div class="sticker"><span class="stamp"></span><textarea rows="1" maxlength="120" aria-label="The title, on the label of the tape" placeholder="Name your story" spellcheck="false"></textarea></div>
+    </div>
+  </div>
+  <div class="ask">
+    <div class="step" data-step="1">
+      <h2 id="last-title">One question for a grown-up</h2>
+      <label><span class="sum">What is 7 times 8?</span><input type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3"></label>
+      <p class="why">A small child cannot tap past this, so a voice never leaves by accident. It is a check and not a proof of who you are.</p>
+      <div class="keys"><button class="go" type="button">That is my answer</button><button type="button" data-close>Back to the story</button></div>
+    </div>
+    <div class="step" data-step="2" hidden>
+      <h2>Whose voice is on this tape?</h2>
+      <p class="heard" role="status"></p>
+      <label class="who" data-who="self"><input type="checkbox"><b>Mine</b><span>This is my own voice and I am happy to share it.</span></label>
+      <label class="who" data-who="child"><input type="checkbox"><b>A child I look after</b><span>I am this child’s parent or guardian and I agree to share this recording.</span></label>
+      <div class="which" hidden><p>Tap the pages the child reads.</p><div></div></div>
+      <label class="who" data-who="other"><input type="checkbox"><b>Somebody else</b><span>Another grown-up, or the children of a class.</span></label>
+      <label class="who" data-who="computer"><input type="checkbox" checked disabled><b>A computer</b><span></span></label>
+      <div class="who empty" data-who="empty"><label><input type="checkbox" checked><b></b></label><span></span><button type="button">Go and fill it</button></div>
+      <p class="why"></p>
+      <div class="keys"><button class="go" type="button">Make the tape</button><button type="button" data-close>Back to the story</button></div>
+    </div>
+    <div class="step" data-step="3" hidden>
+      <h2 tabindex="-1">Your tape is made</h2>
+      <dl><div><dt>Size</dt><dd data-size></dd></div><div><dt>Length</dt><dd data-length></dd></div><div><dt>Pages</dt><dd data-count></dd></div></dl>
+      <p class="passed"></p>
+      <details><summary>What the checker said</summary><ul class="answers"></ul></details>
+      <p class="why">In the app this saves the file. This is a prototype, and nothing you do here is saved.</p>
+      <div class="keys"><button class="go" type="button" data-listen>Listen to it</button><button type="button" data-close>Back to the story</button></div>
+    </div>
+  </div>
+</dialog>
+
+<input class="picker" type="file" accept="image/*" hidden aria-label="Choose pictures">
+
+<script src="../kit/engine.js"></script>
+<script src="../kit/story.js"></script>
+<script src="../kit/deck.js"></script>
+<script src="../kit/tape.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

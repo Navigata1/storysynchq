@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>State of the Union</title>
+<meta name="claude:search" content="Where StorySync stands on 24 December 2026: what survived from the first version, what is proven and what is not, how the desktop app behaved on Arch Linux, Ubuntu, Windows and macOS, how the design scores for each audience, how open the file format is, and what only the owner can do.">
+<meta name="description" content="Where StorySync stands: what works, what is broken, and what nobody has proved yet.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a1b3d'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23f6c85f'/%3E%3Cpath d='M13 10.5v11l9-5.5z' fill='%232a1b3d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit/type.css">
+<link rel="stylesheet" href="report.css">
+<script src="report.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="bar"><a href="index.html"><b>StorySync</b></a>
+    <nav aria-label="Pages"><a href="index.html">Three front pages</a><a href="studio/index.html">Studio prototype</a><a href="union.html" aria-current="page">State of the Union</a><a href="plan.html">Plan of attack</a></nav></div>
+  <div class="head">
+    <div>
+      <h1>Where StorySync stands</h1>
+      <p>StorySync turns your pictures and your voice into a storybook that reads itself, with a melody underneath and the words lighting up. The heart of it works.</p>
+      <p>A short story works on one device, in the browsers tested so far. The part a family cares about most, recording here and opening the link there, has never been proved on the live site.</p>
+      <p class="when">24 December 2026</p>
+    </div>
+    <figure>
+      <div class="turn"><img class="on" src="img/arch-1.webp" width="2400" height="1500" alt="Page one. On the left a terminal lists the installed storysync package. On the right the StorySync app shows a painted night sky, with a word lit in the sentence below it."><img src="img/arch-2.webp" width="2400" height="1500" alt="Page two. The app shows a smiling star in a nightcap on a cloud above a village." aria-hidden="true"><img src="img/arch-3.webp" width="2400" height="1500" alt="Page three. The app shows the little star among sleepy bigger stars." aria-hidden="true"></div>
+      <div class="turner"><button type="button">Turn the page</button><span role="status">Page 1 of 3</span></div>
+      <figcaption>The new desktop app on Arch Linux, playing a finished story, which we call a tape. It made this tape itself. Omarchy, the first system we aim for, is built from Arch.</figcaption>
+    </figure>
+  </div>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <h2>What the first versions promised, and what survived</h2>
+  <p>The first version, on 12 February 2026, was a writer’s workspace. The library book with a cassette arrived with the March site. The owner’s first written instructions to the AI were not kept with the code, so this compares today’s app with those two versions, and with the library memory in the project’s own notes.</p>
+  <table class="stack">
+    <thead><tr><th scope="col">The promise</th><th scope="col">Today</th><th scope="col">How it fared</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">A narrator reads to you</th><td>You can record a voice for every page. But the example story, the first one anybody hears, has no human voice. The browser reads it, and on a computer with no voices nobody reads it at all.</td><td class="state part">Unfinished</td></tr>
+      <tr><th scope="row">A chime tells you to turn the page</th><td>There is a page-turn sound, of paper and a soft knock, but the page turns itself, as it has since March. The bell that gave a child a job was never built.</td><td class="state bad">Missing</td></tr>
+      <tr><th scope="row">A melody behind the story</th><td>Eight feelings of music, made by the app as it plays, that dip under the voice. The March site had one steady hum, at a different pitch for each of six moods.</td><td class="state good">Alive</td></tr>
+      <tr><th scope="row">Words you can follow</th><td>Each word lights up as it is read. With a recorded voice the timing is an estimate, because the file has nowhere to store it.</td><td class="state good">Alive</td></tr>
+      <tr><th scope="row">Like PDF, for storybooks</th><td>There is a real file, a written spec, two schemas and a checker. There is no licence yet, and only one player.</td><td class="state part">Unfinished</td></tr>
+      <tr><th scope="row">From a child to a professional</th><td>Two levels, Simple and Advanced. Advanced adds a settings panel. It does not give a professional anywhere to work.</td><td class="state part">Unfinished</td></tr>
+      <tr><th scope="row">A storyboard at several heights at once</th><td>The very first version showed an editor, a plot grid, a corkboard and a timeline of one story. It was a mock-up, and none of it is in the app now.</td><td class="state bad">Lost</td></tr>
+      <tr><th scope="row">Children, authors, educators and families</th><td>The front page speaks mainly to families. Authors and teachers are not mentioned, and there is little for them to use.</td><td class="state part">Thinner</td></tr>
+    </tbody>
+  </table>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What is proven, what is broken, and what nobody knows</h2>
+  <p>The project keeps a list of twelve claims about itself. Eight are verified, one failed in Safari’s engine on a Mac, and three have never been settled.</p>
+  <div class="three">
+    <div><h3 class="state good">Proven by tests</h3><ul>
+      <li>A child’s whole journey in one browser: pictures, voices, music, the grown-up check, the finished tape, and playing it back. Tested by machine, in Chromium.</li>
+      <li>Published voices are saved as AAC, a sound format phones can play, or as WAV, a larger one, where AAC cannot be made.</li>
+      <li>The grown-up check, the consent record, deletion, and no trackers of our own.</li>
+      <li>The layout holds at every width tested, and an automated check finds no serious accessibility faults on the main pages.</li>
+      <li>The code behind a shared link stays under its 170 KB limit, not counting pictures or sound, with one kilobyte to spare.</li>
+    </ul></div>
+    <div><h3 class="state bad">Broken today</h3><ul>
+      <li><b>Safari’s engine can publish a voice nobody can play.</b> It happened in a test on a Mac in November, and again on 24 December in the desktop app on macOS 26, where it is now repaired. The website’s own fix has waited in pull request 13 since 16 November.</li>
+      <li><b>A full-length story may not save.</b> Eight pages finished on the live site without signing in ended with no link, and the finished story was not kept. The unfinished one was still there after a reload. With recordings of 37 seconds, only five of its pages were. The last screen said both that the story was safe and that no copy was kept.</li>
+      <li><b>On a tablet or computer, one tap deletes a page</b>, and nothing brings it back.</li>
+      <li><b>Opening your own saved tape in the Studio drops its voices.</b> That protects consent, and it also catches the person who made the tape. The player keeps them.</li>
+      <li><b>One line in the reader is too faint</b> to read easily, and the automated check misses it.</li>
+    </ul></div>
+    <div><h3 class="state part">Not known</h3><ul>
+      <li>Whether a link made on one phone opens on another, with no account, on the live site.</li>
+      <li>How the live site behaves on a real iPhone, Android phone, Mac or Windows PC. Almost every test so far ran in Chromium on Linux.</li>
+      <li>Whether a real four-year-old can do this. No child is on record as having tried.</li>
+      <li>Whether eight pages take under fifteen minutes. Nobody has timed it.</li>
+      <li>Whether the last database privacy update is in place. It is written, and the owner has to apply it.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>The desktop app, measured on each system</h2>
+  <p>The desktop app is new. There was none before 24 December, and now there is a working test build. On each system below, the app itself made a three-page story, saved the file, opened it again and played it to the last page.</p>
+  <!--PLATFORMS--><table class="stack systems"><thead><tr><th scope="col">System</th><th scope="col">Result</th><th scope="col">Voice in the finished file</th><th scope="col">Voice for pages with no recording</th><th scope="col">Size of the app</th></tr></thead><tbody><tr><th scope="row">Arch Linux<small>WebKitGTK 2.54.6, in a cloud machine with no real screen. Omarchy is built from Arch, but this is not Omarchy itself.</small></th><td class="state good">Works</td><td data-l="Voice in the file: ">AAC, 3 to 4 seconds of sound</td><td data-l="Reading voice: ">None. Nobody reads such pages aloud</td><td data-l="Size: ">4.8 MB, plus 10 MB of sound plugins on a new Omarchy</td></tr><tr><th scope="row">Ubuntu 24.04<small>WebKitGTK, on GitHub’s machine.</small></th><td class="state good">Works</td><td data-l="Voice in the file: ">AAC, 3.0 seconds of sound</td><td data-l="Reading voice: ">None</td><td data-l="Size: ">Debian package 5.1 MB, AppImage 84 MB</td></tr><tr><th scope="row">Windows<small>Edge WebView2 158, on GitHub’s Windows Server 2025.</small></th><td class="state good">Works</td><td data-l="Voice in the file: ">AAC, 3.0 seconds of sound</td><td data-l="Reading voice: ">Three Microsoft voices</td><td data-l="Size: ">4.5 MB installer, unsigned</td></tr><tr><th scope="row">macOS 26<small>WebKit in macOS 26, on GitHub’s Apple silicon machine.</small></th><td class="state good">Works</td><td data-l="Voice in the file: ">AAC, 3.1 seconds of sound</td><td data-l="Reading voice: ">Several Apple voices</td><td data-l="Size: ">5.1 MB disk image, unsigned</td></tr><tr><th scope="row">macOS 15<small>WebKit in macOS 15, on GitHub’s Apple silicon machine.</small></th><td class="state good">Works</td><td data-l="Voice in the file: ">AAC, 3.1 to 3.3 seconds of sound</td><td data-l="Reading voice: ">Several Apple voices</td><td data-l="Size: ">5.2 MB disk image, unsigned</td></tr></tbody></table>
+  <p class="note">None of these machines has a person or a working microphone, so a test tone stood in for the voice. That tests the steps after the microphone, and nothing about the microphone itself. The tests ran the program directly. Nobody has yet opened the Windows, macOS or Ubuntu installers, or tried the app on Omarchy.</p>
+  <div class="pair">
+    <figure><img class="shot" src="img/windows.webp" width="1024" height="768" alt="StorySync in a window on Windows, playing page two of a story with the word 'cats' lit."><figcaption>Windows, playing the tape it had just made.</figcaption></figure>
+    <figure><img class="shot" src="img/macos.webp" width="1024" height="768" alt="StorySync in a macOS window, playing the same page with the word 'rooftops' lit."><figcaption>macOS 26, doing the same.</figcaption></figure>
+  </div>
+  <h3 style="margin-top:56px">What building it turned up</h3>
+  <ul class="list">
+    <li><b>Linux.</b> The web engine writes an empty file when it records the microphone directly, puts the wrong length in AAC files, stamps many pieces of sound with the same time, and sometimes never says a sound has finished. Once it said a recording was done a second early. The app works around all five.</li>
+    <li><b>Windows.</b> From the second start, the website’s offline helper answered for the app’s own pages, and a tape opened on an error page. It is switched off inside the app.</li>
+    <li><b>macOS.</b> On macOS 26 the web engine describes its AAC sound wrongly, and the first voices the app published there could not be played. The app now leaves the bad description out. Pull request 13 fixes the same fault for Safari.</li>
+    <li><b>Everywhere.</b> A link shared from the app opens on no other device yet. Share the file instead.</li>
+  </ul><!--/PLATFORMS-->
+</div></section>
+
+<section><div class="wrap">
+  <h2>How well the design serves each person</h2>
+  <p>These scores are a judgement, out of ten, made by using the app and measuring its screens. They are not survey results.</p>
+  <ul class="bars">
+    <li><b>Parent</b><i style="--n:7">7 of 10</i><span>The whole path is there. Too many buttons, and text too small to read at bedtime.</span></li>
+    <li><b>Developer</b><i style="--n:7">7 of 10</i><span>A clear protocol page and a real file, but the schema and the checker disagree in places.</span></li>
+    <li><b>Child</b><i style="--n:4">4 of 10</i><span>Simple mode shows twenty controls before the story has a single picture.</span></li>
+    <li><b>Author</b><i style="--n:4">4 of 10</i><span>No board, no timeline, no way to see the story whole.</span></li>
+    <li><b>Teacher</b><i style="--n:2">2 of 10</i><span>Nothing to plan with, nothing to print, no place for a class.</span></li>
+  </ul>
+  <div class="pair">
+    <div><h3>Worth protecting</h3><ul class="list">
+      <li>The paper cassette label, the liner notes and the inked consent stamp. They come from the library cassette this began with.</li>
+      <li>The reader on a phone. The picture takes 41% of the screen, one word lights at a time, and the controls fade away.</li>
+      <li>The refusal to track anybody.</li></ul></div>
+    <div><h3>Worth replacing</h3><ul class="list">
+      <li>Navy, amber glow, glass and stars. Many apps look like this, and it says nothing of a library book.</li>
+      <li>On a tablet held sideways, a drawing that fills 11% of the studio and 36% of the reader. The picture should lead in both.</li>
+      <li>Small spaced-out capitals. On a phone, about a third of the letters in Simple mode are under 12 pixels.</li></ul></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>An open format in the making, with one player so far</h2>
+  <p>The source and the spec are public, but nobody else has permission to use them yet.</p>
+  <ul class="list">
+    <li><b>There is no licence.</b> Without one, nobody else has the right to change the code or the spec, or to ship them. This is the first thing to fix, and the owner’s to choose.</li>
+    <li><b>The spec, the schema and the checker disagree.</b> Out of 26 test files, the schema and the checker gave different answers on 16. Tapes made in the Studio fail the project’s own schema over one word.</li>
+    <li><b>The melody is not in the file.</b> A tape carries the word for a feeling, such as Wonder, and leaves the player to know what it sounds like. A second player could not match it.</li>
+    <li><b>Consent travels with the tape as a note, not as proof.</b> Anybody can edit it. It should be described that way.</li>
+    <li><b>A hostile file can freeze the player.</b> A small test tape that unpacks to 1.5 GB locked the page for more than ten seconds. There is no limit yet.</li>
+    <li><b>Others came first and deserve credit.</b> SIL’s Bloom makes talking books, and EPUB can already match words to a voice. What looks new here is the combination: a voice kept in a format most phones can play, a consent note for each voice, and music that knows when to step back.</li>
+  </ul>
+</div></section>
+
+<section><div class="wrap">
+  <h2>What only the owner can do</h2>
+  <ul class="list">
+    <li><b>Choose a licence.</b> The recommendation is Apache 2.0 for the code, the Community Specification License for the spec, and CC0 for the schemas and the example tape, with the name kept as a trademark. A lawyer should look at it.</li>
+    <li><b>Apply the database privacy update</b> to the live site, then let the cloud test run against it.</li>
+    <li><b>Run pull request 13 on a Mac</b> and merge it, so Safari stops losing voices.</li>
+    <li><b>Read the example story aloud.</b> Eight short pages. It should be the first voice anybody hears.</li>
+    <li><b>Decide when a reopened tape may keep its voices.</b> The Studio drops them today to protect consent.</li>
+    <li><b>Decide on the light.</b> The redesign has a light screen for making and a dark one for listening. That replaces the navy look the project locked in earlier.</li>
+    <li><b>Retire the old page.</b> The March app is still public at /classic, with prices for plans nobody can buy and a promise to track what students read.</li>
+    <li><b>Find the first written instructions</b> and keep them with the code, so the next review can hold the app to them.</li>
+  </ul>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="plan.html">Next: the plan of attack</a><a href="https://github.com/Navigata1/storysynchq" target="_blank" rel="noopener">Source</a><p>StorySync, a product of Island Development Crew. The pictures in the example story were made by a computer.</p></div></footer>
+<script>
+{
+  const pages = [...document.querySelectorAll(".turn img")], button = document.querySelector(".turner button");
+  let at = 0;
+  const turn = () => {
+    at = (at + 1) % pages.length;
+    pages.forEach((page, i) => { page.classList.toggle("on", i === at); page.ariaHidden = String(i !== at); });
+    document.querySelector(".turner span").textContent = `Page ${at + 1} of ${pages.length}`;
+  };
+  button.onclick = turn;
+  document.querySelector(".turn").onclick = turn;
+}
+</script>
+</body>
+</html>

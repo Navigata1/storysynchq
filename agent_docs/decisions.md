@@ -875,3 +875,20 @@ deleting the story forgets it everywhere.**
   The cloud library could not be reached, so a cloud copy may still be there." A cloud-only
   tape whose cloud cannot be reached keeps its draft and places.
 - Judged by tests/a2-codec.spec.ts and tests/a2-pullout.spec.ts (contract A15, A16).
+
+## 2026-12-24 · A desktop app, three front pages and a redesign, all proposed on one branch
+- `desktop/` holds a Tauri 2 shell around the static export (`STORYSYNC_EXPORT=1`), built and driven
+  in CI on Windows, macOS and Ubuntu, and by hand on Arch Linux. It is an unsigned test build.
+  Tauri was chosen over Electron for size and because WebKitGTK publishes AAC on Linux, where
+  Chrome and Chromium cannot. Five WebKitGTK sound faults are worked around inside the shell
+  (`desktop/README.md`). The shell switches the website's service worker off, because on Windows it
+  answered for pages that live in the program.
+- `docs/launch/` holds three working front pages, a prototype studio, a State of the Union and a
+  plan. They are static, sit outside the app, and change nothing on the live site. The hang-up bag
+  is recommended for the front: three of four blind AI reviewers put it first, against the page the
+  builder preferred (House lights). No family has been asked yet.
+- `docs/redesign-direction.md` proposes replacing Simple and Advanced with one dial: Listen, Tell,
+  Arrange, Direct, Build. It also proposes making in daylight, which would reverse the locked navy
+  background. **Both wait for the owner.**
+- Left alone on purpose: `src/lib/audio/transcode.ts`. PR #13 rewrites the lines that would hold the
+  permanent fix for WebKitGTK's repeated AAC timestamps, so that fix follows #13.

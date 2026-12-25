@@ -1,0 +1,59 @@
+/* The frame is plain on purpose: every strong colour on this page belongs to one of the three. */
+/* Only the letters in the two door labels. */
+@font-face{font-family:"Door Bag";src:url(data:font/woff2;base64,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)format("woff2")}
+@font-face{font-family:"Door Tape";src:url(data:font/woff2;base64,d09GMgABAAAAAAVQABAAAAAACiQAAATzAAEAAAAAAAAAAAAAAAAAAAAAAAAAAAAAGhYbgXIcKgZgP1NUQVRMAHQRCAqGbIVPATYCJAMwCxoABCAFhFoHIAwHG1MIUZRRTirAFwkcXmV+GloGxYQY4qAeLomHcssvNpzmP71X/bmValVl6IwzdpZE1mR6/YRfOUdzQywtE78iGqG55xfb/HZDGjlC/Ndt378kCSyRgMMSSYLSJpdII77+B1iHHX3//73j29Z/omw+jAILqMz+bGyOCrOxBlhpIGXhwL3B4gmWBtTJ5trUjV6uUwQQavnrJiCACgAAhhCBEEBIko+t9Xe3nHP3wjDn4ACcGQlXPwhzNbhFOCZhhIQ/XcUBJBAhTkT2r2LaKwH6+3FwAbu9B13BvtTgXfOPvguYPYIVnJMnB5wsTG4AKQIAwCUOjGJSELjFmbVmCp1ftwFG85qgaHAC+2oRYMm8Pf3y/Q3UQdZqsR/WuT80Y9twOxvgG23Sk4BN7JhJiw0j7mOAYAyQib190eQJmHAazAP0W8+V+UgwnD9CQKOiAVAwLFHA/sAof5R3ci7kepr8819O0xYjGb5QDLsdJGzK876KO2qn7bbabJON1kVv5Drqdn4AogKAcIAv0AzQQRZYmBhyiOK6wr34hgbFvENEqjySPMN9HCr5oUe0W/Tm2S0y38IASeaxR2LRnQOAWGcu7y0Xe73AzINSYs0dsejRsUhxwLI6LL5/+TjRIuuJeMTZXove1BZthUMyefix1ZwzLav94senicxTj8SiC0d2ADNPPlWueOPYqW69+ZBzn798OEqaeFqdfcxjl85R3YMr0psPE4q57ZDMcQPsiuog23YS7duCN/CxWTt5/K22sV2z3Q6og1j05lG6QJe4lJ6cAGbuPHqxvyJIdpCQEJh5NN17PHMmKVDd+mGrGohfZXoTn5VRWVWVDUckbpTdwqJM/5TYdG+g+yR38Zw6DWan9Ow4PaFOk+r3Adw/a9CdqQkZo79s65praC0CnGPCGv/xKlxrPcSvZVTw2vnYJct6p/m71eYrrJNwlU43fBMajSivmdS9+/i8oypmzM2cflAPTzs4I0P75ZefYn31yyaGy34ry1tM6tGt+aRlFb37LSlrOKFb6t2IsL+zIz8kV7FT2RmNWuWPiLRayPBg96eojPMZMKwTinvQ9Tp+iXW7ZuV0adD4RH6EtaBLeOLSoEQNhvfElrde7/OX3sqnC151bbTQ5oMWDL8VsrXbNPQmQbrpDDVXn67waeb276WXNRlVXjOpR7f61iMqGiUYvtNLXX+VZMw4qIfrB2dkpptXdN/Yn37+BamyslWMXrdc6TylZ+LmeVtmTZn1RcLptKpB1n0LADDjSxAAhtr/rWjTw6/yN7c6TfkRgI//RZ8E4Ic2pTF2gp3nqM0TADgxAEDwwdsdj4bg/6IGyIPeaq3VqkmE1wOJzduoJ/S6ORcfYSSX4uFB8H1hYcCxjQ1QBuSBcT52UdDgAXAAKiKaA4jx9QApir2p5HrIITIqctKSIvdVmPpBBKiZXBBBZB7yIDArDJGFuwui9jimjkjsC1iagYh8uUbq+AFzLFEL4AzrJUK0BCIuiUMdLIOSCEhNurdhKJYayZFjANt/VYbp6iMS6GkhELKYTKqjra+Y1Nu1diMKdxtSsAKTX+UTLiQt46PAULZcufJUaGHvYG3sR3UHHmQOraxIiPTirJmMGTKM0Qfwj6FU12u8r2sEoDMPX9h5ks8d5yWWgOlzHwhQ/7COp3wWd3l2H6NCRQAAe6g28L0Qe+74UgAAAA==)format("woff2")}
+#hub[hidden], #viewer[hidden] { display: none; }
+.intro { padding: clamp(28px, 3.2vw, 44px) 0 clamp(22px, 2vw, 30px); }
+.intro h1 { font-size: clamp(38px, 4.2vw, 60px); }
+.intro p { max-width: none; margin-top: 12px; font-size: clamp(18px, 1.4vw, 20px); }
+
+.doors { display: grid; grid-template-columns: 1.55fr 1fr 1fr; height: clamp(560px, 100svh - 176px, 900px); }
+.doors li { min-width: 0; min-height: 0; }
+.doors a { position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; height: 100%; text-decoration: none; overflow: hidden; }
+picture { display: contents; } source { display: none; }
+.doors img { width: 100%; height: 100%; object-fit: cover; object-position: 0 0; transition: transform .7s cubic-bezier(.3, .7, .15, 1); transform-origin: 0 0; }
+.doors a:hover img { transform: scale(1.035); }
+.doors a:focus-visible { outline-offset: -8px; outline-width: 4px; }
+.doors span { position: relative; z-index: 1; background: inherit; padding: 20px clamp(20px, 2.4vw, 36px) 24px; display: grid; grid-template-columns: 1fr auto; gap: 2px 20px; align-items: center; }
+.doors b { white-space: nowrap; font-size: clamp(24px, 2.1vw, 31px); line-height: 1.15; font-weight: 500; }
+.doors em { font-style: normal; font-size: 17px; grid-row: 2; }
+.doors i { font-style: normal; font-weight: 600; font-size: 16px; grid-row: 1 / 3; grid-column: 2; background: var(--key); color: var(--plum); padding: 9px 16px; border-radius: 22px; }
+.d-lights a { background: #1f122f; color: #fbf3e6; } .d-lights b { font-family: Literata, serif; } .d-lights a:focus-visible { outline-color: var(--key); }
+.d-bag a { background: #0f5257; color: #fff; } .d-bag b { font-family: "Door Bag", serif; } .d-bag a:focus-visible { outline-color: #fff; }
+.d-tape a { background: #0f0f11; color: #fff; } .d-tape b { font-family: "Door Tape", sans-serif; } .d-tape a:focus-visible { outline-color: #ffc42e; }
+
+.why { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px clamp(28px, 4vw, 60px); margin-top: 36px; }
+#hub .how { margin-top: 28px; max-width: 72ch; }
+.why li { border-top: 2px solid var(--ink); padding-top: 18px; }
+.why h3 { margin-bottom: 8px; }
+.more { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 40px clamp(24px, 3vw, 44px); margin-top: 40px; }
+.more a { display: block; text-decoration: none; }
+.more img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 6px; }
+.more h3 { margin: 20px 0 8px; } .more a:hover h3 { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .18em; }
+
+#viewer { position: fixed; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr); background: var(--page); }
+#viewer iframe { width: 100%; height: 100%; border: 0; display: block; }
+.vbar { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 4px 20px; border-bottom: 1px solid var(--line); font-size: 16px; }
+.vbar a { display: inline-block; line-height: 44px; text-decoration: none; white-space: nowrap; }
+.vbar .all { font-weight: 600; } .vbar .all::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 10px; border: solid currentColor; border-width: 0 0 2px 2px; transform: rotate(45deg); }
+.vbar nav { display: flex; gap: 24px; }
+.vbar a:hover { text-decoration: underline; }
+.vbar [aria-current] { font-weight: 600; box-shadow: inset 0 -3px var(--rose); text-decoration: none; }
+.vbar label { display: none; }
+.vbar select { font: inherit; color: inherit; background: var(--tint); border: 1px solid #8d8299; border-radius: 6px; height: 44px; padding: 0 12px; max-width: 58vw; }
+
+@media (max-width: 1000px) { .vbar nav { display: none; } .vbar label { display: block; } }
+@media (max-width: 1160px) { .doors i { font-size: 15px; padding: 8px 12px; } .doors em { white-space: nowrap; } .doors span { column-gap: 12px; } }
+@media (max-width: 1000px) {
+  .doors { grid-template-columns: repeat(2, minmax(0, 1fr)); height: auto; }
+  .doors a { height: 640px; }
+  .d-bag { grid-column: 1 / -1; }
+  .doors .d-bag a { height: auto; grid-template-rows: 58vw auto; } /* ends above the headline in the picture */
+}
+@media (max-width: 860px) { .why, .more { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 600px) {
+  .doors { grid-template-columns: minmax(0, 1fr); }
+  .doors a, .doors .d-bag a { height: min(118vw, 640px); grid-template-rows: minmax(0, 1fr) auto; }
+  .doors .d-lights a { height: min(111vw, 604px); } /* the picture stops between the painting and the headline */
+  .doors i { position: absolute; grid-area: auto; right: 18px; bottom: calc(100% + 18px); font-size: 16px; padding: 9px 16px; background: var(--plum); color: #fff; } /* no room beside the name */
+}

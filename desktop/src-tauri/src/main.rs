@@ -1,6 +1,6 @@
 //! The StorySync desktop shell. It serves the exported web app from inside the binary and adds
-//! the three things a browser tab cannot: a window of its own, double-click for .storysync files,
-//! and a real place on disk for saved tapes. The web app itself is unchanged.
+//! what a browser tab cannot give: a window of its own, .storysync files that open in it, and on
+//! Linux a recorder whose sound phones can play. The web app itself is unchanged.
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
 use std::{path::PathBuf, sync::Mutex};

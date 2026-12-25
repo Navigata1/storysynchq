@@ -1,9 +1,10 @@
 # StorySync on the desktop
 
-The website, unchanged, in a window of its own. The shell ([Tauri 2](https://v2.tauri.app)) adds the
-three things a browser tab cannot give: double-click a `.storysync` file to open it, save tapes to a
-real folder, and record on Linux in a format every phone can play. The program is about 9 MB because
-it uses the web engine each system already has.
+The website, unchanged, in a window of its own. The shell ([Tauri 2](https://v2.tauri.app)) adds two
+things a browser tab cannot give. It registers `.storysync` files, so that a double-click should open
+them (nobody has tried the double-click yet), and it records on Linux as AAC, which phones can play.
+Saved tapes go to Downloads. The program is about 9 MB because it uses the web engine each system
+already has.
 
 This is a working test build, not a release. Nobody has signed it, and no person has used it yet.
 
@@ -37,8 +38,10 @@ To build one yourself: Node 24, Rust, and Tauri's
 npm ci
 STORYSYNC_EXPORT=1 npm run build           # the website as plain files, in out/
 cd desktop
-npx @tauri-apps/cli@2.13.1 build           # the app and its installer
+npx @tauri-apps/cli@2.13.1 build           # the app, and its installer on Windows and macOS
 ```
+
+On Linux, add `--bundles deb,appimage` to that last line. Without it, no installer is made.
 
 ## How it is tested
 
@@ -66,7 +69,7 @@ day. `src-tauri/src/linux-sound.js` works around all five, on Linux only.
 | Record straight to AAC | States the wrong length (2.995 s for 4.16 s) | Records Opus; the app's own AAC step makes the published file |
 | Encode AAC | Gives the 46 or so packets in each second the same timestamp | Counts the packets and stamps them |
 | Say when a sound has ended | Sometimes never says it, so the page never turns | Says it when the sound has stopped at its end |
-| Finish encoding | Once, in six takes, it said it was done a second early, and the voice was cut short | Waits for the last packet. If it never comes, the app saves the voice as WAV, whole |
+| Finish encoding | Once, in fifteen takes on Ubuntu, it said it was done a second early, and the voice was cut short | Waits for the last packet. If it never comes, the app saves the voice as WAV, whole |
 
 The third one belongs in the website too (`src/lib/audio/transcode.ts`): counting packets is right
 in every browser. It waits for pull request #13, which rewrites the same line.
@@ -87,7 +90,7 @@ in every browser. It waits for pull request #13, which rewrites the same line.
 
 - **A public web address for shared tapes.** Links made in the app start with the app's own address
   (`tauri://localhost`, or `http://tauri.localhost` on Windows) and open nowhere else. Share the `.storysync` file until that address is a setting.
-- **A voice for tapes without a recording.** WebKitGTK has no speech voices, so the demo tape is
-  silent in the Linux app.
+- **A voice for tapes without a recording.** WebKitGTK has no speech voices, so nobody reads the
+  demo tape aloud in the Linux app. The melody still plays.
 - **A licence.** `linux/PKGBUILD` says `LicenseRef-none-chosen-yet` until the owner picks one.
 - **Signing and updates**, on Windows and macOS.

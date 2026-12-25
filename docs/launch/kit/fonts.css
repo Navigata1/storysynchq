@@ -1,0 +1,11 @@
+/* Self-hosted, all SIL Open Font License 1.1. Nothing is requested from another server. */
+@font-face{font-family:Andika;src:url(fonts/andika-latin-400-normal.woff2)format("woff2");font-weight:400;font-display: block}
+@font-face{font-family:Andika;src:url(fonts/andika-latin-400-italic.woff2)format("woff2");font-weight:400;font-style:italic;font-display: block}
+@font-face{font-family:Andika;src:url(fonts/andika-latin-700-normal.woff2)format("woff2");font-weight:700;font-display: block}
+@font-face{font-family:Caprasimo;src:url(fonts/caprasimo-latin-400-normal.woff2)format("woff2");font-display: block}
+@font-face{font-family:Archivo;src:url(fonts/archivo-latin-standard-normal.woff2)format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display: block}
+@font-face{font-family:Literata;src:url(fonts/literata-latin-standard-normal.woff2)format("woff2");font-weight:200 900;font-display: block}
+@font-face{font-family:Literata;src:url(fonts/literata-latin-standard-italic.woff2)format("woff2");font-weight:200 900;font-style:italic;font-display: block}
+@font-face{font-family:"Schibsted Grotesk";src:url(fonts/schibsted-grotesk-latin-wght-normal.woff2)format("woff2");font-weight:400 900;font-display: block}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-latin-400-normal.woff2)format("woff2");font-weight:400;font-display: block}
+@font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-latin-700-normal.woff2)format("woff2");font-weight:700;font-display: block}
