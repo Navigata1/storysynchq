@@ -41,6 +41,11 @@ export class NarrationRecorder {
     return this.recorder?.state === "recording";
   }
 
+  /** The open microphone, for a level meter; null when nothing is being recorded. */
+  get input(): MediaStream | null {
+    return this.stream;
+  }
+
   /**
    * Requests the mic and starts recording. Throws a MicPermissionError string
    * so callers can show a recovery UI instead of a dead button.
@@ -71,11 +76,13 @@ export class NarrationRecorder {
   stop(): Promise<RecordingResult> {
     return new Promise((resolve, reject) => {
       const recorder = this.recorder;
-      if (!recorder || recorder.state === "inactive") {
+      // a microphone that was unplugged ends the recording by itself: what it heard until then still counts
+      const over = recorder?.state === "inactive";
+      if (!recorder || (over && !this.chunks.length)) {
         reject(new Error("Not recording"));
         return;
       }
-      recorder.onstop = () => {
+      const finish = () => {
         const mimeType = recorder.mimeType || this.chunks[0]?.type || "audio/webm";
         const blob = new Blob(this.chunks, { type: mimeType });
         const duration = (performance.now() - this.startedAt) / 1000;
@@ -83,6 +90,8 @@ export class NarrationRecorder {
         this.recorder = null;
         resolve({ blob, mimeType, duration });
       };
+      if (over) return finish();
+      recorder.onstop = finish;
       recorder.stop();
     });
   }
