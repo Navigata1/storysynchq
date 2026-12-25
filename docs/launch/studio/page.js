@@ -15,7 +15,7 @@
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
   const clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
   const secs = (t) => `${t.toFixed(1)} s`;
-  const kb = (n) => (n > 1e6 ? `${(n / 1048576).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1024))} KB`);
+  const kb = (n) => (n > 1e6 ? `${(n / 1e6).toFixed(1)} MB` : `${Math.max(1, Math.round(n / 1e3))} KB`);
   const and = (list) => list.join(", ").replace(/, ([^,]*)$/, " and $1");
   /** [1, 2, 3, 5] as "pages 1 to 3 and 5". */
   const pagesOf = (list) => {
@@ -2325,6 +2325,7 @@
       deck.solo = false;
       deck.play(0);
     };
+    box.addEventListener("mousedown", (e) => e.detail > 1 && !e.target.closest("input, textarea") && e.preventDefault()); // the second half of a double press belongs to Finish
     return {
       box,
       async open() {

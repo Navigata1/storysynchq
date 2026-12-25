@@ -12,7 +12,7 @@ Open `index.html` in a browser. Nothing to install or build, and it works from t
 | `union.html` | State of the Union: what works, what is broken, what nobody has proved |
 | `plan.html` | Plan of attack, and how to run StorySync on Omarchy, Windows and macOS |
 
-`kit/` is shared by the pages. `engine.js` is the app's own melody, packer and checker, bundled from `src/lib` by `kit/build-kit.sh`, so the pages play and pack real tapes. `kit/embed.py` writes a page's fonts into its own `fonts.css`, which a sandboxed frame needs. `deck.js` plays a story, `tape.js` builds and opens a real `.storysync` file.
+`kit/` is shared by the pages. `engine.js` is the app's own melody, packer and checker, bundled from `src/lib` by `kit/build-kit.sh`, so the pages play and pack real tapes. A sandboxed frame needs fonts carried inside the styles: `kit/embed.py` writes them into `fonts.css` for House lights and The blank tape, The hang-up bag has its own `type.css`, and the other pages share `kit/type.css`. `deck.js` plays a story, `tape.js` builds and opens a real `.storysync` file.
 
 ## Where things came from
 

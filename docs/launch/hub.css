@@ -54,6 +54,6 @@ picture { display: contents; } source { display: none; }
 @media (max-width: 600px) {
   .doors { grid-template-columns: minmax(0, 1fr); }
   .doors a, .doors .d-bag a { height: min(118vw, 640px); grid-template-rows: minmax(0, 1fr) auto; }
-  .doors .d-lights a { height: min(111vw, 604px); } /* the picture stops between the painting and the headline */
+  .doors .d-lights a { height: calc(103.3vw + 101px); } /* the picture stops just under the headline; 101px is the label */
   .doors i { position: absolute; grid-area: auto; right: 18px; bottom: calc(100% + 18px); font-size: 16px; padding: 9px 16px; background: var(--plum); color: #fff; } /* no room beside the name */
 }

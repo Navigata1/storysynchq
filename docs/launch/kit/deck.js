@@ -256,7 +256,7 @@
     /** Record a page in the visitor's own voice. Call from a click. Nothing is stored or sent. */
     async record(page = this.page) {
       this.pause();
-      if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder)
+      if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder || document.featurePolicy?.allowsFeature("microphone") === false)
         throw Object.assign(new Error("No microphone here"), { name: "NotSupportedError" });
       const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
       this.pause(); // the story may have been started while the browser was asking

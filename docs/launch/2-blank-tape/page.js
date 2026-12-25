@@ -1033,6 +1033,7 @@
     houseNow = t;
     insert(t);
     $("house").hidden = true;
+    say("The first tape is back in. Switch a layer off.");
   };
   let drags = 0;
   addEventListener("dragenter", () => document.body.classList.toggle("dragging", ++drags > 0));

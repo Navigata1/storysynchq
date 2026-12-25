@@ -46,6 +46,7 @@ for (const b of bags) {
 
 /* ---------- the book ---------- */
 const wall = $(".wall");
+wall.addEventListener("mousedown", (e) => e.detail > 1 && !e.target.closest("input") && e.preventDefault()); // the second half of a double press selects nothing
 const set = $(".set");
 const book = $(".book");
 const leaf = $(".leaf");
@@ -414,7 +415,7 @@ async function startTake() {
   try {
     take = await deck.record(0);
   } catch {
-    says.innerHTML = `No microphone here. Allow one and press again, or <a href="https://storysynchq.vercel.app/studio" target="_blank" rel="noopener">read it in the maker</a>.`;
+    says.innerHTML = `No microphone here. Allow one and press again, or <a href="https://storysynchq.vercel.app/studio" target="_blank" rel="noopener">read it in the Creator</a>.`;
     return;
   } finally {
     asking = false;

@@ -413,7 +413,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 24px; border-radius
 }
 @media (min-width: 860px) { .stops span { display: block; } }
 /* where there is no room for five lines, the stop you are on says who it is for */
-@media (max-width: 859px) { .apron .stops [aria-pressed="true"] span { display: block; white-space: nowrap; margin: 0 -60px; } }
+@media (max-width: 859px) { .apron .stops [aria-pressed="true"] span { display: block; white-space: nowrap; margin: 0 -60px; pointer-events: none; } }
 @media (min-width: 1000px) {
   .apron { padding-top: 18px; }
   .dial { --knob: 76px; }
@@ -449,7 +449,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 24px; border-radius
   .apron .dial { --knob: 50px; }
 }
 /* the picture takes the height that the headline and the two lines under it leave free */
-@media (max-width: 559px) { .main .listen .at-page { width: min(100%, calc(var(--room-h) - 134px - 28.7cqw)); } }
+@media (max-width: 559px) { .main .listen .at-page { width: min(100%, calc(var(--room-h) - 134px - 28.7cqw)); } .main .listen .words { font-size: calc(6.5cqw * var(--k, 1)); padding-top: 28px; } }
 @media (max-width: 559px) and (max-height: 779px) {
   .main .listen .at-play { width: 100px; margin-bottom: -24px; }
   .main .opening p { font-size: 15px; line-height: 1.4; margin-top: 8px; }
@@ -458,7 +458,6 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 24px; border-radius
   .main .tracks { --r-pic: 38px; --r-word: 20px; --r-voice: 46px; --r-mel: 46px; --r-chime: 33px; }
   .main .direct { --play: 60px; --rows: 267px; }
   .main .clock b { font-size: 26px; }
-  .main .listen .words { font-size: calc(6.5cqw * var(--k, 1)); padding-top: 28px; }
 }
 /* the wall of pages takes the height that the feelings under it leave free */
 @media (max-width: 559px) {
@@ -471,9 +470,16 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 24px; border-radius
   .main .shift { margin-top: 6px; } .main .arrange > .at-play { --row: 25px; }
 }
 
-/* a very short phone, or a squarish one: the pages go four across, and the play button moves up beside the title */
-@media (max-width: 559px) and (max-height: 700px), (max-width: 559px) and (max-height: 859px) and (min-aspect-ratio: 56/100) {
+/* on a narrow phone a card has room for the feeling's name or its picture, not both */
+@media (max-width: 393px) { .main .cap svg { display: none; } }
+@media (max-width: 343px) { .main .cap span { display: none; } .main .cap svg { display: block; margin-left: auto; } }
+
+/* a very short phone, or a squarish one: a tighter timeline */
+@media (max-width: 559px) and (max-height: 700px), (max-width: 559px) and (max-height: 779px) and (min-aspect-ratio: 56/100) {
   .main .direct { --rows: 251px; --least: 15px; row-gap: 4px; } .main .tracks { --r-voice: 42px; --r-mel: 42px; }
+}
+/* and the pages go four across, and the play button moves up beside the title */
+@media (max-width: 559px) and (max-height: 729px), (max-width: 559px) and (max-height: 859px) and (min-aspect-ratio: 56/100) {
   .main .arrange { --in: 16px; --free: calc((var(--room-h) - 256px) * 2); --card: calc((var(--w) - 24px) / 4); } .main .wall { grid-template-columns: repeat(4, 1fr); gap: 9px 8px; } .main .cap span { display: none; } .main .cap svg { display: block; margin-left: auto; }
   .main .tray-title { line-height: 60px; margin-bottom: 4px; }
   .main .arrange > .at-play { width: 60px; right: 16px; top: calc(14px + (var(--card) + 17px) * 2 + 9px); }

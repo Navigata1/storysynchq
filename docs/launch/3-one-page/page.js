@@ -720,7 +720,7 @@
       $(".check", this.root).textContent = fails
         ? `The app's own checker found ${fails} faults.`
         : `This ${you ? "story" : "file"} passes the app's own check${notes ? ` with one note: it holds a recorded voice, and nobody is down as saying yes to it. ${why}` : "."}`;
-      $(".when", this.root).textContent = you ? "as it will be once you publish" : "";
+      $(".when", this.root).textContent = you ? "as it will be once you publish, with your yes added" : "";
       this.mark();
     }
     /** Highlight the page that is up, and bring it into view inside the panel only. */
@@ -743,13 +743,13 @@
       if (now) list.scrollTo({ top: now.offsetTop + now.offsetHeight + 2 - list.clientHeight, behavior: still.matches ? "auto" : "smooth" });
     }
     async tree() {
-      const kb = (n) => (n > 1e6 ? (n / 1048576).toFixed(1) + "\u00a0MB" : Math.max(1, Math.round(n / 1024)) + "\u00a0KB");
+      const kb = (n) => (n > 1e6 ? (n / 1e6).toFixed(1) + "\u00a0MB" : Math.max(1, Math.round(n / 1e3)) + "\u00a0KB");
       const file = await pack().catch(() => null);
       const row = (name, size, cls = "", id = "") => `<li class="${cls}"${id && ` data-id="${id}"`}><span>${name}</span><span>${size}</span></li>`;
       const size = (path) => (file?.assets.get(path) ? kb(file.assets.get(path).length) : "");
       const m = manifest();
       $(".files", this.root).innerHTML =
-        row('<span class="one">brave-little-star</span><wbr>.storysync', ...(deck.yours.some(Boolean) ? ["not packed yet", "loose"] : [file ? kb(file.size) : ""])) +
+        row('<span class="one">the-brave-little-star</span><wbr>.storysync', ...(deck.yours.some(Boolean) ? ["not packed yet", "loose"] : [file ? kb(file.size) : ""])) +
         row("manifest.json", kb(new TextEncoder().encode(JSON.stringify(m, null, 2)).length), "in") +
         row("assets/", "", "in") +
         m.pages.map((p, i) =>
