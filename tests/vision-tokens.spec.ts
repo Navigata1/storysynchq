@@ -433,7 +433,7 @@ test.describe("T05a · tokens in the browser", () => {
     expect(thirdParty.urls()).toEqual([]);
   });
 
-  for (const route of ["/", "/read"] as const) {
+  for (const route of ["/read"] as const) {
     test(`${route}: tape label renders unchanged (guard)`, async ({ page }) => {
       await page.goto(route);
       const tape = page.locator('[data-sk="tape"]').first();

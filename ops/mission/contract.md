@@ -446,3 +446,56 @@ half a minute. It gives each run 80 seconds, then stops the app and records "FAI
 What must be true to pass is the same: the tape is saved, and it plays to the end. No mission
 judge changes. `ops/mission/ROOTSUMS` carries the workflow's new sum, and
 `ops/mission/contract.md` changes by this appended section.
+
+### A21 · 2026-12-25 · A new front page: its design tests are retired, its requirements move
+
+The owner asked for the front page to be rebuilt as The hang-up bag (`docs/launch/1-library/`), and
+`src/components/landing/` now holds that page instead of the cassette pressed into a deck. Tests that
+described the old drawing cannot pass on a page that is not that drawing. This amendment retires
+those and keeps what any front page of this app owes its visitors.
+
+**Deleted, because the page they measured is gone:** `tests/vision-landing-hero.spec.ts`,
+`tests/vision-landing-bands.spec.ts` and `tests/vision-landing-m6.spec.ts`.
+
+**Edited, only to take out the parts about the old page:**
+- `tests/critic-landing.spec.ts`: the describe "press play inserts the tape", and the two round-2
+  tests that press the old key. Everything about /protocol stays, and so do the two checks of `/`
+  that hold for any page: no sideways scroll, and a clean console.
+- `tests/wp-landing.spec.ts`: the describe "the hero plays the tape". /protocol, and the check of
+  `/` at every width from 320 to 1440, stay.
+- `tests/vision-landing-teaser.spec.ts`: the three tests of the teaser label on `/`. The Player's
+  cover and all label arithmetic stay.
+- `tests/vision-tape-stock.spec.ts`: the teaser, the hero cassette and the rule for `cassette.css`,
+  a kit part that nothing uses any more and that is deleted. Its two checks of a resting reel and
+  the check of how a reel is drawn move to the Player's cover, where the ink is the cover's own, and
+  the check that a big key is the 16 px one by default moves here from the m6 file.
+- `tests/vision-tokens.spec.ts`: the tape label is no longer drawn on `/`, so that guard runs on
+  `/read` alone.
+- `tests/vision-fidelity.spec.ts`: picture s01, the old hero. s02 to s10 stay.
+- `tests/studio-experience.spec.ts`: the two tests of the doors now press "Open a story" and "Make
+  one". The same two routes must open, in the same tab.
+
+**Where each requirement went.** `tests/front-page.spec.ts` is new and holds: one h1 that names
+the brand; a visible way to `/read`, `/studio`, `/protocol` and `/classic` at both sizes, in the
+same tab; headline, the line under it and first action above the fold, now at nine sizes instead
+of four; Press play within eight Tabs, started by Enter, with a ring on every stop on the way; a
+double press that starts one story; Back from another page to a page that still plays; stillness
+and full visibility under reduced motion; a footer promise at 4.5:1 or better with a privacy
+link; no invented numbers, no codec claim for the house tape, no `/s/` links; and a story that
+comes from `/public`, never typed into a component of the page or the kit, and never fetched as
+a manifest while the page runs.
+
+**Retired as design, with nothing in their place:** that Press play opens `/read?demo=1` within three
+seconds (the story now plays where you are, and `/read?demo=1` keeps its own tests); the insert
+animation and its 900 ms budget; the sky, the single glow, the gold pill, the doors that peek in, the
+share chip, the bands and the phone menu; and the rule that nothing loops, which the old page needed
+because it promised calm. The new page's own motion is bounded by the reduced-motion test.
+
+**Looser or stricter.** `ops/mission/judges/e2e-present.txt` loses the keys of the retired tests and
+gains the keys of the new file, so the new page's tests cannot quietly disappear either.
+`ops/mission/judges/e2e-skips.txt` loses the one skip that named s01. No limit is raised:
+`ops/mission/judges/js-budget.json` is untouched, and `/` must still fit in 174,080 bytes, although
+that file's note still describes `/read?demo=1` as what the landing's Press play opens.
+`tests/a2-a11y.spec.ts` and `tests/a2-layout.spec.ts` are unchanged and judge the new page as they
+judged the old. `ops/mission/ROOTSUMS` and `ops/mission/SHA256SUMS` are regenerated, and
+`ops/mission/contract.md` changes by this appended section.

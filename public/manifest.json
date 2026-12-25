@@ -4,7 +4,7 @@
   "description": "Create and experience immersive storybooks",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#0a0e1a",
+  "background_color": "#f8c63a",
   "theme_color": "#F59E0B",
   "orientation": "portrait-primary",
   "categories": ["books", "education", "entertainment"],
@@ -64,14 +64,14 @@
       "sizes": "1280x720",
       "type": "image/png",
       "form_factor": "wide",
-      "label": "StorySyncHQ Landing Page"
+      "label": "The front page: story bags on a library rail"
     },
     {
       "src": "/screenshots/screenshot-narrow.png",
       "sizes": "390x844",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "StorySyncHQ on Mobile"
+      "label": "The front page on a phone"
     }
   ],
   "shortcuts": [
@@ -79,14 +79,14 @@
       "name": "Read Demo Story",
       "short_name": "Demo",
       "description": "Open the demo storybook",
-      "url": "/?demo=true",
+      "url": "/read?demo=1",
       "icons": [{ "src": "/icons/icon-96x96.png", "sizes": "96x96" }]
     },
     {
       "name": "Create Story",
       "short_name": "Create",
       "description": "Start creating a new storybook",
-      "url": "/?create=true",
+      "url": "/studio",
       "icons": [{ "src": "/icons/icon-96x96.png", "sizes": "96x96" }]
     }
   ]

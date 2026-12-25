@@ -3,7 +3,7 @@
    Register A chrome (the room) holding Register B artifacts (the printed
    sheets and the tape). See docs/design-direction.md §2.
 
-   UNLAYERED on purpose, like landing.css: these rules must win over
+   UNLAYERED on purpose, like the front page's styles: these rules must win over
    studio-kit's @layer components defaults. Every motion rule sits inside
    prefers-reduced-motion: no-preference.
    ========================================================================== */

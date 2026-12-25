@@ -1798,6 +1798,7 @@ export default function Studio() {
         >
           <Link
             href="/"
+            prefetch={false}
             aria-label="Leave the studio"
             className="sk-focus flex h-11 flex-none items-center gap-2 rounded-xl border border-white/12 bg-white/5 px-3 text-sm text-white/75 hover:bg-white/10"
           >

@@ -87,8 +87,8 @@ const PAGE_EXAMPLE = `{
 /* ------------------------------------------------- FIG. 1, taken apart */
 
 /**
- * The house tape, read at build time (a static JSON import, as the landing
- * does): the figure needs no request. Its third page is the one exploded.
+ * The house tape, read at build time (a static JSON import, as the front
+ * page does): the figure needs no request. Its third page is the one exploded.
  */
 const HOUSE_TAPE: PlateManifest = houseTape;
 const FIG_PAGE_INDEX = 2;
@@ -153,7 +153,7 @@ const LADDER: Array<{ source: string; action: string }> = [
   },
 ];
 
-/** The app icon (public/icons): the same cassette the landing nav and the favicon carry. */
+/** The app icon (public/icons): the same cassette the favicon carries. */
 const ICON_SRC = "/icons/icon-96x96.png";
 
 /**
@@ -222,7 +222,7 @@ export function ProtocolPage() {
       <header className="pr-bar">
         <div className="pr-wrap pr-bar-inner">
           {/* s08: "← StorySyncHQ" with the tape glyph; the arrow and the icon are decoration */}
-          <Link className="pr-back sk-font-meta sk-focus" href="/">
+          <Link className="pr-back sk-font-meta sk-focus" href="/" prefetch={false}>
             <ArrowLeft className="pr-back-arrow" aria-hidden="true" focusable="false" />
             {/* eslint-disable-next-line @next/next/no-img-element -- an 18 px app icon; no optimisation pipeline yet (CLAUDE.md §3) */}
             <img className="pr-back-icon" src={ICON_SRC} alt="" width={18} height={18} decoding="async" />
@@ -510,7 +510,7 @@ export function ProtocolPage() {
             — the format outlives the app.
           </p>
           <nav className="pr-footer-links sk-font-meta" aria-label="Footer">
-            <Link className="pr-footer-link sk-focus" href="/">
+            <Link className="pr-footer-link sk-focus" href="/" prefetch={false}>
               Home
             </Link>
             <a className="pr-footer-link sk-focus" href={SPEC_URL} target="_blank" rel="noreferrer">
