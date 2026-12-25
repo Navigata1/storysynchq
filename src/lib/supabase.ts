@@ -1,4 +1,4 @@
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { shareLinkRow } from "./share-code";
 import {
   getStorybookByShareCode as lookupStorybookByShareCode,
@@ -112,10 +112,16 @@ export async function getUserStorybooks(userId: string) {
   return data || [];
 }
 
-export async function deleteStorybook(id: string) {
-  if (!supabase) throw new Error("Supabase not configured");
-  const { error } = await supabase.from("storybooks").delete().eq("id", id);
+/**
+ * Delete one story's row and return how many rows went: 1, or 0 when row-level security let
+ * nothing through or there was no such row. A delete that removes nothing is not an error to
+ * Postgres, so the caller must read the count. `client` is passed only by tests.
+ */
+export async function deleteStorybook(id: string, client: SupabaseClient | null = supabase): Promise<number> {
+  if (!client) throw new Error("Supabase not configured");
+  const { data, error } = await client.from("storybooks").delete().eq("id", id).select("id");
   if (error) throw error;
+  return data?.length ?? 0;
 }
 
 // ── A shared story, by its code ──

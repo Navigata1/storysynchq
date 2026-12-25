@@ -384,3 +384,21 @@ tests for it, which pin:
 - for a kept tape, the reason.
 
 No existing assertion changes. `ops/mission/contract.md` changes by this appended section.
+
+### A17 · 2026-12-25 · The Studio's one-tap deletion says exactly what it did
+
+The Studio's "delete everything" swallowed every cloud failure and always said "Everything
+deleted.". `deleteBooks` now returns the copies that may be left, the Studio says so in plain words,
+keeps their ids and offers another try. A cloud delete that removed zero rows (row-level security,
+signed out) is no longer success. `tests/a2-delete-everything.spec.ts` is new. It pins:
+- Node-side, through the real supabase-js with a stand-in `fetch`: cloud reached, cloud
+  unreachable, delete refused, signed out, signed in with zero rows, and no cloud configured, each
+  with the exact words the Studio says;
+- every id tried, only the failed ones kept (ids only, no story content), each retried only where
+  it was left, and a tape only ever kept on this device never asked of the cloud;
+- the Read Room's line when the cloud answered but did not delete ("cloud-refused");
+- in the browser: "Everything deleted." with no notice when nothing is left; a copy that could not
+  be deleted named, kept and finished by "Try again"; one left by an earlier visit offered again.
+
+The e2e build has no cloud, so the sign-in form in the notice is not pinned by it. No existing test
+changes. `ops/mission/contract.md` changes by this appended section.

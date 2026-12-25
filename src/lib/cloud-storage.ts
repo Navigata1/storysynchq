@@ -27,7 +27,9 @@ import {
 } from "./share-lookup";
 import { cloudProject, isSupabaseConfigured, loadSupabase } from "./supabase-lazy";
 import { mintShareCode, ShareCodeError } from "./share-code";
-import { LIBRARY_KEY, sweepDeviceCopy } from "./device-library";
+import { isDeviceOnly, LIBRARY_KEY, sweepDeviceCopy } from "./device-library";
+import type { LeftCopy } from "./left-copies";
+import type { SupabaseClient } from "@supabase/supabase-js";
 
 export { LIBRARY_KEY };
 
@@ -133,6 +135,11 @@ function fromSupabase(err: unknown, what: string): CloudError {
 
 interface LocalEntry extends StoredBook {
   shareCode?: string;
+  /**
+   * This id was minted here and never went to the cloud, so deleting it asks no cloud. Absent
+   * (a row from an older build, or a cloud tape kept here) means a cloud copy may exist.
+   */
+  deviceOnly?: boolean;
 }
 
 function readLibrary(): LocalEntry[] {
@@ -253,7 +260,7 @@ export async function saveBook(
     }
   }
 
-  const entry: LocalEntry = { ...book, id: newId(), createdAt: new Date().toISOString() };
+  const entry: LocalEntry = { ...book, id: newId(), createdAt: new Date().toISOString(), deviceOnly: true };
   const library = readLibrary();
   library.unshift(entry);
   writeLibrary(library, "Saving your tape");
@@ -277,6 +284,8 @@ export function saveLocalBook(book: BookInput, existingId?: string | null): Stor
     id: previous?.id ?? existingId ?? newId(),
     createdAt: previous?.createdAt ?? new Date().toISOString(),
     shareCode: previous?.shareCode,
+    // An id handed in may be a cloud row's; only one minted here is known not to be.
+    deviceOnly: existingId ? previous?.deviceOnly : true,
   };
   if (index >= 0) library[index] = entry;
   else library.unshift(entry);
@@ -329,6 +338,7 @@ export async function updateBook(
     id,
     createdAt: previous?.createdAt ?? new Date().toISOString(),
     shareCode: previous?.shareCode,
+    deviceOnly: previous?.deviceOnly,
   };
   if (index >= 0) library[index] = entry;
   else library.unshift(entry);
@@ -435,48 +445,124 @@ export async function shareBook(storybookId: string): Promise<string> {
 
 /* ---------------------------------------------------------------- delete */
 
+/** What a cloud delete needs; a test passes its own. */
+export interface CloudDelete {
+  client: SupabaseClient;
+  deleteStorybook: (id: string, client: SupabaseClient) => Promise<number>;
+}
+
+/** The cloud to delete from, or null when none is configured. */
+async function cloudDelete(): Promise<CloudDelete | null> {
+  if (!isSupabaseConfigured()) return null;
+  const { supabase, deleteStorybook } = await cloudModule("Deleting the tape");
+  return supabase ? { client: supabase, deleteStorybook } : null;
+}
+
+/**
+ * Remove the cloud copy: its link, then its row. Resolves only when a row really went. Row-level
+ * security answers a signed-out delete with "0 rows", not an error, so zero is never success.
+ */
+async function deleteCloudCopy(id: string, { client, deleteStorybook }: CloudDelete): Promise<void> {
+  // Revoke the link first so a half-failed delete can never leave a live
+  // code pointing at a child's voice.
+  await client
+    .from("shared_links")
+    .delete()
+    .eq("storybook_id", id)
+    .then(undefined, () => undefined);
+  let removed: number;
+  try {
+    removed = await deleteStorybook(id, client);
+  } catch (err) {
+    throw fromSupabase(err, "Deleting the tape");
+  }
+  if (removed > 0) return;
+  const session = await client.auth.getSession().then(
+    ({ data }) => data.session,
+    () => null,
+  );
+  throw session
+    ? new CloudError("notFound", "Deleting the tape: the cloud library found nothing to delete for this sign-in.")
+    : new CloudError("auth", "Deleting the tape: nobody is signed in.");
+}
+
 /**
  * One tap wipes the story everywhere it was kept: the row (or local entry),
  * its pictures and narration inside `ssync_data`, and the share code that
- * pointed at it. There is no archive (PRIVACY.md rule 2).
+ * pointed at it. There is no archive (PRIVACY.md rule 2). Throws when a copy
+ * may be left.
  */
 export async function deleteBook(id: string): Promise<void> {
   // Always sweep the on-device copy first, cloud or not: a tape the cloud
   // refused was kept here, and a leftover copy of a child's voice is not okay.
+  const deviceOnly = isDeviceOnly(id);
   try {
     sweepDeviceCopy(id);
   } catch {
     throw new CloudError("unknown", "Deleting the tape: this browser would not save it.");
   }
-
-  if (isSupabaseConfigured()) {
-    const { supabase, deleteStorybook: sbDelete } = await cloudModule("Deleting the tape");
-    if (supabase) {
-      // Revoke the link first so a half-failed delete can never leave a live
-      // code pointing at a child's voice.
-      await supabase
-        .from("shared_links")
-        .delete()
-        .eq("storybook_id", id)
-        .then(undefined, () => undefined);
-    }
-    try {
-      await sbDelete(id);
-    } catch (err) {
-      throw fromSupabase(err, "Deleting the tape");
-    }
-  }
+  if (deviceOnly) return;
+  const cloud = await cloudDelete();
+  if (cloud) await deleteCloudCopy(id, cloud);
 }
 
-/** Remove several copies (a story published more than once by an old build). */
-export async function deleteBooks(ids: readonly string[]): Promise<void> {
-  for (const id of ids) {
+/** Sweep `device` ids off this device, then remove `cloud` ids online; returns what may be left. */
+async function removeCopies(
+  device: readonly string[],
+  cloud: readonly string[],
+  removeOnline: (id: string) => Promise<void>,
+): Promise<LeftCopy[]> {
+  const left: LeftCopy[] = [];
+  // Every copy on this device goes before the cloud is waited for.
+  for (const id of new Set(device)) {
     try {
-      await deleteBook(id);
+      sweepDeviceCopy(id);
     } catch {
-      /* one gone copy must never block the next */
+      left.push({ id, where: "device", kind: "unknown" });
     }
   }
+  for (const id of new Set(cloud)) {
+    try {
+      await removeOnline(id);
+    } catch (err) {
+      left.push({ id, where: "cloud", kind: cloudErrorKind(err) });
+    }
+  }
+  return left;
+}
+
+/**
+ * Remove several copies (a story published more than once by an old build), and return the ones
+ * that may be left, with why. Every id is tried whatever happened to the others. A tape that was
+ * only ever kept on this device is not asked of the cloud. Pass `stub` only to stand in for the
+ * cloud in a test (null: none configured).
+ */
+export async function deleteBooks(
+  ids: readonly string[],
+  stub?: CloudDelete | null,
+): Promise<LeftCopy[]> {
+  const maybeOnline = ids.filter((id) => !isDeviceOnly(id));
+  return removeCopies(ids, maybeOnline, async (id) => {
+    const cloud = stub === undefined ? await cloudDelete() : stub;
+    if (cloud) await deleteCloudCopy(id, cloud);
+  });
+}
+
+/**
+ * Try again for the copies an earlier delete left, each only where it was left: asking the cloud
+ * for a row it already deleted would read as a failure. With no cloud configured an online copy
+ * cannot be asked for, so it stays left.
+ */
+export async function retryLeftCopies(
+  copies: readonly LeftCopy[],
+  stub?: CloudDelete | null,
+): Promise<LeftCopy[]> {
+  const idsLeft = (where: LeftCopy["where"]) => copies.filter((c) => c.where === where).map((c) => c.id);
+  return removeCopies(idsLeft("device"), idsLeft("cloud"), async (id) => {
+    const cloud = stub === undefined ? await cloudDelete() : stub;
+    if (!cloud) throw new CloudError("unknown", "Deleting the tape: there is no cloud library here.");
+    await deleteCloudCopy(id, cloud);
+  });
 }
 
 export function isCloudEnabled(): boolean {

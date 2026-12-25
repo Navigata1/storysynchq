@@ -875,3 +875,16 @@ deleting the story forgets it everywhere.**
   The cloud library could not be reached, so a cloud copy may still be there." A cloud-only
   tape whose cloud cannot be reached keeps its draft and places.
 - Judged by tests/a2-codec.spec.ts and tests/a2-pullout.spec.ts (contract A15, A16).
+
+## 2026-12-25 · The Studio's "delete everything" says exactly what happened (A17)
+- `deleteBooks` tries every copy and returns the ones that may be left (`LeftCopy`: id, device or
+  cloud, why). The Studio says "Everything deleted." only when there are none. Otherwise it says an
+  online copy may remain, with "Try again", or a sign-in first when nobody is signed in.
+- The ids left are kept in localStorage (`ssync-left-copies`; ids only, no story content), written
+  before the cloud is asked, and offered again on the next visit.
+- `deleteStorybook` returns how many rows went. Row-level security answers a signed-out delete with
+  zero rows and no error, so zero is "not deleted": "auth" with no session, "notFound" with one.
+- A library row whose id was minted on this device carries `deviceOnly: true`, so deleting it never
+  asks the cloud. A row without it (an older build's) may have a cloud copy, so the cloud is asked.
+- The Read Room shares the cloud half. When the cloud answered but did not delete, it now says so
+  ("cloud-refused") instead of saying the cloud could not be reached.

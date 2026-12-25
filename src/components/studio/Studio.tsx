@@ -40,15 +40,27 @@ import {
   deleteBooks,
   isCloudEnabled,
   saveBook,
+  retryLeftCopies,
   saveLocalBook,
   shareBook,
   type BookInput,
 } from "@/lib/cloud-storage";
+import { isDeviceOnly } from "@/lib/device-library";
+import {
+  deleteEverythingLine,
+  leftCopiesLine,
+  LEFT_FROM_BEFORE,
+  loadLeftCopies,
+  needsSignIn,
+  saveLeftCopies,
+  type LeftCopy,
+} from "@/lib/left-copies";
 import { getUser, signIn, signUp } from "@/lib/supabase-lazy";
 import { forgetPlaces, placeKeysOfStories, placeKeysOfTape } from "@/components/player/resume-store";
 import { VOICE_PARAM, voiceFromHash, voiceName } from "@/components/player/known-voices";
 
 import Stage from "./Stage";
+import LeftCopies from "./LeftCopies";
 import ToolRail, { type StudioTool } from "./ToolRail";
 import Filmstrip from "./Filmstrip";
 import Transport from "./Transport";
@@ -356,6 +368,14 @@ export default function Studio() {
   const [authBusy, setAuthBusy] = React.useState(false);
   const [authError, setAuthError] = React.useState<string | null>(null);
   const [authReady, setAuthReady] = React.useState(false);
+
+  /** Copies a delete may have left (kept on this device too), and what is said about them. */
+  const [left, setLeft] = React.useState<LeftCopy[]>([]);
+  const [leftMessage, setLeftMessage] = React.useState<string | null>(null);
+  const [leftError, setLeftError] = React.useState<string | null>(null);
+  const [deleteBusy, setDeleteBusy] = React.useState(false);
+  /** One delete at a time: a second one would find the rows already gone and call that a failure. */
+  const deletingRef = React.useRef(false);
 
   const stateRef = React.useRef(state);
   stateRef.current = state;
@@ -674,6 +694,11 @@ export default function Studio() {
     // Once per mount: the query is taken off the URL the first time it is read.
     if (bootedRef.current) return;
     bootedRef.current = true;
+    const before = loadLeftCopies();
+    if (before.length > 0) {
+      setLeft(before);
+      setLeftMessage(LEFT_FROM_BEFORE);
+    }
     const found = loadDraft();
     const saved = found && storyHasContent(found.state) ? found : null;
     const query = takeOpenTapeQuery();
@@ -1506,7 +1531,88 @@ export default function Studio() {
     }
   };
 
+  const focusPhotoTool = () =>
+    roomRef.current?.querySelector<HTMLElement>('[data-studio-tool="photo"]')?.focus({ preventScroll: true });
+
+  /** The notice's own next step when a copy may be left; else where a story starts. */
+  const focusAfterDelete = () => {
+    const next = roomRef.current?.querySelector<HTMLElement>(
+      '[data-studio="left-copies"] :is(input, [data-sk="big"])',
+    );
+    if (next) next.focus({ preventScroll: true });
+    else focusPhotoTool();
+  };
+
+  /**
+   * Delete these stories everywhere, and whatever an earlier delete left, and keep what may still
+   * be left. The online ids are written down before the cloud is asked, so a browser closed while
+   * it is waiting can still try again.
+   */
+  const deleteCopies = async (ids: readonly string[]): Promise<LeftCopy[]> => {
+    const before = left.length > 0 ? left : loadLeftCopies();
+    if (isCloudEnabled()) {
+      const online = ids.filter((id) => !isDeviceOnly(id));
+      saveLeftCopies([...before, ...online.map((id): LeftCopy => ({ id, where: "cloud", kind: "unknown" }))]);
+    }
+    const now = [...(await deleteBooks(ids)), ...(await retryLeftCopies(before))];
+    saveLeftCopies(now);
+    setLeft(now);
+    return now;
+  };
+
+  const retryLeft = async () => {
+    if (deletingRef.current) return;
+    deletingRef.current = true;
+    setDeleteBusy(true);
+    setLeftError(null);
+    try {
+      const now = await deleteCopies([]);
+      setLeftMessage(now.length > 0 ? leftCopiesLine(now) : null);
+      reannounce(now.length > 0 ? leftCopiesLine(now) : "The copy that was left is deleted now.");
+      window.requestAnimationFrame(focusAfterDelete);
+    } finally {
+      deletingRef.current = false;
+      setDeleteBusy(false);
+    }
+  };
+
+  const signInAndRetry = async (email: string, password: string) => {
+    setDeleteBusy(true);
+    setLeftError(null);
+    try {
+      await signIn(email, password);
+    } catch (err) {
+      setLeftError(humanizeAuthError(err));
+      setDeleteBusy(false);
+      return;
+    }
+    await retryLeft();
+  };
+
+  const hideLeft = () => {
+    // Signed in, asked, and nothing there: trying again would answer the same, so hiding that
+    // one lets it go. Every other id stays for the next visit.
+    const keep = left.filter((copy) => copy.kind !== "notFound");
+    saveLeftCopies(keep);
+    setLeft(keep);
+    setLeftMessage(null);
+    setLeftError(null);
+    focusPhotoTool();
+  };
+
   const deleteEverything = async () => {
+    if (deletingRef.current) return;
+    deletingRef.current = true;
+    setDeleteBusy(true);
+    try {
+      await deleteStory();
+    } finally {
+      deletingRef.current = false;
+      setDeleteBusy(false);
+    }
+  };
+
+  const deleteStory = async () => {
     stopAudio();
     const { manifest, published, publishedIds } = stateRef.current;
     const ids = Array.from(new Set([...(published ? [published.id] : []), ...publishedIds]));
@@ -1517,7 +1623,9 @@ export default function Studio() {
       ...placeKeysOfTape(publishedRef.current ?? manifest, { shareCode: published?.shareCode }),
       ...placeKeysOfTape(manifest, {}),
     ]);
-    await deleteBooks(ids);
+    // The draft goes before the cloud is waited for, and again after: an autosave may land between.
+    clearDraft();
+    const nowLeft = await deleteCopies(ids);
     clearDraft();
     cancelRecording();
     storyGenerationRef.current += 1;
@@ -1535,12 +1643,14 @@ export default function Studio() {
     // lands: the words are written a frame later, once it is live again, so a
     // screen reader hears them. Focus starts over where a story starts — the
     // Photo tool — never on <body> (the blank story's Finish is disabled).
+    // When a copy may be left, focus goes to the notice's own next step.
+    const said = deleteEverythingLine(nowLeft);
+    setLeftError(null);
+    setLeftMessage(nowLeft.length > 0 ? said : null);
     setAnnouncement("");
     window.requestAnimationFrame(() => {
-      roomRef.current
-        ?.querySelector<HTMLElement>('[data-studio-tool="photo"]')
-        ?.focus({ preventScroll: true });
-      setAnnouncement("Everything deleted.");
+      focusAfterDelete();
+      setAnnouncement(said);
     });
   };
 
@@ -2080,6 +2190,18 @@ export default function Studio() {
             ) : null}
           </div>
         </div>
+
+        {leftMessage !== null && boot === "ready" ? (
+          <LeftCopies
+            message={leftMessage}
+            signInFirst={needsSignIn(left)}
+            busy={deleteBusy}
+            error={leftError}
+            onRetry={() => void retryLeft()}
+            onSignIn={(email, password) => void signInAndRetry(email, password)}
+            onHide={hideLeft}
+          />
+        ) : null}
 
         <Stage
           page={page}
