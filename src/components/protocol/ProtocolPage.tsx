@@ -149,7 +149,7 @@ const LADDER: Array<{ source: string; action: string }> = [
   },
   {
     source: "Opus/WebM — no AAC encoder available (Firefox today)",
-    action: "Decoded to 16-bit PCM WAV, 16 kHz mono. Bigger, but it plays everywhere.",
+    action: "Decoded to 16-bit PCM WAV, 16 kHz mono. Bigger, but meant to play everywhere.",
   },
 ];
 
@@ -415,8 +415,9 @@ export function ProtocolPage() {
             <p className="pr-lede">
               MediaRecorder disagrees with itself across browsers: Safari records AAC/MP4,
               Chrome and Android record Opus/WebM — and iOS Safari cannot reliably play
-              Opus/WebM. Left alone, a tape recorded on an Android phone is silent on an
-              iPhone: exactly the cross-device moment this format exists to deliver.
+              Opus/WebM. Left alone, a tape recorded on an Android phone can be silent on an
+              iPhone. The rule below is there so that it need not be: that cross-device
+              moment is what this format is meant to deliver.
             </p>
 
             <div className="pr-rule" role="note" aria-labelledby="pr-rule-h">
@@ -506,8 +507,8 @@ export function ProtocolPage() {
       <footer className="pr-footer">
         <div className="pr-wrap pr-footer-inner">
           <p className="pr-footer-note sk-font-meta">
-            SSYNC v2.0 · the spec, the schema and the reader are all open. Write your own player
-            — the format outlives the app.
+            SSYNC v2.0 · anyone can read the source of the spec, the schema and the reader; a
+            licence has not been chosen yet. Write your own player — the format outlives the app.
           </p>
           <nav className="pr-footer-links sk-font-meta" aria-label="Footer">
             <Link className="pr-footer-link sk-focus" href="/">

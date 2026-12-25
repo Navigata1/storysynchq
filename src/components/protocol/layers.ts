@@ -61,7 +61,7 @@ export const PACKET_LAYERS: PacketLayer[] = [
     key: "pages[].text.audioUrl",
     gist: "recorded narration · audioCodec",
     detail:
-      "The recording of a real person reading this page — the reason the format exists. Published narration is always AAC/M4A (WAV as the only fallback), so the tape a parent records on Android plays on a grandparent's iPad.",
+      "The recording of a real person reading this page — the reason the format exists. Published narration is always AAC/M4A (WAV as the only fallback), a rule meant to let the tape a parent records on Android play on a grandparent's iPad.",
     fill: LAYER_FILL.Voice,
     stroke: REGISTER_B.ink,
   },
