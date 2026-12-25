@@ -16,6 +16,22 @@ export class DeviceSweepError extends Error {
 }
 
 /**
+ * Whether this device's copy says its story never went to the cloud (`deviceOnly`, written by
+ * cloud-storage.ts), so there is no cloud copy to delete. Read it before the sweep.
+ */
+export function isDeviceOnly(id: string): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    const rows: unknown = JSON.parse(window.localStorage.getItem(LIBRARY_KEY) || "[]");
+    if (!Array.isArray(rows)) return false;
+    const mine = (rows as ({ id?: unknown; deviceOnly?: unknown } | null)[]).filter((row) => row?.id === id);
+    return mine.length > 0 && mine.every((row) => row?.deviceOnly === true);
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Remove every row with this id from this device's library. Returns whether any row was
  * there. An unreadable library has no rows to remove; a refused write throws.
  */
@@ -44,10 +60,16 @@ export type PullOutcome =
   | { kind: "gone" }
   /** gone from this device; the cloud half could not be done, so a cloud copy may remain */
   | { kind: "cloud-unreached"; why: string }
+  /** gone from this device; the cloud answered but did not delete, so a cloud copy may remain */
+  | { kind: "cloud-refused"; why: string }
   /** nothing was removed */
   | { kind: "kept"; why: string };
 
 const reason = (err: unknown) => (err instanceof Error && err.message ? err.message : "Try again.");
+
+/** A `CloudError` (cloud-storage.ts, not imported here) whose cloud did answer. */
+const cloudAnswered = (err: unknown) =>
+  ["auth", "permission", "notFound"].includes(String((err as { kind?: unknown } | null)?.kind));
 
 /**
  * Pull tape `id` out (one-tap deletion, PRIVACY.md): this device's copy first, from code already
@@ -60,19 +82,20 @@ export async function pullTapeOut(
   id: string,
   steps: { forgetHere: () => void; cloud?: () => Promise<void> },
 ): Promise<PullOutcome> {
+  const deviceOnly = isDeviceOnly(id);
   let swept: boolean;
   try {
     swept = sweepDeviceCopy(id);
   } catch (err) {
     return { kind: "kept", why: reason(err) };
   }
-  if (steps.cloud) {
+  if (steps.cloud && !deviceOnly) {
     try {
       await steps.cloud();
     } catch (err) {
       if (!swept) return { kind: "kept", why: reason(err) };
       steps.forgetHere();
-      return { kind: "cloud-unreached", why: reason(err) };
+      return { kind: cloudAnswered(err) ? "cloud-refused" : "cloud-unreached", why: reason(err) };
     }
   }
   steps.forgetHere();
@@ -90,6 +113,8 @@ export function pullOutcomeLine(outcome: PullOutcome): string | null {
       return null;
     case "cloud-unreached":
       return `Taken off this device. The cloud library could not be reached, so a cloud copy may still be there. ${outcome.why}`;
+    case "cloud-refused":
+      return `Taken off this device. The cloud library did not delete its copy, so one may still be there. ${outcome.why}`;
     case "kept":
       return `That tape is still on the shelf. ${outcome.why}`;
   }

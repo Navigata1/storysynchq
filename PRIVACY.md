@@ -15,6 +15,9 @@ That fact shapes the product, not just this document.
 2. **One-tap full deletion.** Deleting a story removes the story record, its share code,
    its images, and its narration audio — cloud row and local copies both. There is no
    soft-delete archive of children's voice data.
+   The app says "Everything deleted." only when that is true. If the cloud library was not
+   reached, refused, or nobody was signed in, the copy on this device still goes, the app says
+   an online copy may remain, and it keeps that story's id so the delete can be tried again.
 
 3. **Zero third-party trackers in the player.** The reader/player ships no analytics, no
    crash telemetry, no ad pixels, no external fonts-with-beacons. Diagnostics are local
@@ -52,6 +55,7 @@ That fact shapes the product, not just this document.
 | Account email | Supabase auth | On sign-up (an adult action) | Account deletion |
 | Tapes sent to you: link code, title, maker, narrator, page count, length — never pictures, words or voices | this browser's localStorage | when you open someone else's link | 'Take it off this shelf', or clearing browser data |
 | When you last looked at the shelf (one timestamp) | this browser's localStorage | each visit to /read | clearing browser data |
+| Ids of deleted stories that may still have a copy (an id and where, never the title, pictures, words or voices) | this browser's localStorage | when a delete could not reach every copy | a later try that succeeds, or clearing browser data |
 | Where you stopped in each tape (a page number) | this browser's localStorage | as you read | finishing the tape, pulling it out or deleting the story, taking it off the shelf, or clearing browser data |
 
 ## Phase 3 commitments (designed now, enforced then)
