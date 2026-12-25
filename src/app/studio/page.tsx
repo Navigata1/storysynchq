@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "../studio-fonts";
 import Studio from "@/components/studio/Studio";
 
 export const metadata: Metadata = {

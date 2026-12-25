@@ -5,7 +5,7 @@
  *
  * Two registers, one kit (docs/design-direction.md §2):
  *   Register A — studio chrome: GlassPanel, TransportButton, ModeToggle, VUMeter
- *   Register B — tape stock:    Reel, TapeLabel (+ Cassette, in ./Cassette)
+ *   Register B — tape stock:    Reel, TapeLabel
  *   BigButton bridges both (child-scale action, warm gradients).
  *
  * Cascade note: kit.css lives in @layer components, so any Tailwind utility a
@@ -14,8 +14,7 @@
  * Inherited CSS custom properties you can set on any ancestor:
  *   --sk-ink            ink colour Reel picks up (GlassPanel sets it light,
  *                       TapeLabel sets it to tape ink — nested reels adapt)
- *   --sk-reel-face      Reel face fill (default: a faint tint of the ink; the
- *                       Cassette window sets paper, like the reference reel)
+ *   --sk-reel-face      Reel face fill (default: a faint tint of the ink)
  *   --sk-big-h          BigButton min-height (default 64px; child mode: 88–104px)
  *   --sk-transport-size TransportButton diameter (default 56px)
  *
@@ -30,7 +29,7 @@
  *     src/components/studio-kit/<Name>.tsx, with a component-scoped <name>.css
  *     beside it only when it needs custom CSS (complex animation, SVG parts).
  *   - Consumers import it from that file directly
- *     (`import { Cassette } from "@/components/studio-kit/Cassette"`), never
+ *     (`import { DeckChip } from "@/components/studio-kit/DeckChip"`), never
  *     through a barrel, so a page only ships the pieces it uses.
  */
 
@@ -77,7 +76,7 @@ const REEL_SPOKES = [0, 60, 120, 180, 240, 300];
  * Decorative (aria-hidden) — pair it with a labelled control for state.
  * Ink comes from the inherited `--sk-ink` (light inside GlassPanel, ink inside
  * TapeLabel); the face from `--sk-reel-face` (a faint tint of the ink unless a
- * tape-stock context sets paper, as the Cassette window does).
+ * tape-stock context sets paper).
  */
 export function Reel({ spinning = false, size = 56, className }: ReelProps) {
   return (

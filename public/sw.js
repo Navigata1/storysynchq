@@ -3,9 +3,10 @@
  * Phase 8 — Offline Support & PWA
  */
 
-const CACHE_VERSION = 'v2'; // bumped for the Digital Studio redesign — purges v1 caches on activate
+const CACHE_VERSION = 'v3'; // bumped for the hang-up bag front page — purges v2 caches on activate
 const SHELL_CACHE = `ssync-shell-${CACHE_VERSION}`;
 const IMAGE_CACHE = `ssync-images-${CACHE_VERSION}`;
+const VOICE_CACHE = `ssync-voices-${CACHE_VERSION}`;
 
 // App shell files to cache on install
 const SHELL_ASSETS = [
@@ -16,6 +17,7 @@ const SHELL_ASSETS = [
 
 // Demo storybook images to cache for offline reading
 const DEMO_IMAGES = [
+  '/demo/images/cover.webp',
   '/demo/images/page1.jpg',
   '/demo/images/page2.jpg',
   '/demo/images/page3.jpg',
@@ -48,7 +50,7 @@ self.addEventListener('install', (event) => {
 
 // ── Activate: clean up old caches ──
 self.addEventListener('activate', (event) => {
-  const allowedCaches = [SHELL_CACHE, IMAGE_CACHE];
+  const allowedCaches = [SHELL_CACHE, IMAGE_CACHE, VOICE_CACHE];
 
   event.waitUntil(
     caches.keys().then((cacheNames) => {
@@ -116,6 +118,27 @@ self.addEventListener('fetch', (event) => {
             </svg>`,
             { headers: { 'Content-Type': 'image/svg+xml' } }
           );
+        });
+      })
+    );
+    return;
+  }
+
+  // The demo tape's voice: cache-first, kept once it has been heard. Offline and never heard, it
+  // fails as a sound should: the front page then keeps the words in time without it.
+  if (url.pathname.startsWith('/demo/voice/')) {
+    event.respondWith(
+      caches.match(request).then((cached) => {
+        if (cached) return cached;
+
+        return fetch(request).then((response) => {
+          if (response.status === 200) {
+            const cloned = response.clone();
+            caches.open(VOICE_CACHE).then((cache) => cache.put(request, cloned));
+          }
+          return response;
+        }).catch(() => {
+          return new Response('', { status: 503 });
         });
       })
     );

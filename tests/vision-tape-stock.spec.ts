@@ -1,10 +1,9 @@
 /**
- * T05b · Tape stock aligned — TapeLabel and Reel match the reference, and the
- * landing hero's cassette is the kit `Cassette`
+ * T05b · Tape stock aligned — TapeLabel and Reel match the reference
  * (docs/vision/tickets/T05b-tape-stock-aligned.md).
  *
- * Reference: foundation.css `.ss-tape`, `.ss-cassette`, `.ss-reel` and the
- * `#i-reel` symbol; s01 (hero cassette), s05 (printing label, phone cover),
+ * Reference: foundation.css `.ss-tape`, `.ss-reel` and the
+ * `#i-reel` symbol; s05 (printing label, phone cover),
  * s06/s07 (labels on the end card and the shelf). The brief's "Tape stock":
  *   · 3px ink border, radius 12, a 10px tape-red stripe over a 3px ink rule;
  *   · a label-yellow band, mono 600 11px at 0.2em, two filled ink holes at the
@@ -17,9 +16,9 @@
  *
  * Seam: the computed styles of the real labels where they render — the Read
  * Room chooser, the Twinkle cover (T00 openTapeInReadRoom), the end card, the
- * publish card (T00 seedStudioDraft → Finish → gate), the landing teaser —
- * and the hero cassette on `/`. (/protocol's download lost its label in T23b:
- * s08 draws it as a button.) No dev route.
+ * publish card (T00 seedStudioDraft → Finish → gate). (/protocol's download
+ * lost its label in T23b: s08 draws it as a button. The landing that carried a
+ * teaser label and the kit's whole cassette is gone: contract A21.) No dev route.
  *
  * Expected values are literals here, never imported from the source, so the
  * test can fail.
@@ -514,15 +513,6 @@ test.describe("tape stock · every TapeLabel consumer at 375×812", () => {
     await expectNoSideScroll(page, "publish card", { pageScroll: false });
   });
 
-  test("/: the protocol teaser", async ({ page }) => {
-    await page.goto("/");
-    const tape = page.locator('.ls-protocol-tape [data-sk="tape"]');
-    await tape.scrollIntoViewIfNeeded();
-    await expect(tape).toContainText("The Brave Little Star");
-    expectAlignedTape(await readTape(tape), "landing teaser", { viewportWidth: PHONE.width });
-    await expectNoSideScroll(page, "/");
-  });
-
   // T23b: s08 draws /protocol's download as the hero's gold button and its
   // status line, with no tape label, and the old "Hold one in your hand"
   // section is gone, so /protocol prints no TapeLabel to align any more.
@@ -540,162 +530,66 @@ test.describe("tape stock · every TapeLabel consumer at 375×812", () => {
   });
 });
 
-/* ---------------------------------------------------- the hero cassette */
+/* ------------------------------------------------- reels and keys at rest */
 
-const HERO_CASSETTE = '[data-ls="tape-slide"] [data-sk="cassette"]';
-
-test.describe("tape stock · the hero is the kit Cassette", () => {
-  test("3 · / renders <Cassette className='ls-cassette'> in the tape slide", async ({ page }) => {
-    await page.goto("/");
-    const cassette = page.locator(HERO_CASSETTE);
-    await expect(cassette).toHaveCount(1);
-    await expect(cassette).toHaveClass(/(^|\s)ls-cassette(\s|$)/);
-    // decorative: the hero's accessible name stays on its button
-    await expect(cassette).toHaveAttribute("aria-hidden", "true");
-    await expect(page.locator('[data-ls="press-play"]')).toHaveAccessibleName(/press play/i);
-
-    await expect(cassette.locator('[data-sk="reel"]')).toHaveCount(2);
-    await expect(cassette.locator(".sk-cassette-screw")).toHaveCount(4);
-    await expect(cassette.locator(".sk-cassette-window")).toHaveCount(1);
-    await expect(cassette.locator(".sk-cassette-window .sk-cassette-ribbon")).toHaveCount(1);
-    await expect(cassette.locator(".sk-cassette-window [data-sk='reel']")).toHaveCount(2);
-    await expect(cassette.locator(".sk-cassette-foot")).toHaveCount(1);
-
-    // the label: stripe, band with holes and STORYSYNC, title and meta —
-    // since T06 the title is the demo manifest's metadata.title (read from disk)
-    const demoTitle = (
-      JSON.parse(
-        fs.readFileSync(path.join(process.cwd(), "public/demo/brave-little-star.ssync.json"), "utf8"),
-      ) as { metadata: { title: string } }
-    ).metadata.title;
-    const label = cassette.locator(".sk-cassette-label");
-    await expect(label).toHaveCount(1);
-    await expect(label.locator(".sk-tape-stripe")).toHaveCount(1);
-    await expect(label.locator(".sk-tape-band")).toContainText(/storysync/i);
-    await expect(label.locator(".sk-tape-band .sk-tape-hole")).toHaveCount(2);
-    await expect(label.locator(".sk-tape-title")).toHaveText(demoTitle);
-    await expect(label.locator(".sk-tape-meta")).toHaveText("SIDE A · PRESS PLAY");
-
-    // the hand-built markup is gone
-    await expect(page.locator(".ls-screw, .ls-cassette-window, .ls-cassette-foot, .ls-cassette-label")).toHaveCount(0);
-
-    // the .ss-cassette look
-    const look = await cassette.evaluate((node) => {
-      const el = node as HTMLElement;
-      const cs = getComputedStyle(el);
-      const label = el.querySelector<HTMLElement>(".sk-cassette-label")!;
-      const pad = Number.parseFloat(cs.paddingTop) + Number.parseFloat(cs.paddingBottom);
-      const ls = getComputedStyle(label);
-      const foot = el.querySelector(".sk-cassette-foot");
-      return {
-        radius: cs.borderTopLeftRadius,
-        bg: cs.backgroundImage,
-        foot: foot ? getComputedStyle(foot).backgroundImage : "",
-        aspect: el.offsetWidth / el.offsetHeight,
-        labelShare: label.offsetHeight / (el.clientHeight - pad),
-        labelBorder: ls.borderTopWidth,
-        labelColor: ls.borderTopColor,
-        labelRadius: ls.borderTopLeftRadius,
-      };
-    });
-    expect(look.radius).toBe("20px");
-    expect(look.bg).toMatch(/^linear-gradient\(165deg/);
-    // --ss-shell-hi → --ss-shell → --ss-shell-2
-    expect(look.bg).toContain("rgb(74, 68, 62)");
-    expect(look.bg).toContain("rgb(59, 55, 51)");
-    expect(look.bg).toContain("rgb(44, 41, 38)");
-    // the foot: --ss-foot-1 → --ss-foot-2
-    expect(look.foot).toContain("rgb(46, 42, 39)");
-    expect(look.foot).toContain("rgb(36, 33, 31)");
-    expect(look.aspect).toBeCloseTo(1.6, 1);
-    expect(look.labelShare).toBeCloseTo(0.74, 1);
-    expect(look.labelBorder).toBe("3px");
-    expect(look.labelColor).toBe(INK);
-    expect(look.labelRadius).toBe("10px");
-
-    // the reference ink reel (#i-reel): ink rim on a paper face, a dashed
-    // inner circle, six round-capped spokes, a solid hub
-    const reel = await cassette
-      .locator("[data-sk='reel'] svg")
-      .first()
-      .evaluate((svg) => {
-        const style = (sel: string) => {
-          const el = svg.querySelector(sel);
-          return el ? getComputedStyle(el) : null;
-        };
-        const rim = style(".sk-reel-rim");
-        const dash = style(".sk-reel-dash");
-        const spoke = style(".sk-reel-spoke");
-        const hub = style(".sk-reel-hub");
-        return {
-          rimR: svg.querySelector(".sk-reel-rim")?.getAttribute("r"),
-          rim: rim && { fill: rim.fill, stroke: rim.stroke, width: rim.strokeWidth },
-          dashR: svg.querySelector(".sk-reel-dash")?.getAttribute("r"),
-          dash: dash && { fill: dash.fill, array: dash.strokeDasharray, width: dash.strokeWidth },
-          spokes: svg.querySelectorAll(".sk-reel-spoke").length,
-          spoke: spoke && { cap: spoke.strokeLinecap, width: spoke.strokeWidth },
-          hubR: svg.querySelector(".sk-reel-hub")?.getAttribute("r"),
-          hub: hub && { fill: hub.fill },
-        };
-      });
-    expect(reel.rimR).toBe("46");
-    expect(reel.rim).toEqual({ fill: "rgb(255, 253, 246)", stroke: INK, width: "4px" });
-    expect(reel.dashR).toBe("31");
-    expect(reel.dash).toEqual({ fill: "none", array: "5px, 5px", width: "2.4px" });
-    expect(reel.spokes).toBe(6);
-    expect(reel.spoke).toEqual({ cap: "round", width: "5px" });
-    expect(reel.hubR).toBe("9");
-    expect(reel.hub).toEqual({ fill: INK });
-  });
-
-  test("4 · / under reduced motion: every reel rests on the 18° frame, no animation", async ({
-    page,
-  }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto("/");
-    await expect(page.locator(HERO_CASSETTE)).toHaveCount(1);
-    const reels = await page.evaluate(() =>
-      [...document.querySelectorAll('[data-sk="reel"] svg')].map((svg) => {
-        const cs = getComputedStyle(svg);
+test.describe("tape stock · the cover's reels and key, at rest", () => {
+  /** Every reel on the Player's cover: its animation, and how it is turned. */
+  const reelsOnTheCover = async (page: Page) => {
+    await page.goto("/read?demo=1");
+    await expect(page.locator('[data-pl="cover"] [data-sk="reel"]')).toHaveCount(2, { timeout: 15000 });
+    return page.evaluate(() =>
+      [...document.querySelectorAll('[data-pl="cover"] [data-sk="reel"]')].map((reel) => {
+        const cs = getComputedStyle(reel.querySelector("svg")!);
         const m = new DOMMatrixReadOnly(cs.transform === "none" ? undefined : cs.transform);
-        return { name: cs.animationName, a: m.a, b: m.b, c: m.c, d: m.d, e: m.e, f: m.f };
+        return { spinning: reel.getAttribute("data-spinning"), name: cs.animationName, state: cs.animationPlayState, turn: [m.a, m.b, m.c, m.d, m.e, m.f] };
       }),
     );
-    expect(reels.length, "the hero and the door carry reels").toBeGreaterThanOrEqual(4);
-    for (const r of reels) {
-      expect(r.name).toBe("none");
-      expect(r.a).toBeCloseTo(COS_18, 3);
-      expect(r.b).toBeCloseTo(SIN_18, 3);
-      expect(r.c).toBeCloseTo(-SIN_18, 3);
-      expect(r.d).toBeCloseTo(COS_18, 3);
-      expect(r.e).toBeCloseTo(0, 3);
-      expect(r.f).toBeCloseTo(0, 3);
-    }
-  });
+  };
 
-  test("4b · a reel that is not spinning rests on the 18° frame too, not 0°", async ({ page }) => {
-    await page.goto("/");
-    // the door reels never spin until pointed at
-    const door = page.locator('.ls-door-reels [data-sk="reel"]').first();
-    await expect(door).toHaveAttribute("data-spinning", "false");
-    const m = await door.locator("svg").evaluate((svg) => {
-      const t = getComputedStyle(svg).transform;
-      const mm = new DOMMatrixReadOnly(t === "none" ? undefined : t);
-      return { a: mm.a, b: mm.b };
+  for (const reducedMotion of ["reduce", "no-preference"] as const) {
+    test(`a reel that is not spinning rests on the 18° frame, not 0° (motion: ${reducedMotion})`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion });
+      for (const reel of await reelsOnTheCover(page)) {
+        expect(reel.spinning).toBe("false");
+        if (reducedMotion === "reduce") expect(reel.name).toBe("none");
+        else expect(reel.state).toBe("paused");
+        [COS_18, SIN_18, -SIN_18, COS_18, 0, 0].forEach((v, i) => expect(reel.turn[i]).toBeCloseTo(v, 3));
+      }
     });
-    expect(m.a).toBeCloseTo(COS_18, 3);
-    expect(m.b).toBeCloseTo(SIN_18, 3);
+  }
+
+  test("the reel is drawn as the reference draws it: rim, dashed ring, six spokes, hub, in one ink", async ({ page }) => {
+    await page.goto("/read?demo=1");
+    const svg = page.locator('[data-pl="cover"] [data-sk="reel"] svg').first();
+    await expect(svg).toBeVisible({ timeout: 15000 });
+    const reel = await svg.evaluate((svg) => {
+      const part = (name: string) => {
+        const el = svg.querySelector(`.sk-reel-${name}`)!;
+        const cs = getComputedStyle(el);
+        return { r: el.getAttribute("r"), stroke: cs.stroke, width: cs.strokeWidth, fill: cs.fill, dash: cs.strokeDasharray, cap: cs.strokeLinecap };
+      };
+      return { rim: part("rim"), dash: part("dash"), spoke: part("spoke"), hub: part("hub"), ink: getComputedStyle(svg).color, spokes: svg.querySelectorAll(".sk-reel-spoke").length };
+    });
+    expect(reel.rim).toMatchObject({ r: "46", stroke: reel.ink, width: "4px" });
+    expect(reel.dash).toMatchObject({ r: "31", stroke: reel.ink, fill: "none", dash: "5px, 5px", width: "2.4px" });
+    expect(reel.spokes).toBe(6);
+    expect(reel.spoke).toMatchObject({ stroke: reel.ink, cap: "round", width: "5px" });
+    expect(reel.hub).toMatchObject({ r: "9", fill: reel.ink });
   });
 
-  test("the hero cassette sits inside the phone at 375×812", async ({ page }) => {
-    await page.setViewportSize(PHONE);
-    await page.goto("/");
-    const box = await page.locator(HERO_CASSETTE).boundingBox();
-    expect(box).not.toBeNull();
-    expect(box!.x).toBeGreaterThanOrEqual(0);
-    expect(box!.x + box!.width).toBeLessThanOrEqual(PHONE.width);
-    expect(box!.height).toBeGreaterThan(120);
-    await expectNoSideScroll(page, "/ hero");
+  test("the kit's big key is the 16px one; the pill is asked for", async ({ page }) => {
+    await page.goto("/read?demo=1");
+    const key = page.getByRole("button", { name: "Tap to Begin" });
+    await expect(key).toBeVisible({ timeout: 15000 });
+    const radii = await key.evaluate((el) => {
+      const plain = parseFloat(getComputedStyle(el).borderTopLeftRadius);
+      el.setAttribute("data-shape", "pill");
+      const pill = parseFloat(getComputedStyle(el).borderTopLeftRadius);
+      el.removeAttribute("data-shape");
+      return { plain, pill };
+    });
+    expect(radii.plain).toBe(16);
+    expect(radii.pill).toBeGreaterThan(40);
   });
 });
 
@@ -706,28 +600,6 @@ function readSource(rel: string): string {
 }
 
 test.describe("tape stock · every colour is an SSYNC token (node)", () => {
-  test("cassette.css: no colour literal; the shell, foot and ribbon tokens", () => {
-    const css = readSource("src/components/studio-kit/cassette.css");
-    expect(css).not.toMatch(/#[0-9a-f]{3,8}\b/i);
-    expect(css).not.toMatch(/\b(rgba?|hsla?|hwb|lab|lch|oklab|oklch)\(/i);
-    for (const token of [
-      "--ss-shell-hi",
-      "--ss-shell",
-      "--ss-shell-2",
-      "--ss-foot-1",
-      "--ss-foot-2",
-      "--ss-tape-brown",
-      "--ss-ink",
-      "--ss-paper",
-    ]) {
-      expect(css, token).toContain(`var(${token})`);
-    }
-    // every tint starts from a token (mixed with transparent or another token)
-    const mixes = [...css.matchAll(/color-mix\(in srgb,\s*([^\s,]+)/g)];
-    expect(mixes.length, "the shell and window tints").toBeGreaterThan(0);
-    for (const mix of mixes) expect(mix[1], mix[0]).toMatch(/^var\(--ss-[a-z0-9-]+\)$/);
-  });
-
   test("kit.css: the .sk-tape* and .sk-reel* rules carry no hex literal", () => {
     const css = readSource("src/components/studio-kit/kit.css");
     const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, selector]) =>

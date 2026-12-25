@@ -1,19 +1,18 @@
 /**
- * CRITIC probe for WP-L — the landing's "insert the tape" and /protocol
- * (docs/10x-plan.md §3 WP-L, gaps G8 and G9).
+ * CRITIC probe for WP-L — /protocol, and what `/` and /protocol both owe
+ * (docs/10x-plan.md §3 WP-L, gaps G8 and G9). The probes of the old landing's
+ * "insert the tape" went with that page (contract A21); what they stood for is
+ * held for the new one by tests/front-page.spec.ts.
  *
  * Written blind by the WP-L critic: it re-derives every bar item from the
  * running app rather than trusting the builder's own spec. Deliberate
  * differences from tests/wp-landing.spec.ts:
- *   · reduced motion is proven from the CSS cascade (force the inserting
- *     state and read animation-name) instead of a wall-clock race, so the
- *     gate cannot flake on a slow machine;
  *   · the seven layer names are read out of the raw <text> nodes of the SVG,
  *     not off a data attribute the builder controls;
  *   · the packed container is checked for *residual* http(s)/data URLs — the
  *     "inline the images" half of the bar, which a passing ZIP alone does not
  *     prove;
- *   · both /protocol and the hero are checked for horizontal overflow at the
+ *   · both /protocol and `/` are checked for horizontal overflow at the
  *     project viewport (375px on mobile).
  *
  * Screenshots for a human: tests/screenshots/critic-landing-*.png with
@@ -30,155 +29,12 @@ import { evidencePath } from "./fixtures/evidence";
 /** docs/design-direction.md §9.4 — hard-coded here so the test can fail. */
 const SEVEN_LAYERS = ["Metadata", "Visual", "Text", "Voice", "Sound", "Behavior", "Signature"];
 
-/** The bar: the cassette-into-deck animation must not exceed this. */
-const INSERT_BUDGET_MS = 900;
-
 function shot(page: Page, name: string, fullPage = false) {
   return page.screenshot({
     path: evidencePath(`${name}-${test.info().project.name}.png`, { dir: "tests/screenshots" }),
     fullPage,
   });
 }
-
-/**
- * `next dev` compiles /read on first request; that cost is the toolchain, not
- * the product (the route is prerendered in `next build`). Ask for it over HTTP
- * once so the click below measures the product.
- */
-async function warmRead(page: Page) {
-  const res = await page.request.get("/read?demo=1");
-  expect(res.ok(), "/read?demo=1 must serve").toBeTruthy();
-}
-
-/** Computed animation on the travelling tape, with the state forced on. */
-async function insertAnimation(page: Page) {
-  return page.evaluate(() => {
-    const stage = document.querySelector<HTMLElement>('[data-ls="tape-stage"]');
-    const slide = document.querySelector<HTMLElement>('[data-ls="tape-slide"]');
-    if (!stage || !slide) return null;
-    const before = stage.getAttribute("data-inserting");
-    stage.setAttribute("data-inserting", "true");
-    const cs = getComputedStyle(slide);
-    const read = {
-      name: cs.animationName,
-      durationMs: Number.parseFloat(cs.animationDuration) * 1000,
-      delayMs: Number.parseFloat(cs.animationDelay) * 1000,
-      fill: cs.animationFillMode,
-    };
-    stage.setAttribute("data-inserting", before ?? "false");
-    return read;
-  });
-}
-
-test.describe("CRITIC · WP-L hero: press play inserts the tape", () => {
-  test("press play → /read?demo=1 with the cover gate inside 3s", async ({ page }) => {
-    await warmRead(page);
-    await page.goto("/");
-
-    const press = page.locator('[data-ls="press-play"]');
-    await expect(press).toBeVisible();
-    await expect(press).toHaveAccessibleName(/press play/i);
-    await shot(page, "critic-landing-hero");
-
-    const t0 = Date.now();
-    await press.click();
-    await page.waitForURL(/\/read\?demo=1/, { timeout: 4000 });
-    const gate = page.getByRole("button", { name: "Tap to Begin" });
-    await expect(gate).toBeVisible({ timeout: 4000 });
-    const elapsed = Date.now() - t0;
-
-    await shot(page, "critic-landing-gate");
-    expect(elapsed, `press play → "Tap to Begin" took ${elapsed}ms (bar: ≤ 3000ms)`).toBeLessThanOrEqual(3000);
-
-    // The animation must actually have played before the route change — a
-    // straight-to-router push would be a different (worse) product.
-    expect(elapsed, `route change came ${elapsed}ms after the click; the tape should travel first`).toBeGreaterThan(300);
-  });
-
-  test("the cassette animation is within the 900ms budget and really travels", async ({ page }) => {
-    await warmRead(page);
-    await page.goto("/");
-
-    const anim = await insertAnimation(page);
-    expect(anim, "the hero must expose a tape-stage and a travelling tape").not.toBeNull();
-    expect(anim!.name, "the inserting state must run a keyframe animation").not.toBe("none");
-    const total = anim!.durationMs + Math.max(0, anim!.delayMs);
-    expect(total, `insert animation runs ${total}ms (bar: ≤ ${INSERT_BUDGET_MS}ms)`).toBeLessThanOrEqual(INSERT_BUDGET_MS);
-    expect(anim!.fill, "the tape must stay inserted through the route change").toBe("forwards");
-
-    // Now watch it move for real: sample the live matrix twice.
-    const slide = page.locator('[data-ls="tape-slide"]');
-    await expect(slide).toHaveCSS("transform", "none");
-    await page.locator('[data-ls="press-play"]').click();
-    await page.evaluate(() => window.scrollTo(0, 0));
-    await expect(page.locator('[data-ls="tape-stage"]')).toHaveAttribute("data-inserting", "true");
-
-    const readY = () =>
-      page.evaluate(() => {
-        const el = document.querySelector<HTMLElement>('[data-ls="tape-slide"]');
-        if (!el) return Number.NaN;
-        const m = new DOMMatrixReadOnly(getComputedStyle(el).transform);
-        return m.m42;
-      });
-
-    const first = await readY();
-    await page.waitForTimeout(220);
-    const second = await readY();
-    await shot(page, "critic-landing-midflight");
-    expect(second, `the tape must travel down into the deck (y went ${first} → ${second})`).toBeGreaterThan(first);
-    expect(second, "the tape should be well into the deck by ~500ms").toBeGreaterThan(8);
-
-    await page.waitForURL(/\/read\?demo=1/, { timeout: 4000 });
-  });
-
-  test("prefers-reduced-motion: the CSS cannot animate, and the route still opens", async ({ page }) => {
-    await page.emulateMedia({ reducedMotion: "reduce" });
-    await warmRead(page);
-    await page.goto("/");
-
-    expect(
-      await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches),
-      "reduced motion must be emulated for this probe to mean anything",
-    ).toBeTruthy();
-
-    // Force the inserting state: under reduce there must be no animation at all.
-    const anim = await insertAnimation(page);
-    expect(anim).not.toBeNull();
-    expect(anim!.name, "under reduced motion the tape must not animate").toBe("none");
-
-    const t0 = Date.now();
-    await page.locator('[data-ls="press-play"]').click();
-    await page.waitForURL(/\/read\?demo=1/, { timeout: 4000 });
-    await expect(page.getByRole("button", { name: "Tap to Begin" })).toBeVisible({ timeout: 4000 });
-    const elapsed = Date.now() - t0;
-    // "Instant" = the 760ms travel is not waited out. Generous bound so the
-    // gate measures the product decision, not the dev server's mood.
-    expect(elapsed, `reduced motion took ${elapsed}ms to the gate`).toBeLessThan(2500);
-  });
-
-  test("the secondary 'or scroll' affordance survives and opens the doors", async ({ page }) => {
-    await page.goto("/");
-    const orScroll = page.locator('[data-ls="or-scroll"]');
-    await expect(orScroll).toBeVisible();
-    await expect(orScroll).toHaveText(/scroll/i);
-    await orScroll.click();
-    await expect(page.locator("#ls-doors")).toBeInViewport({ timeout: 3000 });
-    expect(new URL(page.url()).pathname, "the doors are on the landing, not a route change").toBe("/");
-  });
-
-  test("the landing points at /protocol from the protocol section and the footer", async ({ page }) => {
-    await page.goto("/");
-    const inFooter = page.locator('footer a[href="/protocol"]');
-    await expect(inFooter).toHaveCount(1);
-    // T07: the s01 top nav adds "The SSYNC Protocol" — nav + protocol section.
-    const outsideFooter = page.locator('a[href="/protocol"]:not(footer a)');
-    await expect(outsideFooter).toHaveCount(2);
-    // Desktop: the nav link; phones: the nav links sit behind Menu, so the section's.
-    await outsideFooter.filter({ visible: true }).first().click();
-    await page.waitForURL(/\/protocol$/, { timeout: 4000 });
-    await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-  });
-});
 
 test.describe("CRITIC · WP-L /protocol", () => {
   test("draws all seven layers as real inline-SVG text", async ({ page }) => {
@@ -318,76 +174,11 @@ test.describe("CRITIC · WP-L /protocol", () => {
 
 /* ===========================================================================
    Round-2 falsification probes — the failure modes a passing round-1 gate
-   would not have caught: coming back from the Read Room, a double press, a
-   second download, and a clean console on both routes.
+   would not have caught: a second download, and a clean console on both
+   routes.
    ========================================================================= */
 
 test.describe("CRITIC · WP-L round 2: try to break it", () => {
-  test("back from the Read Room restores the tape, and press play works twice", async ({
-    page,
-  }) => {
-    await warmRead(page);
-    await page.goto("/");
-    await page.locator('[data-ls="press-play"]').click();
-    await page.waitForURL(/\/read\?demo=1/, { timeout: 4000 });
-    await expect(page.getByRole("button", { name: "Tap to Begin" })).toBeVisible({ timeout: 4000 });
-
-    await page.goBack();
-    await page.waitForURL((u) => u.pathname === "/", { timeout: 4000 });
-    await page.evaluate(() => window.scrollTo(0, 0));
-
-    const stage = page.locator('[data-ls="tape-stage"]');
-    await expect(stage, "the deck must be idle again after back").toHaveAttribute(
-      "data-inserting",
-      "false",
-    );
-
-    // The cassette must be on screen again — not left swallowed and invisible
-    // by an animation-fill-mode: forwards that survived the route change.
-    const restored = await page.evaluate(() => {
-      const slide = document.querySelector<HTMLElement>('[data-ls="tape-slide"]');
-      const cassette = document.querySelector<HTMLElement>(".ls-cassette");
-      if (!slide || !cassette) return null;
-      const m = new DOMMatrixReadOnly(getComputedStyle(slide).transform);
-      const box = cassette.getBoundingClientRect();
-      return {
-        y: m.m42,
-        opacity: Number(getComputedStyle(slide).opacity),
-        height: box.height,
-        onScreen: box.bottom > 0 && box.top < window.innerHeight,
-      };
-    });
-    expect(restored, "the hero must still have its tape after back").not.toBeNull();
-    expect(Math.abs(restored!.y), `tape still displaced by ${restored!.y}px`).toBeLessThan(4);
-    expect(restored!.opacity, "the tape must be opaque again").toBeGreaterThan(0.9);
-    expect(restored!.height, "the tape must have real size").toBeGreaterThan(120);
-    expect(restored!.onScreen, "the tape must be back in the hero viewport").toBeTruthy();
-
-    // …and the whole moment must be repeatable.
-    await page.locator('[data-ls="press-play"]').click();
-    await page.waitForURL(/\/read\?demo=1/, { timeout: 4000 });
-    await expect(page.getByRole("button", { name: "Tap to Begin" })).toBeVisible({ timeout: 4000 });
-  });
-
-  test("a double press threads one tape, not two", async ({ page }) => {
-    await warmRead(page);
-    await page.goto("/");
-
-    const errors: string[] = [];
-    page.on("pageerror", (e) => errors.push(String(e)));
-
-    const press = page.locator('[data-ls="press-play"]');
-    await press.click();
-    await press.click({ force: true }); // the impatient four-year-old
-    await page.waitForURL(/\/read\?demo=1/, { timeout: 4000 });
-    await expect(page.getByRole("button", { name: "Tap to Begin" })).toBeVisible({ timeout: 4000 });
-
-    // One entry in history: back must land on the landing, not on /read again.
-    await page.goBack();
-    await page.waitForURL((u) => u.pathname === "/", { timeout: 4000 });
-    expect(errors, `page errors during the double press: ${errors.join(" | ")}`).toEqual([]);
-  });
-
   test("the demo can be packed twice in a row", async ({ page }) => {
     await page.goto("/protocol");
     const button = page.locator('[data-protocol="download-demo"]');

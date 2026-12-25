@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StorySync read-along books</title>
+<meta name="claude:search" content="Landing page for StorySync, which makes read-along picture books like the ones libraries lent out with a cassette in a clear hang-up bag. Press play and a demo story, The Brave Little Star, opens on a table with a tape player: pictures, a voice, a melody and a chime to turn the page. You can record page one in your own voice, try eight feelings of music, and see what is inside a .storysync file.">
+<meta name="description" content="StorySync makes read-along books again: your pictures, your voice, a melody underneath and a sound when the page turns. It works in the browser.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8c63a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f8c63a'/%3E%3Crect x='3' y='8' width='26' height='17' rx='3' fill='%23d63e23'/%3E%3Ccircle cx='11' cy='16' r='4' fill='%23fff'/%3E%3Ccircle cx='21' cy='16' r='4' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="type.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="wax" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4" result="grain"/>
+      <feColorMatrix in="grain" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -7 4.7" result="holes"/>
+      <feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="9" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="5" result="line"/>
+      <feComposite in="line" in2="holes" operator="in"/>
+    </filter>
+    <clipPath id="deck-window"><rect x="60" y="64" width="180" height="52" rx="26"/></clipPath>
+    <pattern id="mesh" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.400" fill="#7f9c96"/></pattern>
+    <pattern id="gauze" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0h9M0 0v9" stroke="#7d938d" stroke-width="2.500"/></pattern>
+  </defs>
+
+  <!-- A compact cassette in its real proportions, 100.4 by 63.8 mm. --spin turns the hubs, --left and --right size the tape packs. -->
+  <symbol id="cassette" viewBox="0 0 300 191">
+    <rect width="300" height="191" rx="11" fill="#c2cfc9"/>
+    <rect width="297" height="187" rx="10" fill="#f5f8f4"/>
+    <rect class="tape-label" x="17" y="13" width="264" height="120" rx="8"/>
+    <rect x="29" y="22" width="240" height="32" rx="3" fill="#fff"/>
+    <rect x="60" y="64" width="180" height="52" rx="26" fill="#0f2e2c"/>
+    <g clip-path="url(#deck-window)">
+      <g transform="translate(86.5 90)"><circle class="pack--left" r="62" fill="#6b4331"/></g>
+      <g transform="translate(213.5 90)"><circle class="pack--right" r="62" fill="#6b4331"/></g>
+      <path d="M118 60h26l-30 60H88z" fill="#fff" opacity=".13"/>
+    </g>
+    <g transform="translate(86.5 90)"><use href="#hub" class="hub"/></g>
+    <g transform="translate(213.5 90)"><use href="#hub" class="hub"/></g>
+    <path d="M66 187l9-40h150l9 40z" fill="#dfe7e1"/>
+    <path d="M75 147h150l1.5 6H73.5z" fill="#c2cfc9"/>
+    <g fill="#0f2e2c"><circle cx="97" cy="173" r="5.5"/><circle cx="203" cy="173" r="5.5"/><rect x="121" y="169" width="8" height="8" rx="1.5"/><rect x="171" y="169" width="8" height="8" rx="1.5"/></g>
+    <g fill="#c2cfc9"><circle cx="11" cy="177" r="4.5"/><circle cx="288" cy="177" r="4.5"/><circle cx="150" cy="163" r="4.5"/></g>
+  </symbol>
+  <symbol id="cassette-star" viewBox="0 0 300 191">
+    <use href="#cassette" width="300" height="191"/>
+    <text x="149" y="45" text-anchor="middle" class="tape-title">The Brave Little Star</text>
+    <use href="#scrawl" class="tape-scrawl"/>
+  </symbol>
+  <symbol id="scrawl" overflow="visible">
+    <path d="M52 42c2-12 8-14 9-5s8 8 10-2 7-6 7 2 9 4 12-4 8 0 8 5 10 0 14-4M136 30c-2 8-3 12-1 14s8-2 12-6 6 0 6 5 10 0 13-4 7 0 8 4M196 32c8-4 12-1 8 4s-4 8 4 7 9-9 12-8 3 8 9 7 8-3 12-6" fill="none" stroke="#14302e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </symbol>
+  <symbol id="hub" overflow="visible">
+    <circle r="18" fill="#fff"/><circle r="12.5" fill="#0f2e2c"/>
+    <g fill="#fff"><rect x="-2" y="-13" width="4" height="6"/><rect x="-2" y="-13" width="4" height="6" transform="rotate(60)"/><rect x="-2" y="-13" width="4" height="6" transform="rotate(120)"/><rect x="-2" y="-13" width="4" height="6" transform="rotate(180)"/><rect x="-2" y="-13" width="4" height="6" transform="rotate(240)"/><rect x="-2" y="-13" width="4" height="6" transform="rotate(300)"/></g>
+  </symbol>
+
+  <!-- The hang-up bag: a back sheet, whatever is inside, then the front sheet with its handle. -->
+  <symbol id="bag-back" viewBox="0 0 360 548" overflow="visible">
+    <path d="M36 128h340v410a14 14 0 0 1-14 14H50a14 14 0 0 1-14-14z" class="cast" opacity=".13"/>
+    <path d="M12 118h336v404a14 14 0 0 1-14 14H26a14 14 0 0 1-14-14z" class="vinyl-back"/>
+  </symbol>
+  <symbol id="bag-set" viewBox="0 0 360 548" overflow="visible">
+    <path d="M58 196h288v290H58z" class="cast" opacity=".2"/>
+    <path d="M36 176h293v291H36z" fill="#b9c8c2"/><path d="M36 176h291v289H36z" fill="#fff"/>
+  </symbol>
+  <symbol id="bag-label" viewBox="0 0 360 548" overflow="visible">
+    <path d="M36 134h288v33H36z" fill="#fff"/><path d="M36 164h288v3H36z" fill="#14302e" opacity=".14"/>
+  </symbol>
+  <symbol id="bag-front" viewBox="0 0 360 548" overflow="visible">
+    <!-- cassette pocket -->
+    <path d="M22 420h206v104H34a12 12 0 0 1-12-12z" fill="#fff" opacity=".12"/>
+    <path d="M22 420h206v106" fill="none" stroke="#fff" stroke-width="2.5" opacity=".9"/>
+    <path d="M22 425h202v100" fill="none" stroke="#0d5557" stroke-width="1" opacity=".22"/>
+    <!-- light on the front sheet -->
+    <g fill="#fff">
+      <path d="M262 120h46L170 536h-46z" opacity=".2"/>
+      <path d="M322 120h12L196 536h-12z" opacity=".34"/>
+      <path d="M26 250l0-116 40-6z" opacity=".55"/>
+    </g>
+    <path d="M334 300c5 50 5 130 1 196" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"/>
+    <!-- welded seam -->
+    <path d="M12 118h336v404a14 14 0 0 1-14 14H26a14 14 0 0 1-14-14z" fill="none" stroke="#fff" stroke-width="3"/>
+    <path d="M20 120v398a10 10 0 0 0 10 10h300a10 10 0 0 0 10-10V120" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="3 4" opacity=".85"/>
+    <path d="M349.5 120v402a15 15 0 0 1-15 15.500H26" fill="none" stroke="#0d5557" stroke-width="1.2" opacity=".35"/>
+    <use href="#bag-handle"/>
+  </symbol>
+  <symbol id="bag-handle" overflow="visible">
+    <g class="cast" opacity=".22"><path d="M22 110h352a8 8 0 0 1 0 28H22a8 8 0 0 1 0-28z"/></g>
+    <!-- wire hook. The rail runs from y 7 to 19: the hook crosses it on the right and its tip goes behind it on the left. -->
+    <path class="hook-shade" d="M201 7.500c1.500 4 1 8-1 11.500" fill="none" stroke="#14302e" stroke-width="6" opacity=".3"/>
+    <g fill="none" stroke-linejoin="round"><path d="M180 66V42c0-9 15-14 15-28a15 15 0 0 0-28.300-7M165 19v5" stroke="#5e7371" stroke-width="7"/><path class="hook-bare" d="M167.300 6c-1.700 3-2.300 5-2.300 8v6" stroke="#5e7371" stroke-width="7"/><path d="M165 24v1" stroke="#5e7371" stroke-width="7" stroke-linecap="round"/><path d="M178.500 64V42c0-9 15-14 15-28a13.500 13.500 0 0 0-25-7" stroke="#dfe9e6" stroke-width="2.200"/></g>
+    <!-- stiff plastic -->
+    <path class="plastic" fill-rule="evenodd" d="M12 94h84c10 0 12-5 16-14l6-12c4-8 8-10 16-10h92c8 0 12 2 16 10l6 12c4 9 6 14 16 14h84a9 9 0 0 1 9 9v12a9 9 0 0 1-9 9H12a9 9 0 0 1-9-9v-12a9 9 0 0 1 9-9zM146 72a10 10 0 0 0 0 20h68a10 10 0 0 0 0-20z"/>
+    <path d="M12 121.500h336a7 7 0 0 0 7-7V103c1.5 1 2 2.5 2 4v8a9 9 0 0 1-9 9H12a9 9 0 0 1-8.500-6c2 2.5 5 3.5 8.5 3.5zM146 72a10 10 0 0 0-10 10c0-4 5-7 10-7h68c5 0 10 3 10 7a10 10 0 0 0-10-10z" fill="#001f1e" opacity=".24"/>
+    <path d="M10 97.500h86c12 0 15-7 19-16l6-12c3-6 6-8 13-8h92" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" opacity=".65"/>
+    <g fill="#001f1e" opacity=".28"><circle cx="30" cy="109" r="3.5"/><circle cx="330" cy="109" r="3.5"/></g>
+  </symbol>
+  <symbol id="slip" viewBox="0 0 96 96" overflow="visible">
+    <path d="M0 0h96v96H0z" fill="#fff"/>
+    <path d="M0 24h96M0 42h96M0 60h96M0 78h96M48 24v72" stroke="#8fc3bb" stroke-width="1.5"/>
+    <path d="M10 11h48" stroke="#14302e" stroke-width="4"/>
+    <g fill="none" stroke="#d63e23" stroke-width="3" stroke-linecap="round"><path d="M9 35l28-3"/><path d="M58 52l26 1"/><path d="M8 70l26 2"/></g>
+  </symbol>
+
+  <!-- Covers for stories nobody has made yet. -->
+  <symbol id="cover-dog" viewBox="0 0 288 288">
+    <path d="M0 0h288v288H0z" fill="#d63e23"/>
+    <text class="cover-title" fill="#fff"><tspan x="20" y="44">The day we</tspan><tspan x="20" y="78">got the dog</tspan></text>
+    <!-- open box, back flaps -->
+    <path d="M30 214l-22-34 76 18zM258 214l24-40-80 24z" fill="#b97a35"/>
+    <path d="M30 206h228v82H30z" fill="#8c5720"/>
+    <!-- dog -->
+    <path d="M96 288c-6-60 4-96 50-96s62 40 56 96z" fill="#fff"/>
+    <path d="M178 122c22-14 44 2 50 34 5 28-4 56-20 56-15 0-22-20-26-42z" fill="#d7e0da"/>
+    <path d="M92 152c0-42 22-62 56-62s56 20 56 62c0 26-4 58-24 72-16 11-48 11-64 0-20-14-24-46-24-72z" fill="#fff"/>
+    <path d="M148 90c34 0 56 20 56 62 0 12-1 25-4 37-24 6-46-8-50-34-3-20 1-44-2-65z" fill="#14302e"/>
+    <path d="M116 118C96 100 68 112 60 146c-7 30 0 62 18 62 17 0 26-22 30-46z" fill="#14302e"/>
+    <circle cx="123" cy="158" r="8" fill="#14302e"/><circle cx="126" cy="155" r="2.6" fill="#fff"/>
+    <circle cx="174" cy="158" r="8" fill="#fff"/><circle cx="174" cy="159" r="5" fill="#14302e"/><circle cx="176" cy="156" r="2" fill="#fff"/>
+    <path d="M136 206c2 26 26 26 28 0z" fill="#f59a8b"/>
+    <path d="M122 200c6 10 22 10 27 0 5 10 21 10 27 0" fill="none" stroke="#14302e" stroke-width="4" stroke-linecap="round"/>
+    <path d="M131 178h36c4 0 5 4 3 7l-14 14c-4 4-10 4-14 0l-14-14c-2-3-1-7 3-7z" fill="#14302e"/>
+    <!-- box front and paws -->
+    <path d="M30 226h228v62H30z" fill="#d99c52"/><path d="M30 226h228v7H30z" fill="#efb971"/>
+    <path d="M30 226l-22 30 76-30zM258 226l24 34-84-34z" fill="#efb971"/>
+    <path d="M86 220h34a14 14 0 0 1 14 14c0 14-10 20-31 20s-31-6-31-20a14 14 0 0 1 14-14zM176 220h34a14 14 0 0 1 14 14c0 14-10 20-31 20s-31-6-31-20a14 14 0 0 1 14-14z" fill="#fff"/>
+    <path d="M94 243v10M110 243v10M184 243v10M200 243v10" stroke="#14302e" stroke-width="3" stroke-linecap="round"/>
+  </symbol>
+
+  <symbol id="cover-swim" viewBox="0 0 288 288">
+    <path d="M0 0h288v288H0z" fill="#cfe9e2"/>
+    <text class="cover-title" fill="#14302e" style="font-size:29px"><tspan x="20" y="44">How Papa</tspan><tspan x="20" y="78">learned to swim</tspan></text>
+    <path d="M0 176c24-14 48-14 72 0s48 14 72 0 48-14 72 0 48 14 72 0v112H0z" fill="#69b5ab"/>
+    <!-- arms with float bands -->
+    <path d="M92 226C66 206 46 172 42 128M196 226c26-20 46-54 50-98" fill="none" stroke="#a9683d" stroke-width="26" stroke-linecap="round"/>
+    <path d="M56 184C48 170 44 158 42 146M232 184c8-14 12-26 14-38" fill="none" stroke="#f8c63a" stroke-width="40"/>
+    <path d="M69 176c-7-12-10-22-12-34" fill="none" stroke="#fff" stroke-width="5" opacity=".7"/>
+    <!-- Papa -->
+    <path d="M100 260v-34c0-16 18-26 44-26s44 10 44 26v34z" fill="#a9683d"/>
+    <path d="M99 158c0-34 18-54 45-54s45 20 45 54-18 54-45 54-45-20-45-54z" fill="#b97547"/>
+    <path d="M96 144c0-32 18-50 48-50s48 18 48 50c-28-10-68-10-96 0z" fill="#d63e23"/>
+    <path d="M106 128c4-14 14-22 28-24" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".6"/>
+    <path d="M97 148c28-9 66-9 94 0v9c-28-9-66-9-94 0z" fill="#14302e"/>
+    <circle cx="124" cy="155" r="17" fill="#14302e"/><circle cx="164" cy="155" r="17" fill="#14302e"/>
+    <circle cx="124" cy="155" r="11.5" fill="#fff"/><circle cx="164" cy="155" r="11.5" fill="#fff"/>
+    <circle cx="127" cy="157" r="4.5" fill="#14302e"/><circle cx="161" cy="157" r="4.5" fill="#14302e"/>
+    <path d="M144 176c-8-6-34-6-38 8 10 6 28 6 38-1 10 7 28 7 38 1-4-14-30-14-38-8z" fill="#14302e"/>
+    <path d="M135 194c5 5 13 5 18 0" fill="none" stroke="#14302e" stroke-width="4" stroke-linecap="round"/>
+    <!-- ring -->
+    <path d="M52 236a92 27 0 1 0 184 0 92 27 0 1 0-184 0zm34-3a58 13 0 1 1 116 0 58 13 0 1 1-116 0z" fill="#fff" fill-rule="evenodd"/>
+    <path d="M52 236c0-8 11-14 26-19l19 9c-7 2-11 4-11 7 0 4 6 7 14 9l-14 15c-21-5-34-12-34-21zM236 236c0-8-11-14-26-19l-19 9c7 2 11 4 11 7 0 4-6 7-14 9l14 15c21-5 34-12 34-21z" fill="#d63e23"/>
+    <path d="M0 246c24-13 48-13 72 0s48 13 72 0 48-13 72 0 48 13 72 0v42H0z" fill="#24807b"/>
+    <path d="M0 268c18-10 36-10 54 0s36 10 54 0 36-10 54 0 36 10 54 0 36-10 72 0v20H0z" fill="#0d5557"/>
+  </symbol>
+
+  <symbol id="cover-bed" viewBox="0 0 288 288">
+    <path d="M0 0h288v288H0z" fill="#0d5557"/>
+    <text class="cover-title" fill="#fff"><tspan x="20" y="44">Bedtime in</tspan><tspan x="20" y="78">two languages</tspan></text>
+    <!-- bed head and pillow -->
+    <path d="M20 288V176c0-18 12-30 30-30h188c18 0 30 12 30 30v112z" fill="#d63e23"/>
+    <path d="M38 212c0-24 10-36 34-36h144c24 0 34 12 34 36v24H38z" fill="#fff"/>
+    <path d="M38 212c0 10 0 24 0 24h212v-10c-60 8-150 8-212-14z" fill="#cfe0da"/>
+    <!-- two sleepers -->
+    <path d="M62 204c0-24 14-38 36-38s36 14 36 38-14 34-36 34-36-10-36-34z" fill="#8a5232"/>
+    <path d="M59 206c-6-30 12-50 39-50s46 18 40 48c-8-14-24-22-44-22-16 0-28 8-35 24z" fill="#14302e"/>
+    <circle cx="66" cy="168" r="13" fill="#14302e"/><circle cx="130" cy="166" r="13" fill="#14302e"/>
+    <path d="M78 210c4 5 10 5 14 0M104 210c4 5 10 5 14 0" fill="none" stroke="#14302e" stroke-width="3.5" stroke-linecap="round"/>
+    <path d="M155 206c0-24 14-38 36-38s36 14 36 38-14 34-36 34-36-10-36-34z" fill="#c98a5c"/>
+    <path d="M152 204c-2-28 14-46 39-46 27 0 42 18 39 46-10-2-14-12-18-20-14 10-40 14-60 20z" fill="#6b3a1e"/>
+    <path d="M171 211c4 5 10 5 14 0M197 211c4 5 10 5 14 0" fill="none" stroke="#14302e" stroke-width="3.5" stroke-linecap="round"/>
+    <!-- quilt -->
+    <path d="M10 288v-46c40-14 90-10 134-4s94 4 134-4v54z" fill="#f8c63a"/>
+    <path d="M10 242c40-14 90-10 134-4s94 4 134-4v14c-40 8-90 10-134 4s-94-10-134 4z" fill="#fff"/>
+    <g fill="#d63e23"><circle cx="50" cy="272" r="6"/><circle cx="98" cy="268" r="6"/><circle cx="146" cy="274" r="6"/><circle cx="194" cy="272" r="6"/><circle cx="242" cy="268" r="6"/></g>
+    <!-- what they say -->
+    <path d="M36 100h84a14 14 0 0 1 14 14v10a14 14 0 0 1-14 14h-22l-6 12-8-12H36a14 14 0 0 1-14-14v-10a14 14 0 0 1 14-14z" fill="#fff"/>
+    <text x="78" y="125" text-anchor="middle" class="cover-say" fill="#14302e">Good night</text>
+    <path d="M152 108h112a14 14 0 0 1 14 14v10a14 14 0 0 1-14 14h-60l-8 12-6-12h-38a14 14 0 0 1-14-14v-10a14 14 0 0 1 14-14z" fill="#f8c63a"/>
+    <text x="208" y="133" text-anchor="middle" class="cover-say" fill="#14302e">Buenas noches</text>
+  </symbol>
+
+  <symbol id="snail" viewBox="0 0 288 288">
+    <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#wax)">
+            <!-- body -->
+      <path d="M40 236c40 8 130 8 176 2 26-4 30-24 32-52M52 226c50 8 110 8 160 2 18-4 26-18 28-40" stroke="#5d9c3c" stroke-width="15"/>
+      <path d="M234 152l-11-32M250 152l13-30" stroke="#5d9c3c" stroke-width="9"/>
+      <!-- shell -->
+      <path d="M118 222c-46 0-74-26-74-62s28-62 66-62 62 24 62 54-22 48-50 48-40-16-40-36 14-30 30-30 24 10 24 22-8 16-16 16" stroke="#d63e23" stroke-width="13"/>
+      <path d="M116 209c-38 0-58-20-58-48s22-48 52-48 48 18 48 40-16 34-36 34-26-10-26-22 8-16 16-16" stroke="#f58ab0" stroke-width="9"/>
+      <!-- face -->
+      <path d="M223 117l1 1M265 121l1 1" stroke="#14302e" stroke-width="13"/>
+      <path d="M232 170c0-13 20-13 20 0s-20 13-20 0" stroke="#5d9c3c" stroke-width="24"/>
+      <path d="M231 172c5 10 17 10 23-1" stroke="#14302e" stroke-width="5.5"/>
+      <!-- grass -->
+      <path d="M8 268l10-20 6 20 12-22 6 22 12-18 6 18 14-22 6 22 12-18 8 18 12-22 6 22 14-18 6 18 12-22 8 22 12-18 6 18 14-22 6 22 12-18 6 18 14-22 6 22 12-16 8 16 12-20" stroke="#3c8f5a" stroke-width="6"/>
+    </g>
+  </symbol>
+  <symbol id="cover-star" viewBox="0 0 288 288">
+    <image href="../kit/art/p4.webp" y="16" width="288" height="288"/>
+    <path d="M0 0h288v58H0z" fill="#4b3477"/>
+    <text class="cover-title" fill="#ffdb6b" x="144" y="38" text-anchor="middle" style="font-size:25px">The Brave Little Star</text>
+  </symbol>
+  <symbol id="snail-title" viewBox="0 0 288 288">
+    <g fill="none" stroke="#2f62b5" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" filter="url(#wax)">
+      <path d="M38 22c-20 2-24 40-2 42s26-42 2-42z"/>
+      <path d="M68 38c-2 14 0 26 10 24s12-12 12-24M90 38c0 10 0 18 3 25"/>
+      <path d="M106 38v25M106 48c3-8 9-11 16-9"/>
+      <path d="M170 42c-8-7-20-3-18 5s18 5 18 13-14 9-21 2"/>
+      <path d="M184 40v23M184 50c4-14 20-14 19 1v12"/>
+      <path d="M236 42c-12-5-20 2-19 12s16 11 19-2M236 40c-1 10 0 18 4 23"/>
+    </g>
+    <g fill="none" stroke="#2f62b5" stroke-width="8" stroke-linecap="round" filter="url(#wax)"><path d="M250 40v22M250 27v1M264 16v46"/></g>
+  </symbol>
+  <symbol id="cover-snail" viewBox="0 0 288 288">
+    <path d="M0 0h288v288H0z" fill="#fff"/>
+    <use href="#snail" width="288" height="288"/>
+    <use href="#snail-title" class="cover-title" width="288" height="288"/>
+  </symbol>
+
+  <!-- School headphones, taken off and laid flat: one band, one pad, two foam cups facing up. -->
+  <symbol id="earcup" overflow="visible">
+    <circle r="47" cx="2" cy="3" fill="#9fb4ae"/><circle r="46" fill="#fff"/>
+    <path d="M-39 8a40 40 0 0 1 32-47" fill="none" stroke="#dfe9e6" stroke-width="5" stroke-linecap="round"/>
+    <circle r="33" fill="#0c2220"/><circle r="33" fill="none" stroke="#2f4f4b" stroke-width="2"/>
+    <circle r="17" fill="#14302e"/><circle r="17" fill="url(#mesh)"/>
+    <path d="M-25-8a26 26 0 0 1 18-17" fill="none" stroke="#6d8c86" stroke-width="5" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="headphones" overflow="visible">
+    <g fill="none" stroke="#062f31" stroke-opacity=".55" transform="translate(10 13)"><path d="M14 96C10-8 60-44 110-44S210-8 206 96" stroke-width="22"/><circle cx="14" cy="118" r="24" stroke-width="46"/><circle cx="206" cy="118" r="24" stroke-width="46"/></g>
+    <path d="M14 104V70M206 104V70" stroke="#c2cfc9" stroke-width="9"/><path d="M12 104V70M204 104V70" stroke="#fff" stroke-width="3"/>
+    <path d="M14 84C8-8 60-44 110-44S212-8 206 84" fill="none" stroke="#96260f" stroke-width="22" stroke-linecap="round"/>
+    <path d="M13 83C7-9 59-45 109-45S211-9 205 83" fill="none" stroke="#d63e23" stroke-width="19" stroke-linecap="round"/>
+    <path d="M9 72C6-2 50-49 104-50" fill="none" stroke="#f1836d" stroke-width="4" stroke-linecap="round"/>
+    <path d="M40 22C52-14 80-26 110-26S168-14 180 22" fill="none" stroke="#0c2220" stroke-width="20" stroke-linecap="round"/>
+    <path d="M42 14C54-15 80-29 108-30" fill="none" stroke="#4a6b66" stroke-width="4" stroke-linecap="round"/>
+    <use href="#earcup" transform="translate(14 118)"/><use href="#earcup" transform="translate(206 118)"/>
+  </symbol>
+
+  <symbol id="grab" viewBox="0 0 84 300" overflow="visible">
+    <g fill="#0d5557" opacity=".2" transform="translate(16 20)"><rect x="15" width="48" height="292" rx="24"/><rect x="4" y="18" width="70" height="52" rx="12"/><rect x="4" y="222" width="70" height="52" rx="12"/></g>
+    <g fill="#9dbab2"><rect x="4" y="18" width="70" height="52" rx="12"/><rect x="4" y="222" width="70" height="52" rx="12"/></g>
+    <g fill="#c6d9d3"><rect x="4" y="18" width="66" height="47" rx="11"/><rect x="4" y="222" width="66" height="47" rx="11"/></g>
+    <rect x="15" width="48" height="292" rx="24" fill="#9dbab2"/><rect x="15" width="41" height="288" rx="20.500" fill="#fff"/>
+    <path d="M27 24v238" stroke="#e3eeea" stroke-width="8" stroke-linecap="round"/>
+  </symbol>
+  <symbol id="crayon" viewBox="0 0 280 48" overflow="visible">
+    <path d="M10 10h222c4 0 6 2 9 4l31 10a6 6 0 0 1 0 8l-31 10c-3 3-5 6-9 6H10a5 5 0 0 1-5-5V15a5 5 0 0 1 5-5z" fill="#0d5557" opacity=".22" transform="translate(6 7)"/>
+    <path class="wax" d="M8 4h222c5 0 8 3 11 6l29 9c5 2 5 8 0 10l-29 9c-3 3-6 6-11 6H8a5 5 0 0 1-5-5V9a5 5 0 0 1 5-5z"/>
+    <path d="M22 4h192v40H22z" fill="#fff" opacity=".3"/>
+    <path d="M28 4h6v40h-6zM202 4h6v40h-6z" fill="#14302e" opacity=".55"/>
+    <path d="M3 34h227c4 0 7-1 11-5l33-6c0 3-1 5-4 6l-29 9c-3 3-6 6-11 6H8a5 5 0 0 1-5-5z" fill="#14302e" opacity=".2"/>
+    <path d="M10 9h218" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".6"/>
+  </symbol>
+</svg>
+<a class="skip" href="#story">Skip to the story</a>
+
+<main>
+<!-- The rail, and the table that rises in front of it -->
+<section class="wall" id="story">
+  <svg class="daylight" viewBox="0 0 1440 900" preserveAspectRatio="xMinYMin slice" aria-hidden="true">
+    <path d="M150-40l236 0 150 420-236 0zM410-40l236 0 150 420-236 0zM309 405l236 0 178 500-236 0zM569 405l236 0 178 500-236 0z"/>
+  </svg>
+
+  <header class="top">
+    <a class="logo" href="#story">StorySync</a>
+    <nav aria-label="Main">
+      <a href="#make">How to make one</a>
+      <a href="#bag">What is in the bag</a>
+      <a href="#card">Who borrows them</a>
+      <a href="#parents">For parents</a>
+      <a href="../2-blank-tape/index.html">The format</a>
+    </nav>
+  </header>
+
+  <div class="rail" aria-hidden="true"></div>
+
+  <ul class="bags">
+    <li class="bag" style="--k:-1.84;--s:1.03;--tilt:-1;--handle:#0d5557;--label:#f8c63a">
+      <a href="#make" data-story="Bedtime in two languages" data-cover="#cover-bed">
+        <span class="sr">Bedtime in two languages. Not made yet. See how to make it.</span>
+        <span class="wish"><span>Waiting for someone who says good night in two languages, twice.</span></span>
+        <svg viewBox="0 0 360 548" aria-hidden="true">
+          <use href="#bag-back"/><use href="#bag-label"/><use href="#bag-set"/>
+          <use href="#cover-bed" x="36" y="176" width="288" height="288"/>
+          <text class="typed" x="180" y="156">Not made yet</text>
+          <use href="#slip" x="228" y="438" width="86" height="86"/>
+          <use href="#cassette" x="36" y="412" width="174" height="111"/>
+          <use href="#bag-front"/>
+        </svg>
+      </a>
+    </li>
+    <li class="bag" style="--k:-1;--s:.97;--tilt:1.1;--handle:#fff;--label:#0d5557">
+      <a href="#make" data-story="The day we got the dog" data-cover="#cover-dog">
+        <span class="sr">The day we got the dog. Not made yet. See how to make it.</span>
+        <span class="wish"><span>Waiting for the photos on your phone and everyone who was in the car.</span></span>
+        <svg viewBox="0 0 360 548" aria-hidden="true">
+          <use href="#bag-back"/><use href="#bag-label"/><use href="#bag-set"/>
+          <use href="#cover-dog" x="36" y="176" width="288" height="288"/>
+          <text class="typed" x="180" y="156">Wanted: one voice</text>
+          <use href="#slip" x="228" y="438" width="86" height="86"/>
+          <use href="#cassette" x="36" y="412" width="174" height="111"/>
+          <use href="#bag-front"/>
+        </svg>
+      </a>
+    </li>
+    <li class="bag bag--star" style="--k:0;--handle:#d63e23">
+      <button type="button" data-take>
+        <span class="sr">Take The Brave Little Star off the rail and play it</span>
+        <svg viewBox="0 0 360 548" aria-hidden="true">
+          <use href="#bag-back"/><use href="#bag-label"/>
+          <text class="typed" x="180" y="156">Book and tape<tspan class="more">, 8 pages</tspan></text>
+          <g id="star-set">
+            <use href="#bag-set"/>
+            <use href="#cover-star" id="star-cover" x="36" y="176" width="288" height="288"/>
+            <use href="#slip" x="228" y="438" width="86" height="86"/>
+            <svg id="star-tape" x="36" y="412" width="174" height="111" viewBox="0 0 300 191"><use href="#cassette"/><use href="#scrawl"/></svg>
+          </g>
+          <use href="#bag-front"/>
+        </svg>
+      </button>
+    </li>
+    <li class="bag" style="--k:1;--s:1.02;--tilt:-.9;--handle:#0d5557;--label:#5d9c3c">
+      <a href="#make" data-story="Our snail" data-cover="#cover-snail">
+        <span class="sr">Our snail, by Room 12. Not made yet. See how to make it.</span>
+        <span class="wish"><span>Waiting for a class to draw a page each and take turns reading.</span></span>
+        <svg viewBox="0 0 360 548" aria-hidden="true">
+          <use href="#bag-back"/><use href="#bag-label"/><use href="#bag-set"/>
+          <use href="#cover-snail" x="36" y="176" width="288" height="288"/>
+          <text class="typed" x="180" y="156">Wanted: a class</text>
+          <use href="#slip" x="228" y="438" width="86" height="86"/>
+          <use href="#cassette" x="36" y="412" width="174" height="111"/>
+          <use href="#bag-front"/>
+        </svg>
+      </a>
+    </li>
+    <li class="bag" style="--k:1.84;--s:.98;--tilt:1.3;--handle:#fff;--label:#d63e23">
+      <a href="#make" data-story="How Papa learned to swim" data-cover="#cover-swim">
+        <span class="sr">How Papa learned to swim. Not made yet. See how to make it.</span>
+        <span class="wish"><span>Waiting for Papa to tell it himself.</span></span>
+        <svg viewBox="0 0 360 548" aria-hidden="true">
+          <use href="#bag-back"/><use href="#bag-label"/><use href="#bag-set"/>
+          <use href="#cover-swim" x="36" y="176" width="288" height="288"/>
+          <text class="typed" x="180" y="156">Not made yet</text>
+          <use href="#slip" x="228" y="438" width="86" height="86"/>
+          <use href="#cassette" x="36" y="412" width="174" height="111"/>
+          <use href="#bag-front"/>
+        </svg>
+      </a>
+    </li>
+  </ul>
+
+  <div class="say">
+    <h1>Remember the book <br class="wide">that came with a tape?</h1>
+    <div class="say__side">
+      <p>StorySync makes them again. Make one tonight, with photos and your own voice.</p>
+      <div class="say__do">
+        <button class="key" type="button" data-take><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2l14 8-14 8z"/></svg>Press play</button>
+        <a class="plain" href="https://storysynchq.vercel.app/studio" target="_blank" rel="noopener">Make one</a>
+      </div>
+    </div>
+    <p class="say__note">Only the middle one is finished. The others are waiting to be made.</p>
+  </div>
+
+  <div class="floor" aria-hidden="true"></div>
+
+  <div class="set" inert>
+    <svg class="phones" viewBox="0 0 760 220" aria-hidden="true">
+      <g fill="none" stroke-linecap="round"><path d="M716 15c-26 0-22 46-32 78-22 70-92 98-176 92-66-5-70-52-34-52s34 58-40 66c-80 8-150 14-200-22" stroke="#062f31" stroke-width="9"/><path d="M714 12c-26 0-22 46-32 78-22 70-92 98-176 92-66-5-70-52-34-52s34 58-40 66c-80 8-150 14-200-22" stroke="#3f8583" stroke-width="3.500"/></g>
+      <path d="M708 6h20v18h-20z" fill="#0c2220"/><path d="M728 8h12v14h-12z" fill="#c2cfc9"/><path d="M728 8h12v4h-12z" fill="#fff"/>
+      <use href="#headphones" transform="translate(212 50) rotate(-9 110 40) scale(.74)"/>
+    </svg>
+
+    <div class="book" role="group" aria-label="The Brave Little Star, open on the table">
+      <div class="boards" aria-hidden="true"></div>
+      <div class="page page--picture"></div>
+      <div class="page page--words"></div>
+      <div class="leaf" aria-hidden="true" hidden>
+        <div class="page page--words"></div>
+        <div class="page page--picture"></div>
+      </div>
+    </div>
+
+    <div class="player" role="group" aria-label="Tape player">
+      <div class="player__speaker" aria-hidden="true"></div>
+      <svg class="player__meter" viewBox="0 0 100 62" aria-hidden="true">
+        <rect width="100" height="62" rx="8" fill="#fff"/>
+        <path d="M16 40a44 44 0 0 1 68 0" fill="none" stroke="#14302e" stroke-width="2.5"/>
+        <path d="M66 27a44 44 0 0 1 18 13" fill="none" stroke="#d63e23" stroke-width="5"/>
+        <path d="M16 40l-4-4M33 28l-2-5M50 24v-5M67 28l2-5M84 40l4-4" stroke="#14302e" stroke-width="2"/>
+        <g class="needle"><path d="M50 58V26" stroke="#d63e23" stroke-width="2.5" stroke-linecap="round"/></g>
+        <path d="M38 62a12 12 0 0 1 24 0z" fill="#14302e"/>
+      </svg>
+      <div class="player__door" aria-hidden="true"><svg class="player__tape" viewBox="0 0 300 191"><use href="#cassette-star"/></svg></div>
+      <div class="player__keys">
+        <button class="pkey" type="button" data-turn="-1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M17 2v16L7 10zM3 2h3v16H3z"/></svg>Back</button>
+        <button class="pkey pkey--go" type="button" id="go"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-play" d="M4 2l14 8-14 8z"/><path class="i-stop" d="M3 3h14v14H3z"/></svg><span>Play</span></button>
+        <button class="pkey" type="button" data-turn="1"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 2v16l10-8zM14 2h3v16h-3z"/></svg>Turn</button>
+      </div>
+      <div class="player__faders">
+        <label>Voice <input type="range" min="0" max="1" step=".05" value="1" data-mix="voice"></label>
+        <label>Melody <input type="range" min="0" max="1" step=".05" value="1" data-mix="music"></label>
+      </div>
+    </div>
+
+    <p class="scrap tape">This one is read by a computer. <a href="#yours">Yours goes here.</a></p>
+    <button class="hangup" type="button" id="hangup">Hang it back up</button>
+  </div>
+</section>
+
+<!-- Your voice on page one -->
+<section class="yours" id="yours">
+  <div class="yours__say">
+    <h2>This one is read by a computer.</h2>
+    <p>It reads well enough. It has also never met anyone you love. Read page one yourself, then hear it back with the melody underneath.</p>
+    <p class="small">What you record stays in this page and is gone when you close it.</p>
+    <svg class="yours__tape" viewBox="0 0 300 191" role="img" aria-label="A blank cassette"><use href="#cassette"/><text class="tape-title" id="tape-name" x="149" y="45" text-anchor="middle">Your voice here</text></svg>
+  </div>
+  <div class="sheet">
+    <p class="sheet__words" id="sheet-words">Once upon a time, in a sky full of stars, there was one little star who shone just a bit brighter than the rest.</p>
+    <div class="sheet__desk">
+      <button class="key" type="button" id="record"><svg viewBox="0 0 20 20" aria-hidden="true"><circle class="i-rec" cx="10" cy="10" r="8"/><path class="i-end" d="M3 3h14v14H3z"/></svg><span>Record page one</span></button>
+      <div class="bars" aria-hidden="true"></div>
+    </div>
+    <div class="sheet__more">
+      <p id="take-says" role="status">Read it the way you would at bedtime. Press again when you are done.</p>
+      <button class="key key--white" type="button" id="hear">Hear the computer</button>
+      <button class="plain" type="button" id="undo" hidden>Put the computer back</button>
+    </div>
+  </div>
+</section>
+
+<!-- The kitchen table: four things on the cloth, left to right, and what to do with each written on its border -->
+<section class="make" id="make">
+  <h2>Everything you need is on the kitchen table.</h2>
+  <p class="make__for" id="make-for" hidden></p>
+  <div class="cloth">
+    <div class="step step--photo">
+      <div class="step__top">
+        <svg viewBox="0 0 500 610" role="img" aria-label="A phone held over a child's crayon drawing, with the whole snail in the frame">
+          <g transform="rotate(-4 250 270)">
+            <path d="M22 18h456v452H22z" fill="#0d5557" opacity=".2" transform="translate(9 11)"/>
+            <path d="M22 18h456v452H22z" fill="#fff"/><path d="M22 18h456v452H22z" fill="none" stroke="#0d5557" stroke-opacity=".18" stroke-width="1.500"/>
+            <use href="#snail-title" x="62" y="14" width="376" height="376"/>
+            <use href="#snail" x="80" y="126" width="326" height="326"/>
+            <g fill="none" stroke-linecap="round" stroke-linejoin="round" filter="url(#wax)">
+              <path d="M72 420V320M72 372c-20-2-26-14-26-26M72 390c14-2 22-10 24-22" stroke="#3c8f5a" stroke-width="8"/>
+              <path d="M72 302c-16-22-38-2-20 10-20 14 4 34 20 14 16 20 40 0 20-14 18-12-4-32-20-10z" stroke="#e8742c" stroke-width="8"/><path d="M71 313l2 1" stroke="#f8c63a" stroke-width="14"/>
+              <path d="M424 170c12-8 24 4 18 16s-26 8-24-6 12-12 16-10M434 134v-18M462 152l14-12M466 184h16M456 210l12 12" stroke="#eeb21c" stroke-width="9"/>
+              <path transform="translate(8 0)" d="M404 262c-4 16-2 30 0 42 20 0 28-14 24-26s-14-18-24-16zM436 290c-8 8 4 20 10 10s-4-16-10-10M460 270c-2 16 0 28 2 36M452 284h14" stroke="#2f62b5" stroke-width="6"/>
+            </g>
+          </g>
+          <g transform="rotate(-4 250 270)">
+            <rect x="110" y="126" width="282" height="470" rx="44" fill="#0d5557" opacity=".25" transform="translate(30 34)"/>
+            <rect x="110" y="122" width="284" height="472" rx="45" fill="#081b1a"/>
+            <rect x="107" y="118" width="284" height="472" rx="45" fill="#27453f"/>
+            <rect x="111" y="122" width="276" height="464" rx="41" fill="#0b2422"/>
+            <rect x="121" y="168" width="256" height="318" fill="#fff"/>
+            <svg x="121" y="168" width="256" height="318" viewBox="0 0 256 318"><use href="#snail" x="4" y="0" width="250" height="250"/></svg>
+            <g fill="none" stroke="#d63e23" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M137 226v-32h32M361 226v-32h-32M137 430v32h32M361 430v32h-32"/></g>
+            <rect x="222" y="138" width="54" height="13" rx="6.500" fill="#27453f"/>
+            <circle cx="249" cy="536" r="29" fill="none" stroke="#fff" stroke-width="5"/><circle cx="249" cy="536" r="21" fill="#fff"/>
+            <svg x="142" y="516" width="40" height="40" viewBox="0 0 288 288"><use href="#cover-dog" width="288" height="288"/></svg>
+            <path d="M111 163a41 41 0 0 1 41-41h92L111 380z" fill="#fff" opacity=".07"/>
+          </g>
+        </svg>
+      </div>
+      <div class="step__say">
+        <h3 class="tape">Photograph the pages</h3>
+        <p>Drawings, snapshots, a scrapbook. Point the camera at each one. On a computer, choose pictures you already have.</p>
+      </div>
+    </div>
+
+    <div class="step step--voice">
+      <div class="step__top">
+        <svg viewBox="0 0 310 560" role="img" aria-label="A small microphone lying on the cloth, saying: Dot was not a fast snail.">
+          <path d="M46 14h222c22 0 36 14 36 36v122c0 22-14 36-36 36h-92l-62 74-8-74H46c-22 0-36-14-36-36V50c0-22 14-36 36-36z" fill="#0d5557" opacity=".2" transform="translate(9 11)"/>
+          <path d="M46 14h222c22 0 36 14 36 36v122c0 22-14 36-36 36h-92l-62 74-8-74H46c-22 0-36-14-36-36V50c0-22 14-36 36-36z" fill="#fff" stroke="#0d5557" stroke-opacity=".2" stroke-width="1.500"/>
+          <text class="fat" x="157" y="68" text-anchor="middle">Dot was not</text><text class="fat" x="157" y="104" text-anchor="middle">a fast snail.</text>
+          <path d="M44 158c8-3 9-17 14-17s6 30 12 30 7-42 14-42 7 50 14 50 7-38 14-38 7 24 14 24 8-13 15-13 7 17 14 17 7-39 14-39 7 54 14 54 7-45 14-45 7 31 14 31 7-20 14-20 9 10 16 10 7-25 14-25 7 41 14 41 9-19 20-19" fill="none" stroke="#d63e23" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" filter="url(#wax)"/>
+          <path d="M268 512c18 18 24 44 6 84" fill="none" stroke="#0d5557" stroke-opacity=".2" stroke-width="10" transform="translate(6 8)"/>
+          <path d="M268 512c18 18 24 44 6 84" fill="none" stroke="#0c2220" stroke-width="10"/>
+          <path d="M266 510c18 18 24 44 6 84" fill="none" stroke="#5e7a75" stroke-width="2.500"/>
+          <g transform="translate(110 332) rotate(48)">
+            <g fill="#0d5557" opacity=".22" transform="translate(13 1)"><circle r="50"/><path d="M34-37h22l162 14c10 1 14 6 14 23s-4 22-14 23L56 37H34z"/></g>
+            <path d="M44-36l172 14c10 1 14 6 14 22s-4 21-14 22L44 36z" fill="#d63e23"/>
+            <path d="M44 14l182-2c-1 6-4 9-10 10L44 36z" fill="#96260f"/>
+            <path d="M66-24l146 12" stroke="#f1836d" stroke-width="6" stroke-linecap="round"/>
+            <path d="M206-23l10 1c10 1 14 6 14 22s-4 21-14 22l-10 1z" fill="#0c2220"/>
+            <rect x="92" y="-12" width="46" height="21" rx="10.500" fill="#0c2220"/><rect x="95" y="-9" width="20" height="15" rx="7.500" fill="#fff"/>
+            <circle r="49" fill="#aebfb9"/><circle r="48" cx="-1" fill="#eef4f1"/><circle r="48" cx="-1" fill="url(#gauze)"/>
+            <path d="M-34 22a42 42 0 0 0 52 18" fill="none" stroke="#5e7371" stroke-opacity=".45" stroke-width="13" stroke-linecap="round"/>
+            <path d="M-36-14a40 40 0 0 1 20-22" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round"/>
+            <path d="M30-43h16a5 5 0 0 1 5 5v76a5 5 0 0 1-5 5H30z" fill="#f8c63a"/><path d="M30 14h21v24a5 5 0 0 1-5 5H30z" fill="#cf961a"/>
+          </g>
+        </svg>
+      </div>
+      <div class="step__say">
+        <h3 class="tape">Read each one aloud</h3>
+        <p>One page at a time. If the dog barks, read that page again.</p>
+      </div>
+    </div>
+
+    <div class="step step--feel">
+      <div class="step__top"><div class="crayons" role="group" aria-label="Eight feelings to hear under page five"></div></div>
+      <div class="step__say">
+        <h3 class="tape">Pick a feeling</h3>
+        <p>Eight moods of music, and every one dips when you speak. Press a crayon to hear it.</p>
+      </div>
+    </div>
+
+    <div class="heard">
+      <p class="heard__page">Page five, with <b id="feel-name">Calm</b> underneath</p>
+      <p class="heard__words" id="feel-words">She found a child who was afraid of the dark. The little star pressed herself against the window and glowed with all her might.</p>
+      <svg class="heard__wax" viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path d="M8 24c60-14 90 8 150-2s100-12 160-2 110 10 170-2 120-8 180 2 110 8 170-2 110-10 160 0 80 8 150-4M1040 26c-90 10-160-4-250 4s-170 6-250 0-160 2-260 2" fill="none" stroke="currentColor" stroke-width="8" stroke-linecap="round" filter="url(#wax)"/></svg>
+    </div>
+
+    <div class="step step--hand">
+      <div class="step__top">
+        <svg class="gift" viewBox="0 0 380 610" role="img" aria-label="The finished story in its bag, with a tag that says For Grandad" style="--handle:#d63e23;--label:#5d9c3c">
+          <g transform="rotate(5 190 300) translate(14 40)">
+            <use href="#bag-back" width="360" height="548"/><use href="#bag-label" width="360" height="548"/><use href="#bag-set" width="360" height="548"/>
+            <use href="#cover-snail" id="gift-cover" x="36" y="176" width="288" height="288"/>
+            <text class="typed" x="180" y="156">Book and tape<tspan class="more">, 5 pages</tspan></text>
+            <use href="#slip" x="228" y="438" width="86" height="86"/>
+            <use href="#cassette" x="36" y="412" width="174" height="111"/>
+            <use href="#bag-front" width="360" height="548"/>
+          </g>
+          <path d="M190 118C150 30 96 10 66 58" fill="none" stroke="#0d5557" stroke-opacity=".2" stroke-width="4" transform="translate(5 7)"/>
+          <path d="M190 118C150 30 96 10 66 58" fill="none" stroke="#14302e" stroke-width="3.500"/>
+          <g transform="rotate(-13 66 60)">
+            <path d="M2 62l28-28h72l28 28v88H2z" fill="#0d5557" opacity=".22" transform="translate(7 10)"/>
+            <path d="M2 62l28-28h72l28 28v88H2z" fill="#f8c63a"/><circle cx="66" cy="58" r="8" fill="#fff"/><circle cx="66" cy="58" r="5" fill="#14302e"/>
+            <text x="66" y="100" text-anchor="middle" class="fat tag">For</text><text x="66" y="130" text-anchor="middle" class="fat tag">Grandad</text>
+          </g>
+        </svg>
+      </div>
+      <div class="step__say">
+        <h3 class="tape">Hand it over</h3>
+        <p>One file, or one link once a grown-up signs in. It opens in the browser, with nothing to install.</p>
+        <a class="plain" href="https://storysynchq.vercel.app/studio" target="_blank" rel="noopener">Make one</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- The bag, unpacked -->
+<section class="unpack" id="bag">
+  <div class="unpack__top">
+    <h2>What is in the bag</h2>
+    <svg class="grip" viewBox="60 0 400 132" aria-hidden="true">
+      <path d="M14 142l70 0c18 0 24-10 32-28l24-62c10-24 22-32 48-32h144c26 0 38 8 48 32l24 62c8 18 14 28 32 28h70z" fill="#8a4a00" opacity=".22" transform="translate(16 18)"/>
+      <path fill-rule="evenodd" d="M64 132h20c18 0 24-10 32-28l24-62c10-24 22-32 48-32h144c26 0 38 8 48 32l24 62c8 18 14 28 32 28h20zM190 44a22 22 0 0 0 0 44h140a22 22 0 0 0 0-44z" fill="#0d5557"/>
+      <path d="M100 129c13-5 18-13 22-23l24-62c9-21 19-28 44-28h142" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+      <path d="M168 66a22 22 0 0 1 22-22h140a22 22 0 0 1 22 22c0-9-10-15-22-15H190c-12 0-22 6-22 15z" fill="#001f1e" opacity=".5"/>
+    </svg>
+    <p>It all travels as one file. The format is public, so anyone can see how it works.</p>
+  </div>
+  <div class="unpack__bar" aria-hidden="true"></div>
+  <div class="vinyl">
+    <svg class="vinyl__glint" viewBox="0 0 1240 1000" preserveAspectRatio="none" aria-hidden="true"><path d="M880 0h170L470 1000H300z" opacity=".17"/><path d="M1090 0h36L546 1000h-36z" opacity=".32"/><path d="M14 330V8h140z" opacity=".5"/></svg>
+    <p class="vinyl__label">the-brave-little-star<b>.storysync</b></p>
+    <div class="part part--book">
+      <svg viewBox="0 0 320 316" role="img" aria-label="The book, The Brave Little Star"><path d="M20 22h292v292H20z" fill="#8a4a00" opacity=".24"/><path d="M6 4h294v296H6z" fill="#b9c8c2"/><path d="M6 4h291v293H6z" fill="#fff"/><use href="#cover-star" x="4" y="2" width="288" height="288"/><path d="M4 2h12v288H4z" fill="#001f1e" opacity=".2"/></svg>
+      <div><h3>The book</h3><p>Your pictures, and the words that go with them.</p></div>
+    </div>
+    <div class="part part--tape">
+      <svg viewBox="0 0 312 204" role="img" aria-label="The cassette"><rect x="12" y="13" width="298" height="190" rx="11" fill="#8a4a00" opacity=".24"/><use href="#cassette-star" width="300" height="191"/></svg>
+      <div><h3>The tape</h3><p>A voice, a feeling for the melody that dips under it, and when to turn the page.</p></div>
+    </div>
+    <div class="part part--slip">
+      <dl class="due">
+        <div><dt>Title</dt><dd>The Brave Little Star</dd></div>
+        <div><dt>Made by</dt><dd>Island Development Crew</dd></div>
+        <div><dt>Read by</dt><dd>A computer</dd></div>
+        <div><dt>Permission</dt><dd>House demo, no person recorded</dd></div>
+      </dl>
+      <div><h3>The slip</h3><p>Who made it, who read it, and who gave permission.</p></div>
+    </div>
+    <div class="front">
+      <div class="front__say">
+        <p>It is an ordinary ZIP: a text file called manifest.json, and a folder called assets with the pictures and the readings in it.</p>
+        <button class="key key--white" type="button" id="unpack">Unpack the real one</button>
+        <div class="front__do">
+          <a class="plain" href="https://storysynchq.vercel.app/protocol" target="_blank" rel="noopener">Read the format</a>
+          <a class="plain" href="https://github.com/Navigata1/storysynchq" target="_blank" rel="noopener">See the source</a>
+        </div>
+      </div>
+      <div class="front__list">
+        <table>
+          <tr><th scope="row">The slip</th><td>manifest.json</td><td data-weight="slip"></td></tr>
+          <tr><th scope="row">The book</th><td>7 pictures</td><td data-weight="book"></td></tr>
+          <tr><th scope="row">The tape</th><td>8 readings</td><td data-weight="tape"></td></tr>
+          <tr><th scope="row">The whole bag</th><td></td><td data-weight="bag"></td></tr>
+        </table>
+        <p id="contents" role="status">Unpack it to see what each part weighs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- The due-date card -->
+<section class="borrow" id="card">
+  <div class="card">
+    <div class="card__top"><h2>Who borrows them</h2><p>One app for all of them, from a first drawing to a finished book.</p></div>
+    <p class="card__cols" aria-hidden="true"><span>Date due</span><span>Borrower</span><span>What they do with it</span></p>
+    <ul>
+      <li><b class="stamp" style="--r:-5deg">Bedtime</b><h3>A family</h3><p>A four-year-old holds the phone over the drawing. Someone who loves them does the reading.</p></li>
+      <li><b class="stamp" style="--r:3deg;--x:14px">Monday</b><h3>A classroom</h3><p>Everyone draws a page and everyone reads one. It plays back as a book by the whole room.</p></li>
+      <li><b class="stamp" style="--r:-2deg;--x:-4px">Saturday</b><h3>A librarian</h3><p>Story time for the child who could not come, in the voice they already know.</p></li>
+      <li><b class="stamp" style="--r:5deg;--x:8px">Deadline</b><h3>A writer and illustrator</h3><p><span>Set the pause after each page and the feeling under it, and hear the pacing before you print. The same story also opens with a timeline and every layer, in <a href="../3-one-page/index.html">House lights</a>, a working sketch.</span></p></li>
+      <li><b class="stamp" style="--r:-4deg;--x:18px">Midnight</b><h3>A developer</h3><p>Unzip the file, read the manifest, and see how a story is put together.</p></li>
+    </ul>
+  </div>
+</section>
+
+<!-- The note on the fridge -->
+<section class="fridge" id="parents">
+  <div class="freezer" aria-hidden="true"><svg class="grab" viewBox="0 0 84 300"><use href="#grab"/></svg></div>
+  <div class="door">
+    <svg class="grab" viewBox="0 0 84 300" aria-hidden="true"><use href="#grab"/></svg>
+    <div class="letter">
+      <h2>A note for <span>the grown-ups</span></h2>
+      <p>Making a story happens on your device. The pictures and the recordings stay there until a grown-up says yes.</p>
+      <p>That yes is written into the file, so the permission goes wherever the story goes. This part of the format is still a draft.</p>
+      <p>There are no ads and no trackers.</p>
+      <p>Delete a story while you are online, and its pictures, its voice and its link go with it. A file you have already sent stays with whoever has it.</p>
+    </div>
+    <div class="magnets" aria-hidden="true">
+      <svg class="kid" viewBox="0 0 320 280"><path d="M0 0h320v280H0z" fill="#fff"/><use href="#snail" x="22" y="-14" width="280" height="280"/></svg>
+      <b>y</b><b>e</b><b>s</b>
+    </div>
+  </div>
+</section>
+
+<!-- An empty bag -->
+<section class="empty">
+  <div class="rail" aria-hidden="true"></div>
+  <div class="empty__bag">
+    <div class="hang" style="--handle:#d63e23">
+      <svg viewBox="0 0 360 548" aria-hidden="true">
+        <use href="#bag-back"/>
+        <g class="mine"><svg x="36" y="412" width="174" height="111" viewBox="0 0 300 191"><use href="#cassette"/><text class="tape-title" id="mine" x="149" y="46" text-anchor="middle"></text></svg></g>
+        <use href="#bag-front"/>
+      </svg>
+      <div class="name"><label for="who">A story by</label><textarea id="who" rows="1" maxlength="60" placeholder="your name" autocomplete="off" spellcheck="false" enterkeyhint="done"></textarea></div>
+    </div>
+  </div>
+  <div class="empty__say">
+    <h2>There is an empty one on the rail.</h2>
+    <p>Write your name on it. Then find a drawing, a photo or a book nobody else has, and read it to someone.</p>
+    <a class="key" href="https://storysynchq.vercel.app/studio" target="_blank" rel="noopener">Make one</a>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="logo">StorySync</p>
+  <nav aria-label="StorySync elsewhere">
+    <a href="https://storysynchq.vercel.app/read" target="_blank" rel="noopener">Reader</a>
+    <a href="https://storysynchq.vercel.app/studio" target="_blank" rel="noopener">Creator</a>
+    <a href="https://storysynchq.vercel.app/protocol" target="_blank" rel="noopener">The spec</a>
+    <a href="https://github.com/Navigata1/storysynchq" target="_blank" rel="noopener">Source on GitHub</a>
+  </nav>
+  <p>Next: a licence, which is not chosen yet, and desktop apps for Omarchy Linux first, then Windows and Mac.</p>
+  <p>No ads and no trackers. What you record on this page never leaves it.</p>
+  <p>A product of Island Development Crew.</p>
+</footer>
+
+<button class="ministop" type="button" id="ministop" hidden><svg viewBox="0 0 300 191" aria-hidden="true"><use href="#cassette"/></svg>Stop the story</button>
+
+<script src="../kit/engine.js"></script>
+<script src="../kit/story.js"></script>
+<script src="../kit/deck.js"></script>
+<script src="../kit/tape.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

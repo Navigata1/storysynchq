@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>StorySync: blank tape</title>
+<meta name="claude:search" content="Landing page for StorySync and its file format, .storysync, shown as a blank cassette with seven stripes. Each stripe is a layer of the file: metadata, visual, text, voice, sound, behavior and signature. Visitors open a real tape, switch layers on and off while it plays, drop in their own file, run a tiny player and test the audio rule. It also lists what is done and what is open.">
+<meta name="description" content="A .storysync file holds pictures, words, a voice, a mood for the music and the moment to turn the page. Open one here, switch its seven layers on and off, and read the spec.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+<script>
+  // The fonts are inside fonts.css, so they are ready almost at once. The page shows when they are, and no line ever jumps.
+  (({ classList }) => {
+    classList.add("wait");
+    Promise.race([document.fonts.load("900 1em Archivo"), new Promise((ok) => setTimeout(ok, 500))]).finally(() => {
+      classList.replace("wait", "intro"); // the stripes draw themselves once
+      setTimeout(() => classList.remove("intro"), 1500);
+    });
+  })(document.documentElement);
+</script>
+</head>
+<body>
+
+<header class="bar">
+  <a class="mark" href="#top">StorySync</a>
+  <nav aria-label="Main">
+    <a href="https://storysynchq.vercel.app/protocol" target="_blank" rel="noopener" aria-label="The spec"><span class="wide">The spec</span><span class="slim">Spec</span></a>
+    <a href="https://github.com/Navigata1/storysynchq" target="_blank" rel="noopener">Source</a>
+    <a href="https://storysynchq.vercel.app/studio" target="_blank" rel="noopener">Make a tape</a>
+  </nav>
+</header>
+
+<main id="top">
+
+<!-- The poster. Pressing "Play the demo tape" turns it into the instrument: same stripes, now full. -->
+<section class="hero" id="hero" aria-label="A blank tape">
+  <div class="poster">
+    <h1>A blank<br>tape for<br>stories.</h1>
+    <div class="pitch">
+    <p class="lead">Pictures, words, a voice, a mood for the music and the moment to turn the page, in one file called <b>.storysync</b>.</p>
+    <div class="acts">
+      <button class="go" id="open">Play the demo tape</button>
+      <button class="link" id="own">Open your own</button>
+      <a class="link" href="https://storysynchq.vercel.app/protocol" target="_blank" rel="noopener">Read the spec</a>
+    </div>
+    </div>
+  </div>
+
+  <div class="stage" id="stage" hidden>
+    <div class="frame" id="frame">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0L100 100M100 0L0 100"/></svg>
+      <img id="pic" alt="">
+    </div>
+    <div class="say-it">
+      <p class="words" id="words"></p>
+      <div class="keys">
+        <button class="go" id="play">Play</button>
+        <button class="key" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 4v16L5 12z"/></svg></button>
+        <button class="key" id="next" aria-label="Next page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4v16l11-8z"/></svg></button>
+        <button class="key yours" id="record">Read it yourself</button>
+        <a class="go" id="make" href="https://storysynchq.vercel.app/studio" target="_blank" rel="noopener" hidden>Make a tape</a>
+      </div>
+    </div>
+    <div class="line">
+      <p class="where" id="where"></p>
+      <svg class="mini" viewBox="160 188 684 204" aria-hidden="true"><use href="#plate"/></svg>
+      <p class="status" id="status" role="status"></p>
+    </div>
+  </div>
+  <div class="after" id="after" hidden>
+    <p class="note" id="note">Page 1 is read by a computer. Yours goes here.</p>
+    <button class="ghost" id="undo" hidden>Take my voice off</button>
+    <button class="ghost" id="eject">Eject</button>
+  </div>
+
+  <div class="press">
+  <!-- Every edge on the cassette is made one way: the lit shape, then the same shape moved away from the light. -->
+  <svg class="shell" viewBox="0 0 1004 638" aria-hidden="true">
+    <defs>
+      <clipPath id="in-shell"><rect width="1004" height="638" rx="22"/></clipPath>
+      <clipPath id="in-foot"><path id="foot" d="M146 638L184 472H820L858 638Z"/></clipPath>
+      <clipPath id="in-holes"><circle cx="250" cy="572" r="27"/><circle cx="754" cy="572" r="27"/><rect x="342" y="574" width="34" height="34" rx="5"/><rect x="628" y="574" width="34" height="34" rx="5"/></clipPath>
+    </defs>
+    <g clip-path="url(#in-shell)">
+      <rect class="s-lit" width="1004" height="638"/>
+      <rect class="s-dark" x="3" y="3" width="1004" height="638" rx="22"/>
+      <rect class="s-body" x="3" y="3" width="997" height="631" rx="20"/>
+    </g>
+    <path class="s-label" d="M92 34H912L964 86V444H40V86Z"/>
+    <g class="s-blank">
+      <text class="s-side" x="60" y="139">A</text>
+      <path d="M196 90H930M196 138H930"/>
+      <text class="s-field" x="196" y="80">Title</text>
+      <text class="s-field" x="196" y="128">Read by</text>
+    </g>
+    <g class="s-pen" id="pen"></g>
+    <g clip-path="url(#in-foot)"><use class="s-lit" href="#foot"/><use class="s-foot" href="#foot" x="2" y="3"/></g>
+    <g clip-path="url(#in-holes)">
+      <rect class="s-hole" x="220" y="540" width="570" height="80"/>
+      <g class="s-thru"><circle cx="253" cy="575" r="23"/><circle cx="757" cy="575" r="23"/><rect x="347" y="579" width="34" height="34" rx="4"/><rect x="633" y="579" width="34" height="34" rx="4"/></g>
+    </g>
+    <g id="screw"><circle class="s-well" cx="44" cy="46" r="20"/><circle class="s-head" cx="44" cy="46" r="15"/><path class="s-glint" d="M31 44a13 13 0 0 1 13-11"/></g>
+    <use href="#screw" x="916"/><use href="#screw" y="550"/><use href="#screw" x="916" y="550"/><use href="#screw" x="458" y="510"/>
+    <path id="slot" class="s-slot" d="M35.5 41L52.5 51M49 37.5L39 54.5"/>
+    <use href="#slot" x="916" transform="rotate(24 960 46)"/><use href="#slot" y="550" transform="rotate(-19 44 596)"/><use href="#slot" x="916" y="550"/><use href="#slot" x="458" y="510" transform="rotate(38 502 556)"/>
+  </svg>
+
+  <i class="back"></i>
+  <ol class="band" id="band" aria-label="The seven layers of a .storysync file">
+    <li class="row on" style="--c:#B90E2C;--t:#fff"><i class="ink"></i>
+      <button class="switch" role="switch" aria-checked="true" aria-label="Metadata layer"><i></i></button>
+      <button class="name" aria-describedby="d0">Metadata</button><span class="kb"></span>
+      <p class="tell" id="d0">Title, author, narrator, age and language.</p><div class="track" aria-hidden="true"></div></li>
+    <li class="row on" style="--c:#DB2D1C;--t:#fff"><i class="ink"></i>
+      <button class="switch" role="switch" aria-checked="true" aria-label="Visual layer"><i></i></button>
+      <button class="name" aria-describedby="d1">Visual</button><span class="kb"></span>
+      <p class="tell" id="d1">One picture a page, described for anyone who cannot see it.</p><div class="track" aria-hidden="true"></div></li>
+    <li class="row on" style="--c:#F0561A;--t:#0E0E10"><i class="ink"></i>
+      <button class="switch" role="switch" aria-checked="true" aria-label="Text layer"><i></i></button>
+      <button class="name" aria-describedby="d2">Text</button><span class="kb"></span>
+      <p class="tell" id="d2">The sentences, which light up word by word.</p><div class="track" aria-hidden="true"></div></li>
+    <li class="row on voice" style="--c:#F7801B;--t:#0E0E10"><i class="ink"></i>
+      <button class="switch" role="switch" aria-checked="true" aria-label="Voice layer"><i></i></button>
+      <button class="name" aria-describedby="d3">Voice</button><span class="kb"></span>
+      <p class="tell" id="d3">Someone reading aloud, one recording a page.</p><div class="track" aria-hidden="true"></div></li>
+    <li class="row on sound" style="--c:#FDA51F;--t:#0E0E10"><i class="ink"></i>
+      <button class="switch" role="switch" aria-checked="true" aria-label="Sound layer"><i></i></button>
+      <button class="name" aria-describedby="d4">Sound</button><span class="kb"></span>
+      <p class="tell" id="d4">A mood for each page. The melody dips under the voice.</p><div class="track" aria-hidden="true"></div></li>
+    <li class="row on" style="--c:#FFC72E;--t:#0E0E10"><i class="ink"></i>
+      <button class="switch" role="switch" aria-checked="true" aria-label="Behavior layer"><i></i></button>
+      <button class="name" aria-describedby="d5">Behavior</button><span class="kb"></span>
+      <p class="tell" id="d5">How long to wait, and when to turn the page.</p><div class="track" aria-hidden="true"></div></li>
+    <li class="row on" style="--c:#FFE368;--t:#0E0E10"><i class="ink"></i>
+      <button class="switch" role="switch" aria-checked="true" aria-label="Signature layer"><i></i></button>
+      <button class="name" aria-describedby="d6">Signature</button><span class="kb"></span>
+      <p class="tell" id="d6">Who made it, and who said yes to the recording.</p><div class="track" aria-hidden="true"></div></li>
+  </ol>
+  <div class="lane" id="lane" hidden><input type="range" id="seek" min="0" max="100" step="1" value="0" aria-label="Position on the tape"></div>
+
+  <i class="fold"></i>
+  <svg class="face" viewBox="0 0 1004 638" aria-hidden="true">
+    <defs>
+      <clipPath id="in-plate"><rect x="170" y="198" width="664" height="184" rx="32"/></clipPath>
+      <clipPath id="in-window"><rect x="384" y="230" width="236" height="120" rx="9"/></clipPath>
+      <clipPath id="in-hub"><circle r="43"/></clipPath>
+      <path id="tooth" d="M-7.4-45.5L-5-25Q-4.7-23-2.8-23H2.8Q4.7-23 5-25L7.4-45.5Z"/>
+      <g id="teeth"><use href="#tooth"/><use href="#tooth" transform="rotate(60)"/><use href="#tooth" transform="rotate(120)"/><use href="#tooth" transform="rotate(180)"/><use href="#tooth" transform="rotate(240)"/><use href="#tooth" transform="rotate(300)"/></g>
+      <g id="hub">
+        <circle class="f-groove" r="64"/>
+        <circle class="f-ring" r="56"/>
+        <g clip-path="url(#in-hub)"><circle class="f-wall" r="44"/><circle class="f-through" cx="3" cy="3" r="43"/></g>
+      </g>
+    </defs>
+    <g id="plate">
+      <rect class="f-cut" x="164" y="192" width="676" height="196" rx="38"/>
+      <g clip-path="url(#in-plate)"><rect class="s-lit" x="170" y="198" width="664" height="184"/><rect class="f-plate" x="172.5" y="200.5" width="664" height="184" rx="31"/></g>
+      <g clip-path="url(#in-window)">
+        <rect class="f-back" x="384" y="230" width="236" height="120"/>
+        <circle class="f-pack" id="pack-l" cx="289.5" cy="290" r="100"/>
+        <circle class="f-pack" id="pack-r" cx="714.5" cy="290" r="100"/>
+        <circle class="f-core" cx="289.5" cy="290" r="106"/><circle class="f-core" cx="714.5" cy="290" r="106"/>
+        <path class="f-shine" d="M430 230H500L452 350H382Z"/><path class="f-shine" d="M516 230H530L482 350H468Z"/>
+      </g>
+      <rect class="f-rim" x="384" y="230" width="236" height="120" rx="9"/>
+      <path class="f-ticks" d="M394 362v10M418 362v6M442 362v6M466 362v6M490 362v6M514 362v6M538 362v6M562 362v6M586 362v6M610 362v10"/>
+      <!-- the shadow under the teeth is moved after they are turned, so the light never turns with them -->
+      <g transform="translate(289.5 290)"><use href="#hub"/>
+        <g clip-path="url(#in-hub)"><g class="f-under" transform="translate(2.4 2.8)"><use class="spin-l" href="#teeth"/></g></g>
+        <use class="f-teeth spin-l" href="#teeth"/></g>
+      <g transform="translate(714.5 290)"><use href="#hub"/>
+        <g clip-path="url(#in-hub)"><g class="f-under" transform="translate(2.4 2.8)"><use class="spin-r" href="#teeth"/></g></g>
+        <use class="f-teeth spin-r" href="#teeth"/></g>
+    </g>
+  </svg>
+
+  </div>
+</section>
+
+<section class="zip" id="zip">
+  <div class="zip-head">
+    <h2>Peel off the label and it is a ZIP.</h2>
+    <p>One manifest, one folder of pictures and voices. This page packed its first tape with the app’s own code, then took it apart again in your browser. Every bar is a real entry at its real size.</p>
+  </div>
+  <ul class="bars" id="bars"><li style="--c:#FFE368"><i></i><span>manifest.json</span></li><li style="--c:#DB2D1C"><i></i><span>assets/</span></li></ul>
+  <div class="reader">
+    <h3>What the reader says</h3>
+    <div role="status"><ul class="report" id="report"><li>Opening the tape.</li></ul></div>
+    <div class="drop" id="drop">
+      <p><b>Have a tape of your own?</b> Drop a .storysync file anywhere on this page. It is read here, on your device. Nothing is uploaded.</p>
+      <label class="go file"><input type="file" id="file" accept=".storysync,.zip,application/zip"><span>Choose a file</span></label>
+      <button class="ghost" id="house" hidden>Back to the first tape</button>
+      <p>No tape yet? The spec page has a button that <a href="https://storysynchq.vercel.app/protocol" target="_blank" rel="noopener">downloads this story as a .storysync file</a>. That copy has the pictures and the words, but no recording.</p>
+    </div>
+  </div>
+</section>
+
+<section class="write" id="write">
+  <p class="count"><b id="count">18</b><span>lines</span></p>
+  <div class="write-head">
+    <h2>Write your own player.</h2>
+    <p>The format does not need our app. For each page, show the picture, show the words, play the voice if there is one, then turn. The code printed here is the code that runs when you press the button.</p>
+    <p>It starts from a tape that is already unzipped: <code>manifest</code> is the parsed manifest.json, <code>assets</code> is a Map from each path to its bytes. Any ZIP library can do that step. The app uses fflate.</p>
+    <div class="acts"><button class="go" id="run">Run it on the open tape</button><button class="ghost" id="copy">Copy the code</button></div>
+  </div>
+  <pre class="code" role="region" tabindex="0" aria-label="The code of a complete small player"><code id="code"></code></pre>
+  <div class="result">
+    <div class="box" id="box"><p>Empty until you run it.</p></div>
+    <p class="fine" id="ran" role="status"></p>
+  </div>
+</section>
+
+<section class="rule" id="rule">
+  <h2>Record on anything. Publish AAC.</h2>
+  <p class="aac" aria-hidden="true">AAC</p>
+  <div class="rule-text">
+    <p>Phones and browsers disagree about how to record. A voice saved on one phone can be silent on another. So when a story is finished, every voice on it becomes AAC in an M4A file, the one recording format they nearly all play.</p>
+    <button class="go" id="cheat">Try to sneak a WebM in</button>
+    <pre class="bite" id="bite" role="status" hidden></pre>
+  </div>
+  <p class="wav"><b>WAV</b> <span>the only fallback</span></p>
+  <p class="never"><s>Opus</s> <s>WebM</s> <s>Ogg</s> <span>fine in a draft, never in a finished tape</span></p>
+</section>
+
+<section class="size" id="size">
+  <h2>Keep it short. Keep it small.</h2>
+  <p>A story should run about five minutes and weigh under 15 MB. Each band is that whole goal. The coloured part is how much of it this story uses.</p>
+  <div class="gauge"><i id="long-bar"></i><p class="num" id="long">1:53</p><p class="goal">Goal: about five minutes, eight pages</p></div>
+  <div class="gauge"><i id="heavy-bar"></i><p class="num" id="heavy">1.5<small>MB</small></p><p class="goal">Goal: under 15 MB, everything inside</p></div>
+</section>
+
+<section class="two" id="two" aria-labelledby="two-h">
+  <div class="kid">
+    <h2 id="two-h">The same page, at four years old</h2>
+    <div class="kid-page">
+      <div class="kid-pic"><img id="kid-pic" src="../kit/art/p5.webp" alt="The star lighting up a child’s bedroom window" loading="lazy">
+      <button class="big" id="kid-play" aria-label="Play this page"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-play" d="M7 3.5v17L21 12z"/><path class="i-stop" d="M5 4h5v16H5zM14 4h5v16h-5z"/></svg></button></div>
+      <p class="words still" id="kid-words">She found a child who was afraid of the dark. The little star pressed herself against the window and glowed with all her might.</p>
+    </div>
+    <p>Both halves are the same page of the same file. Change the melody in one, then press play in the other. The Creator works this way too, with a Simple view and an Advanced one.</p>
+  </div>
+  <div class="pro">
+    <h2>and at forty, with a deadline</h2>
+    <div class="desk">
+      <fieldset class="moods" id="moods"><legend>Melody</legend></fieldset>
+      <div class="wait"><span id="wait-l">Wait before the chime</span><span class="step"><button id="less" aria-label="Wait less">&minus;</button><output id="wait" aria-labelledby="wait-l">0.9 s</output><button id="more" aria-label="Wait longer">+</button></span></div>
+      <div class="json"><span>Page 5 in manifest.json</span><pre id="json"></pre></div>
+    </div>
+    <div class="desk ears">
+      <p><b>Only while you listen.</b> The format has no field for volume, so these two change nothing in the file.</p>
+      <label class="fade">Voice level <input type="range" id="lv-voice" min="0" max="100" value="100"></label>
+      <label class="fade">Melody level <input type="range" id="lv-music" min="0" max="100" value="100"></label>
+    </div>
+  </div>
+</section>
+
+<section class="card" id="card">
+  <div class="index">
+    <p class="spine" aria-hidden="true"><span>.storysync</span><span>version 2</span></p>
+    <h2>Side A is recorded. Side B is open.</h2>
+    <div class="side">
+      <h3 aria-label="Side A, done">A</h3>
+      <ul>
+        <li>The .storysync container, version 2</li>
+        <li>Its spec and a public JSON schema</li>
+        <li>A Reader and a Creator in the browser</li>
+        <li>A grown-up check before anything is shared</li>
+        <li>Delete everything in two taps, voices included</li>
+        <li>All of the source, on GitHub</li>
+      </ul>
+    </div>
+    <div class="side">
+      <h3 aria-label="Side B, open">B</h3>
+      <ul>
+        <li>Signature layer <span>in draft</span></li>
+        <li>A licence <span>not chosen yet</span></li>
+        <li>A second, independent player <span>wanted</span></li>
+        <li>A conformance kit <span>wanted</span></li>
+        <li>More languages <span>wanted</span></li>
+        <li>Desktop app for Linux, Windows and Mac <span>in testing</span></li>
+      </ul>
+    </div>
+    <p class="invite">There is room on side B. The licence has to come first. Until then, read the code and tell us which line is yours. <a class="go" href="https://github.com/Navigata1/storysynchq" target="_blank" rel="noopener">Open the repository</a></p>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="tail" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="foot-mark">StorySync</p>
+  <p>A product of Island Development Crew.<br>No ads and no trackers. This page keeps nothing and sends nothing.</p>
+  <nav aria-label="Footer">
+    <a href="https://storysynchq.vercel.app/read" target="_blank" rel="noopener">Play a tape</a>
+    <a href="https://storysynchq.vercel.app/studio" target="_blank" rel="noopener">Make a tape</a>
+    <a href="https://storysynchq.vercel.app/protocol" target="_blank" rel="noopener">The spec</a>
+    <a href="https://github.com/Navigata1/storysynchq" target="_blank" rel="noopener">Source</a>
+  </nav>
+</footer>
+
+<div class="float" id="float" hidden><p id="float-where"></p><button class="go" id="float-pause">Pause the story</button></div>
+
+<script src="../kit/engine.js"></script>
+<script src="../kit/story.js"></script>
+<script src="../kit/deck.js"></script>
+<script src="../kit/tape.js"></script>
+<script src="page.js"></script>
+</body>
+</html>

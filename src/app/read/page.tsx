@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import type { Metadata } from "next";
+import "../studio-fonts";
 import { ReadRoom } from "@/components/player/ReadRoom";
 
 export const metadata: Metadata = {

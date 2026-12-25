@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>StorySync Design Review</title>
+<meta name="claude:search" content="A design review of the StorySync storybook app: the ten Vision Reel reference screens side by side with screenshots of the app as built today, listing what was built, built differently, left out by design, and the open questions. Each screen, decision and question has Keep, Rework and Add buttons with a note field that saves as you go. A dark navy studio page with cream cassette-label cards, laid out like a cassette J-card track list and a design proof sheet.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Geist:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* VOICE work: a design review the owner reads and marks before the next build
+   IDEA a cassette J-card and a studio proof sheet: each screen is a track with a verdict slot
+   PICTURE the J-card track list, ten tracks with their thumbnails, build status and the owner's live marks
+   COLOUR StorySync's own: navy #0a0e1a room, paper #fffdf6 tape stock, gold leads, tape red marks Rework, violet marks Add
+   TYPE Fraunces display + Geist text; IBM Plex Mono only for track codes and file names
+   LAYOUT laptop: title with four figures across the top, the J-card full width below in two sides; phone: title, figures 2×2, sides stacked */
+:root{color-scheme:dark;--bg:#0a0e1a;--bg2:#0d1323;--well:#060912;--glass:rgba(255,255,255,.045);--line:rgba(255,255,255,.11);--line2:rgba(255,255,255,.2);--ink:#f5f2ea;--ink2:#cad0dd;--ink3:#959eb4;--gold:#f59e0b;--gold2:#ffc93c;--violet:#7c6bff;--violet2:#b9b0ff;--paper:#fffdf6;--paper2:#f3ecd9;--pk:#1e1a16;--pk2:#5a5148;--red:#e3452f;--keep:#8fd0f5;--rework:#ff9b88;--add:#c9c2ff}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--bg);color:var(--ink2);font:16px/1.55 Geist,ui-sans-serif,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+code{font:500 .9em "IBM Plex Mono",ui-monospace,monospace;color:var(--ink);overflow-wrap:anywhere}
+.band{padding-block:clamp(32px,4.5vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:600;color:var(--ink);letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(36px,5vw,54px)}
+h2{font-size:clamp(27px,3.3vw,38px);max-width:24ch}
+h3{font-size:clamp(22px,2.4vw,27px)}
+h4{margin:0;font:600 17px/1.35 Geist,ui-sans-serif,sans-serif;color:var(--ink)}
+.hero{margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + clamp(36px,5vw,64px));background:radial-gradient(ellipse 70% 60% at 85% 0%,rgba(245,158,11,.16),transparent 70%),radial-gradient(ellipse 60% 50% at 0% 100%,rgba(124,107,255,.12),transparent 70%),var(--bg)}
+.top{display:grid;gap:24px 56px;grid-template-columns:minmax(0,1fr)}
+.lede{font-size:18px;max-width:58ch;margin:16px 0 0;color:var(--ink2)}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:end}
+.fig{border-top:2px solid var(--gold);padding-top:10px}
+.fig b{display:block;font:600 clamp(30px,3.4vw,40px)/1 Fraunces,Georgia,serif;color:var(--ink);letter-spacing:-.02em}
+.fig span{font-size:14px;color:var(--ink3)}
+@media (min-width:900px){.top{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+.jcard{margin-top:32px;background:var(--paper);color:var(--pk);border:3px solid var(--pk);border-radius:16px;overflow:hidden}
+.jhead{display:flex;align-items:center;gap:10px;padding:9px 16px;background:var(--gold2);border-top:10px solid var(--red);border-bottom:3px solid var(--pk);font:600 14px/1.2 "IBM Plex Mono",monospace}
+.jhead i{width:11px;height:11px;border-radius:50%;background:var(--pk);display:inline-block}
+.jhead span{margin-left:auto;font-weight:400}
+.jbody{display:grid;grid-template-columns:minmax(0,1fr)}
+.side{padding:14px 18px 10px}
+.side+.side{border-top:3px solid var(--pk)}
+.side h3{font-size:19px;color:var(--pk);margin-bottom:4px}
+.side h3 span{font:400 14px Geist,sans-serif;color:var(--pk2);letter-spacing:0}
+@media (min-width:860px){.jbody{grid-template-columns:repeat(2,minmax(0,1fr))}.side+.side{border-top:0;border-left:3px solid var(--pk)}}
+.track{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:12px;align-items:center;padding:9px 0;border-top:1px dashed rgba(30,26,22,.3);text-decoration:none}
+.track:hover .tt{text-decoration:underline}
+.track:focus-visible{outline:3px solid var(--violet);outline-offset:2px;border-radius:6px}
+.track img{width:84px;height:52px;object-fit:cover;border-radius:6px;border:2px solid var(--pk);display:block}
+.tx{display:grid;gap:2px}
+.tt{font:600 17px/1.2 Fraunces,Georgia,serif;color:var(--pk)}
+.tc{font:600 14px "IBM Plex Mono",monospace;margin-right:4px}
+.tm{font-size:13px;color:var(--pk2);display:flex;align-items:center;gap:6px}
+.dot{width:9px;height:9px;border-radius:50%;flex:none;background:#d98a00}
+.dot.partial{background:transparent;border:2px solid #d98a00}
+.dot.later{background:transparent;border:2px dashed var(--violet)}
+@media (max-width:560px){.jhead span{display:none}.track{grid-template-columns:64px minmax(0,1fr);gap:6px 12px}.track img{width:64px;height:40px;grid-row:span 2;align-self:start}.track .chip{grid-column:2;justify-self:start}}
+.chip{font:600 13px/1 Geist,sans-serif;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.chip.none{border:1px dashed currentColor;color:var(--pk2)}
+.chip.keep{background:var(--keep);color:#06223a}
+.chip.rework{background:var(--rework);color:#3a0d05}
+.chip.add{background:var(--add);color:#1b1446}
+.mstat{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;margin-top:16px;font-size:15px}
+.mstat p{margin:0;color:var(--ink2)}
+.toc{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:20px;font-size:15px}
+.toc a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line2);padding-block:2px}
+.toc a:hover{border-color:var(--gold)}
+.sec-h{display:grid;gap:10px;margin-bottom:8px}
+.sec-h p{margin:0;max-width:68ch}
+.alt{background:var(--bg2);border-block:1px solid var(--line)}
+.screen{padding-block:34px;border-top:1px solid var(--line)}
+.sh{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:start}
+.sh .code{font:600 15px/1 "IBM Plex Mono",monospace;color:var(--pk);background:var(--gold2);border-radius:8px;padding:8px 9px;margin-top:2px}
+.where{margin:4px 0 0;font-size:14px;color:var(--ink3)}
+.status{font:600 13px/1 Geist,sans-serif;padding:7px 11px;border-radius:999px;white-space:nowrap;margin-top:4px}
+.status.built{background:var(--gold2);color:var(--pk)}
+.status.partial{border:1px solid var(--gold2);color:var(--gold2)}
+.status.later{border:1px dashed var(--violet2);color:var(--violet2)}
+.vision{max-width:72ch;margin:14px 0 18px}
+.compare{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:700px){.compare{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shot{margin:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--well);display:flex;flex-direction:column}
+.shot .zoom{display:flex;align-items:center;justify-content:center;aspect-ratio:16/10;cursor:zoom-in;background:var(--well)}
+.shot img{display:block;width:auto;height:auto;max-width:100%;max-height:100%}
+.shot figcaption{display:flex;justify-content:space-between;gap:10px;padding:8px 12px;font-size:13px;color:var(--ink3);border-top:1px solid var(--line)}
+.shot figcaption b{color:var(--ink);font-weight:600}
+.shot figcaption b.today{color:var(--gold2)}
+.states{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px}
+.states-l{font-size:14px;color:var(--ink3);margin-right:4px}
+.st-thumb{display:flex;align-items:center;gap:8px;padding:5px 10px 5px 5px;border:1px solid var(--line);border-radius:10px;background:var(--glass);text-decoration:none;font-size:14px;color:var(--ink);cursor:zoom-in}
+.st-thumb img{width:64px;height:42px;object-fit:cover;object-position:top;border-radius:6px;display:block}
+.lists{display:grid;gap:12px;margin-top:18px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:760px){.lists{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.list{background:var(--glass);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.list h4{font-size:15px;margin-bottom:8px}
+.list ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+.list li{position:relative;padding-left:22px;font-size:15px;line-height:1.5}
+.list li::before{position:absolute;left:0;top:0;font-weight:700}
+.list .b li::before{content:"✓";color:var(--gold)}
+.list .d li::before{content:"≠";color:var(--gold2)}
+.list .n li::before{content:"○";color:var(--violet2)}
+.list .c li::before{content:"?";color:var(--rework)}
+.list .c a{font:600 14px "IBM Plex Mono",monospace;color:var(--ink);text-decoration:none;border-bottom:1px solid var(--line2);margin-right:4px}
+.none{margin:0;font-size:15px;color:var(--ink3)}
+.mark{display:grid;gap:10px;grid-template-columns:minmax(0,1fr);margin-top:16px;padding:14px 16px;border-radius:12px;background:rgba(245,158,11,.06);border:1px solid rgba(245,158,11,.28)}
+.mark.compact{margin-top:0;background:var(--glass);border-color:var(--line)}
+.mlab{margin:0;font-weight:600;color:var(--ink);font-size:15px}
+@media (min-width:760px){.mark:not(.compact){grid-template-columns:auto minmax(0,1fr)}.mark:not(.compact) .mlab,.mark:not(.compact) .st{grid-column:1/-1}}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:rgba(255,255,255,.04);color:var(--ink);font:500 15px Geist,ui-sans-serif,sans-serif;cursor:pointer}
+.seg button:hover:not(:disabled){border-color:var(--ink3)}
+.seg button[aria-pressed=true][data-v=keep]{background:var(--keep);color:#06223a;border-color:var(--keep)}
+.seg button[aria-pressed=true][data-v=rework]{background:var(--rework);color:#3a0d05;border-color:var(--rework)}
+.seg button[aria-pressed=true][data-v=add]{background:var(--add);color:#1b1446;border-color:var(--add)}
+.seg button:disabled,.mark textarea:disabled{opacity:.5;cursor:not-allowed}
+.mark textarea{width:100%;min-height:44px;resize:vertical;font:16px/1.4 Geist,ui-sans-serif,sans-serif;color:var(--ink);background:#0b1020;border:1px solid var(--line2);border-radius:10px;padding:10px 12px}
+.mark textarea::placeholder{color:#8790a6}
+.seg button:focus-visible,.mark textarea:focus-visible,.toc a:focus-visible,.zoom:focus-visible,.list a:focus-visible{outline:2px solid var(--gold2);outline-offset:2px}
+.st{margin:0;font-size:13px;color:var(--ink3);min-height:1.2em}
+.row{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;padding:18px 0;border-top:1px solid var(--line);scroll-margin-top:16px}
+@media (min-width:960px){.row{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:32px;align-items:start}}
+.rt p{margin:6px 0 0;max-width:66ch}
+.qn{font:600 14px "IBM Plex Mono",monospace;color:var(--pk);background:var(--gold2);border-radius:6px;padding:3px 6px;margin-right:6px;vertical-align:2px}
+.qb{margin:8px 0 0;padding-left:20px;display:grid;gap:4px}
+.rel{font-size:14px;color:var(--ink3)}
+.rel a{font-family:"IBM Plex Mono",monospace;color:var(--ink)}
+.grp{margin:34px 0 4px;font-size:22px}
+.grp span{font:400 15px Geist,sans-serif;color:var(--ink3);letter-spacing:0;margin-left:6px}
+.regs{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:22px}
+@media (min-width:760px){.regs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.reg{border-radius:16px;padding:20px 22px}
+.reg-a{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),#0c1120;border:1px solid var(--line2)}
+.reg-b{background:var(--paper);color:var(--pk);border:3px solid var(--pk)}
+.reg h3{font-size:23px}
+.reg-b h3{color:var(--pk)}
+.reg p{margin:6px 0 14px}
+.reg-b p{color:var(--pk2)}
+.sw{display:flex;flex-wrap:wrap;gap:12px;margin:0;padding:0;list-style:none}
+.sw li{display:grid;gap:4px;font-size:13px}
+.sw i{display:block;width:58px;height:40px;border-radius:8px;border:1px solid rgba(127,127,127,.45)}
+.sw code{font-size:12.5px}
+.reg-b code{color:var(--pk)}
+.spec-a{font:500 21px/1.2 Geist,sans-serif;color:var(--ink);margin:16px 0 0}
+.spec-b{font:600 24px/1.15 Fraunces,Georgia,serif;margin:16px 0 4px}
+.spec-m{font:600 13px "IBM Plex Mono",monospace;background:var(--gold2);border:2px solid var(--pk);border-radius:6px;padding:4px 8px;display:inline-block}
+.rule{margin:18px 0 0;font:500 19px/1.4 Fraunces,Georgia,serif;color:var(--ink)}
+.moods{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0 0;padding:0;list-style:none}
+@media (min-width:760px){.moods{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.moods li{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 10px;align-items:center;background:var(--glass);border:1px solid var(--line);border-radius:10px;padding:8px}
+.moods i{grid-row:span 2;width:40px;height:40px;border-radius:8px}
+.moods b{color:var(--ink);font-weight:600}
+.moods span{font:13px "IBM Plex Mono",monospace;color:var(--ink3)}
+.two{display:grid;gap:22px 40px;grid-template-columns:minmax(0,1fr);margin-top:28px}
+@media (min-width:960px){.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.two ul.plain{margin:10px 0 0;padding-left:20px;display:grid;gap:6px}
+.bars{display:grid;gap:12px;margin-top:14px}
+.br{display:grid;grid-template-columns:minmax(0,11em) minmax(0,1fr) auto;gap:6px 12px;align-items:center;font-size:14px}
+.bl{display:grid}
+.bl b{color:var(--ink);font-weight:500}
+.bl code{font-size:12.5px;color:var(--ink3)}
+.bt{height:14px;border-radius:7px;background:rgba(255,255,255,.08);overflow:hidden}
+.bf{display:block;height:100%;border-radius:7px;background:var(--gold)}
+.bf.hot{background:var(--red)}
+.bv{white-space:nowrap;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:560px){.br{grid-template-columns:minmax(0,1fr) auto}.bt{grid-column:1/-1;grid-row:2}}
+.map{overflow-x:auto;border-radius:14px;border:1px solid var(--line);margin-top:22px;background:#0c1120}
+.sysmap{display:block;width:100%;min-width:820px;height:auto}
+.layers{margin:12px 0 0;padding:0;list-style:none;background:var(--paper);color:var(--pk);border:3px solid var(--pk);border-radius:14px;overflow:hidden}
+.layers li{display:grid;grid-template-columns:2em 7em minmax(0,1fr);gap:8px;padding:9px 14px;border-top:1px dashed rgba(30,26,22,.3);font:14px/1.4 "IBM Plex Mono",monospace}
+.layers li:first-child{border-top:0}
+.layers li:nth-child(4){background:var(--gold2)}
+.layers li:nth-child(7){background:var(--pk);color:var(--paper)}
+.layers b{font-weight:600}
+.ln{font-weight:600}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 12px;border-top:1px solid var(--line);vertical-align:top}
+th{font-weight:600;color:var(--ink);font-size:14px}
+td b{color:var(--ink);font-family:"IBM Plex Mono",monospace}
+.cs{display:inline-block;font-size:13px;font-weight:600;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.cs.ok{background:rgba(245,158,11,.15);color:var(--gold2)}
+.cs.wait{border:1px dashed var(--violet2);color:var(--violet2);white-space:normal}
+@media (max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-top:1px solid var(--line)}.stack td{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:10px;border:0;padding:3px 0}.stack td::before{content:attr(data-l);color:var(--ink3);font-size:13px}}
+.ideas{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;list-style:none}
+.ideas li{border:1px dashed var(--violet2);color:var(--ink);border-radius:999px;padding:6px 12px;font-size:14px}
+.tally{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+@media (min-width:760px){.tally{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.tally div{border-radius:12px;padding:14px 16px;background:var(--glass);border:1px solid var(--line)}
+.tally b{display:block;font:600 38px/1 Fraunces,Georgia,serif;color:var(--ink)}
+.tally .k{border-color:var(--keep)}.tally .r{border-color:var(--rework)}.tally .a{border-color:var(--add)}
+.sums{display:grid;gap:16px;grid-template-columns:minmax(0,1fr);margin-top:20px}
+@media (min-width:960px){.sums{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.sums ul{margin:8px 0 0;padding:0;list-style:none;display:grid;gap:10px}
+.sums li a{color:var(--ink);font-weight:500}
+.sums li p{margin:2px 0 0;font-size:15px;white-space:pre-wrap}
+.sums li.empty{color:var(--ink3)}
+footer{font-size:14px;color:var(--ink3)}
+footer p{margin:0 0 8px;max-width:90ch}
+dialog.lb{padding:0;border:0;background:transparent;max-width:96vw;max-height:96vh;color:var(--ink2)}
+dialog.lb::backdrop{background:rgba(4,6,12,.9)}
+dialog.lb img{display:block;max-width:min(96vw,1500px);max-height:84vh;width:auto;height:auto;border-radius:10px;margin:0 auto}
+.lbbar{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 2px 0}
+.lbbar button{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line2);background:#111829;color:var(--ink);font:500 15px Geist,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+
+<div class="band hero"><div class="wrap">
+<div class="top">
+<div>
+<h1>StorySync design review</h1>
+<p class="lede">The ten Vision Reel screens beside the app as it stands today. Screens 1 to 8 are built, each with small, recorded differences; screen 9 is built as far as the web Studio goes, and screen 10 is Phase 3 by design. Mark each part Keep, Rework or Add, and I'll read your marks before the next build.</p>
+</div>
+<div class="figs">
+<div class="fig"><b>8 of 10</b><span>screens built; one more in part</span></div>
+<div class="fig"><b>34</b><span>tickets shipped, T00 to T24b</span></div>
+<div class="fig"><b>23</b><span>open calls waiting on you</span></div>
+<div class="fig"><b>8 of 12</b><span>build claims verified, band 3 of 5</span></div>
+</div>
+</div>
+<div class="jcard" role="navigation" aria-label="The ten screens">
+<div class="jhead"><i></i><i></i>StorySync Vision Reel<span>10 tracks · 1 week · 1 family</span></div>
+<div class="jbody">
+<div class="side"><h3>Side A <span>Receive, make, hand over</span></h3><a class="track" href="#s01"><img src="img/t/ref-s01.jpg" alt="" width="200" height="125"><span class="tx"><span class="tt"><span class="tc">A1</span> Press play</span><span class="tm"><span class="dot built"></span>Built, 1 open call</span></span><span class="chip none" data-chip="s01">Not marked</span></a><a class="track" href="#s02"><img src="img/t/ref-s02.jpg" alt="" width="200" height="125"><span class="tx"><span class="tt"><span class="tc">A2</span> The room around a page</span><span class="tm"><span class="dot built"></span>Built, 3 open calls</span></span><span class="chip none" data-chip="s02">Not marked</span></a><a class="track" href="#s03"><img src="img/t/ref-s03.jpg" alt="" width="200" height="125"><span class="tx"><span class="tt"><span class="tc">A3</span> Snap. Tell. Hear it.</span><span class="tm"><span class="dot built"></span>Built, 2 open calls</span></span><span class="chip none" data-chip="s03">Not marked</span></a><a class="track" href="#s04"><img src="img/t/ref-s04.jpg" alt="" width="200" height="125"><span class="tx"><span class="tt"><span class="tc">A4</span> A grown-up moment</span><span class="tm"><span class="dot built"></span>Built, 1 open call</span></span><span class="chip none" data-chip="s04">Not marked</span></a><a class="track" href="#s05"><img src="img/t/ref-s05.jpg" alt="" width="200" height="125"><span class="tx"><span class="tt"><span class="tc">A5</span> One link, Grandma&#x27;s iPhone</span><span class="tm"><span class="dot built"></span>Built, 5 open calls</span></span><span class="chip none" data-chip="s05">Not marked</span></a></div>
+<div class="side"><h3>Side B <span>Answer, keep, open up, grow</span></h3><a class="track" href="#s06"><img src="img/t/ref-s06.jpg" alt="" width="200" height="125"><span class="tx"><span class="tt"><span class="tc">B1</span> Grandma answers back</span><span class="tm"><span class="dot built"></span>Built, 3 open calls</span></span><span class="chip none" data-chip="s06">Not marked</span></a><a class="track" href="#s07"><img src="img/t/ref-s07.jpg" alt="" width="200" height="125"><span class="tx"><span class="tt"><span class="tc">B2</span> Our shelf</span><span class="tm"><span class="dot built"></span>Built, 2 open calls</span></span><span class="chip none" data-chip="s07">Not marked</span></a><a class="track" href="#s08"><img src="img/t/ref-s08.jpg" alt="" width="200" height="125"><span class="tx"><span class="tt"><span class="tc">B3</span> One file holds the whole storybook</span><span class="tm"><span class="dot built"></span>Built, 2 open calls</span></span><span class="chip none" data-chip="s08">Not marked</span></a><a class="track" href="#s09"><img src="img/t/ref-s09.jpg" alt="" width="200" height="125"><span class="tx"><span class="tt"><span class="tc">B4</span> Both are the same room</span><span class="tm"><span class="dot partial"></span>Web part built, 2 open calls</span></span><span class="chip none" data-chip="s09">Not marked</span></a><a class="track" href="#s10"><img src="img/t/ref-s10.jpg" alt="" width="200" height="125"><span class="tx"><span class="tt"><span class="tc">B5</span> Room 4, and the shelf to come</span><span class="tm"><span class="dot later"></span>Phase 3, 1 open call</span></span><span class="chip none" data-chip="s10">Not marked</span></a></div>
+</div></div>
+<div class="mstat"><p id="dbstatus" role="status">Loading your marks…</p></div>
+<nav class="toc" aria-label="Sections"><a href="#side-a">Side A</a><a href="#side-b">Side B</a><a href="#language">Design language</a><a href="#architecture">Architecture</a><a href="#calls">Open calls</a><a href="#phase3">Phase 3</a><a href="#next">Before the next build</a><a href="#marks">Your marks</a></nav>
+</div></div>
+
+<div class="band" id="side-a"><div class="wrap">
+<div class="sec-h"><h2>Side A: receive, make, hand over. All five screens are built.</h2>
+<p>Each screen shows the Vision Reel reference on the left and today's production build on the right, taken at the same size. Click any picture to see it full size.</p></div>
+<section class="screen" id="s01" aria-labelledby="s01-h">
+<div class="sh"><span class="code">A1</span><div><h3 id="s01-h">Press play</h3><p class="where">Laptop and phone. Sunday 7:52 pm, first contact.</p></div><span class="status built">Built</span></div>
+<p class="vision">The front door and the only spectacle in StorySync: the house tape slides into a deck under page 1&#x27;s star. Beside it, the phone version has already gone calm, with two doors, the library-cassette words and the three surfaces that share one file.</p>
+<div class="compare">
+<figure class="shot"><a class="zoom " href="img/ref-s01.jpg" data-cap="Vision Reel reference, screen 1: Press play"><img src="img/ref-s01.jpg" width="1400" height="875" alt="Vision Reel reference, screen 1: Press play" loading="lazy" decoding="async"></a><figcaption><b>Vision Reel</b><span>Full size</span></figcaption></figure>
+<figure class="shot"><a class="zoom " href="img/now-s01-landing-1080x675.jpg" data-cap="Today: Laptop, 1080×675"><img src="img/now-s01-landing-1080x675.jpg" width="1080" height="675" alt="Today: Laptop, 1080×675" loading="lazy" decoding="async"></a><figcaption><b class="today">Today</b><span>Laptop, 1080×675</span></figcaption></figure>
+</div>
+<div class="states"><span class="states-l">More of today</span><a class="zoom st-thumb" href="img/now-s01-landing-390x844.jpg" data-cap="Phone, 390×844"><img src="img/t/now-s01-landing-390x844.jpg" alt="" loading="lazy" decoding="async"><span>Phone, 390×844</span></a><a class="zoom st-thumb" href="img/now-s01-landing-1080x675-reduced.jpg" data-cap="Reduced motion: the tape is already seated"><img src="img/t/now-s01-landing-1080x675-reduced.jpg" alt="" loading="lazy" decoding="async"><span>Reduced motion: the tape is already seated</span></a></div>
+<div class="lists"><div class="list l-built"><h4>Built</h4><ul class="b"><li>The cassette pressed into the deck, the one spectacle. Under reduced motion it is still and already seated.</li><li>The teaser label is computed from the tape: “~1:47 · READ-ALONG”.</li><li>The “Remember the magic?” band, the “Three surfaces · one file” row, the company line and a top nav with a phone menu.</li><li>A gold Press play pill, and door cards that peek in at the fold.</li><li>140 KB of first-load JavaScript against a 170 KB budget.</li></ul></div><div class="list l-diff"><h4>Built differently</h4><ul class="d"><li>At rest the deck reads “DECK · READY”, not the frozen “PLAY · SIDE A”. No motion blur or ghost trails.</li><li>“How the magic works” and the protocol teaser still sit above the footer. The reference phone column drops them.</li><li>The doors are larger than the reference, so the phone page runs longer.</li><li>The phone menu button is 44 px, not 36, for the tap-target rule.</li><li>From 960 px the band and the surfaces row sit side by side. The reference only drew the phone.</li></ul></div><div class="list l-not"><h4>Not built, by design</h4><p class="none">Nothing. All of it was in scope.</p></div><div class="list l-calls"><h4>Open calls for you</h4><ul class="c"><li><a href="#q20">Q20</a> Retire the two extra sections, the wordmark icon, an in-app privacy page</li></ul></div></div>
+<div class="mark" data-id="s01" data-label="A1 Press play"><p class="mlab">Your call on A1 Press play</p><div class="seg" role="group" aria-label="Your verdict on A1 Press play"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-s01" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on A1 Press play"></textarea><p class="st" aria-live="polite"></p></div>
+</section><section class="screen" id="s02" aria-labelledby="s02-h">
+<div class="sh"><span class="code">A2</span><div><h3 id="s02-h">The room around a page</h3><p class="where">Laptop. Sunday 7:53 pm, page 2 of 8.</p></div><span class="status built">Built</span></div>
+<p class="vision">The house tape reading itself on the family laptop: an open book in a room lit by its own colours, the word “cats” glowing. The deck chip shows the three cassette sounds at once: the narrator, the melody dipping under it and the chime waiting for the turn.</p>
+<div class="compare">
+<figure class="shot"><a class="zoom " href="img/ref-s02.jpg" data-cap="Vision Reel reference, screen 2: The room around a page"><img src="img/ref-s02.jpg" width="1400" height="875" alt="Vision Reel reference, screen 2: The room around a page" loading="lazy" decoding="async"></a><figcaption><b>Vision Reel</b><span>Full size</span></figcaption></figure>
+<figure class="shot"><a class="zoom " href="img/now-s02-reader-1120x700.jpg" data-cap="Today: Laptop, 1120×700"><img src="img/now-s02-reader-1120x700.jpg" width="1120" height="700" alt="Today: Laptop, 1120×700" loading="lazy" decoding="async"></a><figcaption><b class="today">Today</b><span>Laptop, 1120×700</span></figcaption></figure>
+</div>
+<div class="states"><span class="states-l">More of today</span><a class="zoom st-thumb" href="img/now-s02-reader-375x812.jpg" data-cap="Phone, 375×812"><img src="img/t/now-s02-reader-375x812.jpg" alt="" loading="lazy" decoding="async"><span>Phone, 375×812</span></a></div>
+<div class="lists"><div class="list l-built"><h4>Built</h4><ul class="b"><li>An art-dominant two-page spread from 1024 px landscape. Phones keep full-bleed.</li><li>The deck chip: VOICE with the narrator&#x27;s name, MELODY “12 dB under the voice”, and a CHIME countdown.</li><li>Tape packs on the reels follow your place, and a per-page tape strip fills.</li><li>Per-page moods and crossfades from one music plan.</li><li>The storyteller&#x27;s accessibility defaults, marked “Set by the storyteller”. A viewer&#x27;s own choice still wins.</li><li>A gold current word with an underline and halo. Space pauses, P toggles music, focus wakes the chrome.</li></ul></div><div class="list l-diff"><h4>Built differently</h4><ul class="d"><li>The book is 950×532, a little smaller and lower, so it clears the chip.</li><li>Chips are 44 px tall (reference 30) for touch.</li><li>CHIME says “after the voice” while the voice speaks and counts down only during the hold. On the last page it says “last page”.</li><li>Pack discs are smaller: 31 and 21 px against 38 and 29.</li><li>Between 768 and 850 px the chip&#x27;s VOICE and MELODY rows are cut with an ellipsis.</li></ul></div><div class="list l-not"><h4>Not built, by design</h4><ul class="n"><li>Tap a word and the picture answers (word hotspots). Idea.</li></ul></div><div class="list l-calls"><h4>Open calls for you</h4><ul class="c"><li><a href="#q14">Q14</a> Fullscreen on open, behind Tap to Begin</li><li><a href="#q22">Q22</a> Should the automatic last-page end chime?</li><li><a href="#q9">Q9</a> Whose name follows “VOICE:”</li></ul></div></div>
+<div class="mark" data-id="s02" data-label="A2 The room around a page"><p class="mlab">Your call on A2 The room around a page</p><div class="seg" role="group" aria-label="Your verdict on A2 The room around a page"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-s02" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on A2 The room around a page"></textarea><p class="st" aria-live="polite"></p></div>
+</section><section class="screen" id="s03" aria-labelledby="s03-h">
+<div class="sh"><span class="code">A3</span><div><h3 id="s03-h">Snap. Tell. Hear it.</h3><p class="where">Tablet. Monday 6:05 pm, page 3 of 5.</p></div><span class="status built">Built</span></div>
+<p class="vision">The North Star, happening: a four-year-old photographs her crayon drawings and tells each page in her own voice, with gentle music already underneath. Three big tools around a glowing Stage, and a tape-red ring that means the tape is listening.</p>
+<div class="compare">
+<figure class="shot"><a class="zoom " href="img/ref-s03.jpg" data-cap="Vision Reel reference, screen 3: Snap. Tell. Hear it."><img src="img/ref-s03.jpg" width="1400" height="875" alt="Vision Reel reference, screen 3: Snap. Tell. Hear it." loading="lazy" decoding="async"></a><figcaption><b>Vision Reel</b><span>Full size</span></figcaption></figure>
+<figure class="shot"><a class="zoom " href="img/now-s03-studio-1180x820.jpg" data-cap="Today: Tablet, 1180×820"><img src="img/now-s03-studio-1180x820.jpg" width="1180" height="820" alt="Today: Tablet, 1180×820" loading="lazy" decoding="async"></a><figcaption><b class="today">Today</b><span>Tablet, 1180×820</span></figcaption></figure>
+</div>
+<div class="states"><span class="states-l">More of today</span><a class="zoom st-thumb" href="img/now-s03-studio-1180x820-recording.jpg" data-cap="Recording, with READ THIS"><img src="img/t/now-s03-studio-1180x820-recording.jpg" alt="" loading="lazy" decoding="async"><span>Recording, with READ THIS</span></a><a class="zoom st-thumb" href="img/now-s03-studio-375x812.jpg" data-cap="Phone, 375×812"><img src="img/t/now-s03-studio-375x812.jpg" alt="" loading="lazy" decoding="async"><span>Phone, 375×812</span></a></div>
+<div class="lists"><div class="list l-built"><h4>Built</h4><ul class="b"><li>Three tools on the rail with Magic set apart. The Stage borrows the Player&#x27;s light, and a tape-red ring circles the photo during a take.</li><li>The filmstrip is one scrolling tape with a per-page mood lane. “Snap the next drawing” adds a page and opens the camera.</li><li>READ THIS: while recording, the page&#x27;s words sit in large type above Stop.</li><li>Nothing can interrupt or leak into a take. The room fits one screen from 768 px, and landscape phones keep the photo in view.</li><li>A published tape can never carry Opus or WebM narration.</li></ul></div><div class="list l-diff"><h4>Built differently</h4><ul class="d"><li>The Magic tile is 44 px (reference 64).</li><li>Words don&#x27;t light up during a take, which would need on-device alignment. READ THIS shows them unlit.</li><li>No “words typed by Mom” credit line, because no manifest field carries it.</li><li>The mood lane is per-page segments, not one gradient, so each page can have its own mood.</li><li>Shipped controls kept: the Close Voice key, the Stage VOICE chip, the Listen and Delete block, the mode switch and a 40 px Finish.</li></ul></div><div class="list l-not"><h4>Not built, by design</h4><ul class="n"><li>The listening mascot and the giant “Hear it” button. Idea.</li></ul></div><div class="list l-calls"><h4>Open calls for you</h4><ul class="c"><li><a href="#q17">Q17</a> New copy: the trust line, the Snap tile, the 15 MB warning</li><li><a href="#q16">Q16</a> Keep the voices when you reopen your own tape</li></ul></div></div>
+<div class="mark" data-id="s03" data-label="A3 Snap. Tell. Hear it."><p class="mlab">Your call on A3 Snap. Tell. Hear it.</p><div class="seg" role="group" aria-label="Your verdict on A3 Snap. Tell. Hear it."><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-s03" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on A3 Snap. Tell. Hear it."></textarea><p class="st" aria-live="polite"></p></div>
+</section><section class="screen" id="s04" aria-labelledby="s04-h">
+<div class="sh"><span class="code">A4</span><div><h3 id="s04-h">A grown-up moment</h3><p class="where">Tablet. Monday 6:09 pm, before anything leaves.</p></div><span class="status built">Built</span></div>
+<p class="vision">Before anything leaves the tablet, a grown-up answers a question no pre-reader can tap through and gives consent in one sentence. Beside the gate, a printed sheet lists everything inside the tape, and ticking the box inks a stamp onto the Signature layer.</p>
+<div class="compare">
+<figure class="shot"><a class="zoom " href="img/ref-s04.jpg" data-cap="Vision Reel reference, screen 4: A grown-up moment"><img src="img/ref-s04.jpg" width="1400" height="875" alt="Vision Reel reference, screen 4: A grown-up moment" loading="lazy" decoding="async"></a><figcaption><b>Vision Reel</b><span>Full size</span></figcaption></figure>
+<figure class="shot"><a class="zoom " href="img/now-s04-gate-1180x820.jpg" data-cap="Today: Tablet, 1180×820"><img src="img/now-s04-gate-1180x820.jpg" width="1180" height="820" alt="Today: Tablet, 1180×820" loading="lazy" decoding="async"></a><figcaption><b class="today">Today</b><span>Tablet, 1180×820</span></figcaption></figure>
+</div>
+<div class="states"><span class="states-l">More of today</span><a class="zoom st-thumb" href="img/now-s04-gate-1180x820-stamped.jpg" data-cap="Consent ticked, stamp inked"><img src="img/t/now-s04-gate-1180x820-stamped.jpg" alt="" loading="lazy" decoding="async"><span>Consent ticked, stamp inked</span></a></div>
+<div class="lists"><div class="list l-built"><h4>Built</h4><ul class="b"><li>The gate asks once for each recorded voice and refuses a tape with a voice nobody consented for.</li><li>“What goes into your tape”: a printed sheet of the seven layers of this story. Ticking consent inks the stamp.</li><li>“Whose voice is on this tape?”, with a grown-up&#x27;s own voice recorded as self-consent.</li><li>Consent dates are plain calendar days. The validator warns about a bad date and never fails the tape.</li><li>A wrong answer&#x27;s alert stays until the parent types again, and focus returns on close.</li></ul></div><div class="list l-diff"><h4>Built differently</h4><ul class="d"><li>It says DEVICE, not TABLET. The app can&#x27;t know the device.</li><li>The bands use generic wording (“5 pictures · about 70 KB each”), not the family&#x27;s credits.</li><li>No live ✓ on the answer, so a pre-reader can&#x27;t type numbers until it turns green.</li><li>The question is random each time. The reference shows 7 × 6.</li><li>The voice glyph is a standard waveform icon, not the 15-bar mini waveform.</li></ul></div><div class="list l-not"><h4>Not built, by design</h4><p class="none">Nothing. All of it was in scope.</p></div><div class="list l-calls"><h4>Open calls for you</h4><ul class="c"><li><a href="#q17">Q17</a> The adult trust line “Your voice never goes anywhere without you.”</li></ul></div></div>
+<div class="mark" data-id="s04" data-label="A4 A grown-up moment"><p class="mlab">Your call on A4 A grown-up moment</p><div class="seg" role="group" aria-label="Your verdict on A4 A grown-up moment"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-s04" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on A4 A grown-up moment"></textarea><p class="st" aria-live="polite"></p></div>
+</section><section class="screen" id="s05" aria-labelledby="s05-h">
+<div class="sh"><span class="code">A5</span><div><h3 id="s05-h">One link, Grandma&#x27;s iPhone</h3><p class="where">Tablet and iPhone. Monday 6:11 pm, shared by text.</p></div><span class="status built">Built</span></div>
+<p class="vision">The tape prints with the child&#x27;s drawing on its label and “Made in 7:48” beside it: a private link, a QR, a file and a delete that really deletes. On Grandma&#x27;s iPhone, one tap later, the word “window” lights up in Mia&#x27;s own voice.</p>
+<div class="compare">
+<figure class="shot"><a class="zoom " href="img/ref-s05.jpg" data-cap="Vision Reel reference, screen 5: One link, Grandma&#x27;s iPhone"><img src="img/ref-s05.jpg" width="1400" height="875" alt="Vision Reel reference, screen 5: One link, Grandma&#x27;s iPhone" loading="lazy" decoding="async"></a><figcaption><b>Vision Reel</b><span>Full size</span></figcaption></figure>
+<figure class="shot"><a class="zoom " href="img/now-s05-publish-1180x820.jpg" data-cap="Today: Publish card, 1180×820"><img src="img/now-s05-publish-1180x820.jpg" width="1180" height="820" alt="Today: Publish card, 1180×820" loading="lazy" decoding="async"></a><figcaption><b class="today">Today</b><span>Publish card, 1180×820</span></figcaption></figure>
+</div>
+<div class="states"><span class="states-l">More of today</span><a class="zoom st-thumb" href="img/now-s05-reader-390x844-page3.jpg" data-cap="The phone reader on page 3"><img src="img/t/now-s05-reader-390x844-page3.jpg" alt="" loading="lazy" decoding="async"><span>The phone reader on page 3</span></a><a class="zoom st-thumb" href="img/now-s05-reader-390x844.jpg" data-cap="Tap to Begin on the phone"><img src="img/t/now-s05-reader-390x844.jpg" alt="" loading="lazy" decoding="async"><span>Tap to Begin on the phone</span></a><a class="zoom st-thumb" href="img/now-s05-publish-375x812.jpg" data-cap="Publish card on a phone"><img src="img/t/now-s05-publish-375x812.jpg" alt="" loading="lazy" decoding="async"><span>Publish card on a phone</span></a></div>
+<div class="lists"><div class="list l-built"><h4>Built</h4><ul class="b"><li>The publish card: the first page on the tape label, layer chips with “consent written”, a size meter against 15 MB and “Pull the tape out — delete everything”.</li><li>Share codes are 128-bit, and links can&#x27;t be listed once migration 003 is applied.</li><li>The narrator is written into the tape: “VOICE: name” on the cover and in the deck chip.</li><li>Each take is evened out on the device to −20 dBFS before encoding.</li><li>Narration publishes as AAC/M4A with a WAV fallback, and the voices step says what each take really became.</li><li>The unlisted link, QR, <code>.storysync</code> download and “Made in m:ss” were already live before this build.</li></ul></div><div class="list l-diff"><h4>Built differently</h4><ul class="d"><li>“Evening out each voice” is the first step and shows as done. s09 calls it “Voice clean-up (level, rumble)”, but there is no rumble filter.</li><li>The biggest boost allowed is +18 dB, not +15, so the quietest test clip can reach −20.</li><li>Without a cloud library the card offers no QR and no share sheet, because the link only opens on this device.</li><li>Test tapes carry WAV narration (1.1 MB), since nothing in this environment can encode AAC.</li></ul></div><div class="list l-not"><h4>Not built, by design</h4><ul class="n"><li>The passport-stamp ribbon. It explains the journey; it isn&#x27;t UI.</li></ul></div><div class="list l-calls"><h4>Open calls for you</h4><ul class="c"><li><a href="#q15">Q15</a> Levelling: rumble filter, −20 or −18 dBFS, the +18 dB ceiling</li><li><a href="#q17">Q17</a> Over 15 MB shows red but isn&#x27;t blocked</li><li><a href="#q6">Q6</a> Device-mode files carry a device-only link</li><li><a href="#q13">Q13</a> Keep the full URL in the QR row</li><li><a href="#q10">Q10</a> Old 64-bit links</li></ul></div></div>
+<div class="mark" data-id="s05" data-label="A5 One link, Grandma&#x27;s iPhone"><p class="mlab">Your call on A5 One link, Grandma&#x27;s iPhone</p><div class="seg" role="group" aria-label="Your verdict on A5 One link, Grandma&#x27;s iPhone"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-s05" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on A5 One link, Grandma&#x27;s iPhone"></textarea><p class="st" aria-live="polite"></p></div>
+</section>
+</div></div>
+
+<div class="band alt" id="side-b"><div class="wrap">
+<div class="sec-h"><h2>Side B: answer, keep, open up, grow. Three built, one in part, one in Phase 3.</h2>
+<p>Screens 6 and 7 were marked Next in the reel and are built now. Screen 9's desktop app and screen 10's classroom stay drawn, not built.</p></div>
+<section class="screen" id="s06" aria-labelledby="s06-h">
+<div class="sh"><span class="code">B1</span><div><h3 id="s06-h">Grandma answers back</h3><p class="where">Two iPhones. Monday 6:31 pm, the reply.</p></div><span class="status built">Built</span></div>
+<p class="vision">The tape ends on liner notes: who drew it, whose voice, and the consent record inside the file. Then a new button, send a thank-you back. Grandma records one page in her own voice on her own phone, reading her words in large type.</p>
+<div class="compare">
+<figure class="shot"><a class="zoom " href="img/ref-s06.jpg" data-cap="Vision Reel reference, screen 6: Grandma answers back"><img src="img/ref-s06.jpg" width="1400" height="875" alt="Vision Reel reference, screen 6: Grandma answers back" loading="lazy" decoding="async"></a><figcaption><b>Vision Reel</b><span>Full size</span></figcaption></figure>
+<figure class="shot"><a class="zoom " href="img/now-s06-endcard-390x844.jpg" data-cap="Today: End card with liner notes"><img src="img/now-s06-endcard-390x844.jpg" width="390" height="844" alt="Today: End card with liner notes" loading="lazy" decoding="async"></a><figcaption><b class="today">Today</b><span>End card with liner notes</span></figcaption></figure>
+</div>
+<div class="states"><span class="states-l">More of today</span><a class="zoom st-thumb" href="img/now-s06-reply-390x844.jpg" data-cap="The one-page reply"><img src="img/t/now-s06-reply-390x844.jpg" alt="" loading="lazy" decoding="async"><span>The one-page reply</span></a><a class="zoom st-thumb" href="img/now-s06-reply-390x844-readthis.jpg" data-cap="Recording, with READ THIS"><img src="img/t/now-s06-reply-390x844-readthis.jpg" alt="" loading="lazy" decoding="async"><span>Recording, with READ THIS</span></a></div>
+<div class="lists"><div class="list l-built"><h4>Built</h4><ul class="b"><li>The end card prints liner notes built only from the tape, and links “What&#x27;s inside this tape?” to <code>/protocol</code>.</li><li>“Send a thank-you back” opens the Creator as a one-page reply and records which tape it answers.</li><li>READ THIS shows the page&#x27;s words in large type while she records.</li><li>A grown-up recording their own voice consents for themselves.</li></ul></div><div class="list l-diff"><h4>Built differently</h4><ul class="d"><li>Liner-note rows are derived (“5 pictures”, “35 words on 5 pages”). There is no MADE IN row, since the tape has no credits or making-time field.</li><li>The reply says “its own little tape”, not “her own”. The app can&#x27;t know pronouns.</li><li>The reply title is prefilled “Thank you, name”.</li><li>READ THIS lives in the Voice sheet, so the Stage stays identical to the Player.</li></ul></div><div class="list l-not"><h4>Not built, by design</h4><ul class="n"><li>“Keep it on this phone” for offline tapes. Idea.</li></ul></div><div class="list l-calls"><h4>Open calls for you</h4><ul class="c"><li><a href="#q12">Q12</a> Credits and making time on the J-card</li><li><a href="#q11">Q11</a> Replies and remixes carry the source tape&#x27;s link</li><li><a href="#q18">Q18</a> Shelf and reply wording</li></ul></div></div>
+<div class="mark" data-id="s06" data-label="B1 Grandma answers back"><p class="mlab">Your call on B1 Grandma answers back</p><div class="seg" role="group" aria-label="Your verdict on B1 Grandma answers back"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-s06" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on B1 Grandma answers back"></textarea><p class="st" aria-live="polite"></p></div>
+</section><section class="screen" id="s07" aria-labelledby="s07-h">
+<div class="sh"><span class="code">B2</span><div><h3 id="s07-h">Our shelf</h3><p class="where">Laptop. Tuesday 7:40 am, breakfast.</p></div><span class="status built">Built</span></div>
+<p class="vision">A library is cassettes on a shelf: Grandma&#x27;s reply stamped NEW, Mia&#x27;s tape lifted in gold, one half pulled out because deleting means pulling the tape out. Beside the shelf sits the wedge: any storybook can read itself in the voices and mood you choose.</p>
+<div class="compare">
+<figure class="shot"><a class="zoom " href="img/ref-s07.jpg" data-cap="Vision Reel reference, screen 7: Our shelf"><img src="img/ref-s07.jpg" width="1400" height="875" alt="Vision Reel reference, screen 7: Our shelf" loading="lazy" decoding="async"></a><figcaption><b>Vision Reel</b><span>Full size</span></figcaption></figure>
+<figure class="shot"><a class="zoom " href="img/now-s07-shelf-1140x712.jpg" data-cap="Today: Laptop, 1140×712"><img src="img/now-s07-shelf-1140x712.jpg" width="1140" height="712" alt="Today: Laptop, 1140×712" loading="lazy" decoding="async"></a><figcaption><b class="today">Today</b><span>Laptop, 1140×712</span></figcaption></figure>
+</div>
+
+<div class="lists"><div class="list l-built"><h4>Built</h4><ul class="b"><li>The Read Room is a ledge of cassettes, device and cloud tapes together. Pulling a tape out (two presses) runs the full delete, offline too.</li><li>Sent to you: tapes opened from someone&#x27;s link stay as references, with a NEW stamp, at most 30.</li><li>Resume: “You stopped at page N.”, kept on this device only.</li><li>Read it in…: eight mood chips, a “Make our own copy” door, and blank cassettes for the voices this device knows.</li></ul></div><div class="list l-diff"><h4>Built differently</h4><ul class="d"><li>The house tape is a door in its own row, not a face on the shelf.</li><li>Resume shows a place, not “On Sunday you heard all 8 pages”. Listening history is not kept.</li><li>Sent tapes have no picture. A cached thumbnail would be a copy the maker&#x27;s delete couldn&#x27;t reach.</li><li>The chosen voice travels in the link&#x27;s <code>#fragment</code>, so a name never reaches server logs.</li></ul></div><div class="list l-not"><h4>Not built, by design</h4><ul class="n"><li>Search, genre pills, “Keep tapes on this laptop”, the curated catalog with sealed originals, Premium badges. Ideas.</li><li>Made voices. Phase 3.</li></ul></div><div class="list l-calls"><h4>Open calls for you</h4><ul class="c"><li><a href="#q18">Q18</a> Six shelf details to confirm</li><li><a href="#q5">Q5</a> The home link&#x27;s background prefetch</li></ul></div></div>
+<div class="mark" data-id="s07" data-label="B2 Our shelf"><p class="mlab">Your call on B2 Our shelf</p><div class="seg" role="group" aria-label="Your verdict on B2 Our shelf"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-s07" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on B2 Our shelf"></textarea><p class="st" aria-live="polite"></p></div>
+</section><section class="screen" id="s08" aria-labelledby="s08-h">
+<div class="sh"><span class="code">B3</span><div><h3 id="s08-h">One file holds the whole storybook</h3><p class="where">Laptop and e-reader. Saturday 9:40 am, taking it apart.</p></div><span class="status built">Built</span></div>
+<p class="vision">The SSYNC protocol taken apart on Marco&#x27;s desk: page 3 of Mia&#x27;s tape explodes into seven printed layers, next to the codec rule, a validator and the few lines it takes to write your own player.</p>
+<div class="compare">
+<figure class="shot"><a class="zoom " href="img/ref-s08.jpg" data-cap="Vision Reel reference, screen 8: One file holds the whole storybook"><img src="img/ref-s08.jpg" width="1400" height="875" alt="Vision Reel reference, screen 8: One file holds the whole storybook" loading="lazy" decoding="async"></a><figcaption><b>Vision Reel</b><span>Full size</span></figcaption></figure>
+<figure class="shot"><a class="zoom " href="img/now-s08-protocol-1140x712-fig.jpg" data-cap="Today: FIG. 1, the exploded page"><img src="img/now-s08-protocol-1140x712-fig.jpg" width="1140" height="712" alt="Today: FIG. 1, the exploded page" loading="lazy" decoding="async"></a><figcaption><b class="today">Today</b><span>FIG. 1, the exploded page</span></figcaption></figure>
+</div>
+<div class="states"><span class="states-l">More of today</span><a class="zoom st-thumb" href="img/now-s08-protocol-1140x712.jpg" data-cap="Hero and download"><img src="img/t/now-s08-protocol-1140x712.jpg" alt="" loading="lazy" decoding="async"><span>Hero and download</span></a><a class="zoom st-thumb" href="img/now-s08-protocol-375x812-fig.jpg" data-cap="FIG. 1 on a phone"><img src="img/t/now-s08-protocol-375x812-fig.jpg" alt="" loading="lazy" decoding="async"><span>FIG. 1 on a phone</span></a><a class="zoom st-thumb" href="img/now-s08-protocol-375x812.jpg" data-cap="Phone, 375×812"><img src="img/t/now-s08-protocol-375x812.jpg" alt="" loading="lazy" decoding="async"><span>Phone, 375×812</span></a></div>
+<div class="lists"><div class="list l-built"><h4>Built</h4><ul class="b"><li>FIG. 1 takes a real page apart into seven printed plates. A layer the tape doesn&#x27;t carry says so in plain words.</li><li>The codec rule as MUST, MAY and MUST NOT.</li><li>A validator console that prints real verdicts.</li><li>“Write your own player”: a snippet tested against the packed house tape. The download moved into the hero.</li></ul></div><div class="list l-diff"><h4>Built differently</h4><ul class="d"><li>It explodes the house tape&#x27;s page 3, not the tape you came from. Its Voice and Signature plates are honestly empty.</li><li>The player snippet adds two <code>?.</code> so it doesn&#x27;t throw on a page with no picture.</li><li>Only FIG. 1 is numbered. The older seven-band diagram stays, unnumbered.</li><li>Connectors are paper dashes, because ink would vanish on navy.</li></ul></div><div class="list l-not"><h4>Not built, by design</h4><ul class="n"><li>Nothing. The e-reader player in the reference is illustrative.</li></ul></div><div class="list l-calls"><h4>Open calls for you</h4><ul class="c"><li><a href="#q8">Q8</a> Approve the two <code>?.</code> in the snippet</li><li><a href="#q19">Q19</a> Explode the tape you came from; keep the validator&#x27;s wording</li></ul></div></div>
+<div class="mark" data-id="s08" data-label="B3 One file holds the whole storybook"><p class="mlab">Your call on B3 One file holds the whole storybook</p><div class="seg" role="group" aria-label="Your verdict on B3 One file holds the whole storybook"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-s08" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on B3 One file holds the whole storybook"></textarea><p class="st" aria-live="polite"></p></div>
+</section><section class="screen" id="s09" aria-labelledby="s09-h">
+<div class="sh"><span class="code">B4</span><div><h3 id="s09-h">Both are the same room</h3><p class="where">Desktop app. Saturday 10:15 am, imagined in Phase 3.</p></div><span class="status partial">Web part built</span></div>
+<p class="vision">Advanced, shown late and as depth: the same Stage and tape with the engineer&#x27;s tools beside it. Imagined in the Phase 3 desktop Creator, the family re-voices the house tape on a timeline whose lanes are the SSYNC layers.</p>
+<div class="compare">
+<figure class="shot"><a class="zoom " href="img/ref-s09.jpg" data-cap="Vision Reel reference, screen 9: Both are the same room"><img src="img/ref-s09.jpg" width="1400" height="875" alt="Vision Reel reference, screen 9: Both are the same room" loading="lazy" decoding="async"></a><figcaption><b>Vision Reel</b><span>Full size</span></figcaption></figure>
+<figure class="shot"><a class="zoom " href="img/now-s09-advanced-1290x900.jpg" data-cap="Today: Advanced mode in the web Studio, 1290×900"><img src="img/now-s09-advanced-1290x900.jpg" width="1290" height="900" alt="Today: Advanced mode in the web Studio, 1290×900" loading="lazy" decoding="async"></a><figcaption><b class="today">Today</b><span>Advanced mode in the web Studio, 1290×900</span></figcaption></figure>
+</div>
+
+<div class="lists"><div class="list l-built"><h4>Built</h4><ul class="b"><li>Per-page moods: “mood · page N” overrides, published as each page&#x27;s music and played per page.</li><li>Type a feeling: your words map to one of the eight moods (“a quiet lullaby for bedtime” becomes Hush). The words are never stored.</li><li>An “Evening out each voice” switch in the Inspector.</li><li>A full-height Inspector with denser rows.</li></ul></div><div class="list l-diff"><h4>Built differently</h4><ul class="d"><li>The page mood select sits above the whole-story select, and both are native selects.</li><li>Two explicit buttons, “Use for page N” and “Use for every page”, instead of one arrow.</li></ul></div><div class="list l-not"><h4>Not built, by design</h4><ul class="n"><li>The desktop app window, the multi-lane timeline, Cast (several narrators per page) and the sound-effects lane. Phase 3.</li></ul></div><div class="list l-calls"><h4>Open calls for you</h4><ul class="c"><li><a href="#q19">Q19</a> Simple mode&#x27;s mood clears per-page moods; unknown feelings become Wonder</li><li><a href="#silent">Silent</a> Silent pages</li></ul></div></div>
+<div class="mark" data-id="s09" data-label="B4 Both are the same room"><p class="mlab">Your call on B4 Both are the same room</p><div class="seg" role="group" aria-label="Your verdict on B4 Both are the same room"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-s09" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on B4 Both are the same room"></textarea><p class="st" aria-live="polite"></p></div>
+</section><section class="screen" id="s10" aria-labelledby="s10-h">
+<div class="sh"><span class="code">B5</span><div><h3 id="s10-h">Room 4, and the shelf to come</h3><p class="where">Classroom and tablet. A school morning, Phase 3.</p></div><span class="status later">Phase 3</span></div>
+<p class="vision">Phase 3, shown as Phase 3: a classroom plays the star book in Spanish with the English beneath, and the teacher&#x27;s tablet shows progress as 22 little cassettes that turn yellow when a page is recorded.</p>
+<div class="compare">
+<figure class="shot"><a class="zoom " href="img/ref-s10.jpg" data-cap="Vision Reel reference, screen 10: Room 4, and the shelf to come"><img src="img/ref-s10.jpg" width="1400" height="875" alt="Vision Reel reference, screen 10: Room 4, and the shelf to come" loading="lazy" decoding="async"></a><figcaption><b>Vision Reel</b><span>Full size</span></figcaption></figure>
+<figure class="shot"><a class="zoom " href="img/now-s10-read-from-qr-390x844.jpg" data-cap="Today: A link opens with no account"><img src="img/now-s10-read-from-qr-390x844.jpg" width="390" height="844" alt="Today: A link opens with no account" loading="lazy" decoding="async"></a><figcaption><b class="today">Today</b><span>A link opens with no account</span></figcaption></figure>
+</div>
+
+<div class="lists"><div class="list l-built"><h4>Built</h4><ul class="b"><li><code>/read</code> opens from a link or QR with no account. That is the only part in scope.</li></ul></div><div class="list l-diff"><h4>Built differently</h4><p class="none">Nothing differs.</p></div><div class="list l-not"><h4>Not built, by design</h4><ul class="n"><li>StorySync for Schools, bilingual tracks, the class shelf, sealed roadmap tapes and plans. Phase 3 or Idea.</li></ul></div><div class="list l-calls"><h4>Open calls for you</h4><ul class="c"><li><a href="#p3-schools">Phase 3</a> Schools in Phase 3: consent from home and a retention policy</li></ul></div></div>
+<div class="mark" data-id="s10" data-label="B5 Room 4, and the shelf to come"><p class="mlab">Your call on B5 Room 4, and the shelf to come</p><div class="seg" role="group" aria-label="Your verdict on B5 Room 4, and the shelf to come"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-s10" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on B5 Room 4, and the shelf to come"></textarea><p class="st" aria-live="polite"></p></div>
+</section>
+</div></div>
+
+<div class="band" id="language"><div class="wrap">
+<div class="sec-h"><h2>The design language holds, and one weight budget is nearly full.</h2>
+<p>Two registers carry every screen: the studio chrome is the room, the tape stock is the object. From <code>docs/design-direction.md</code>.</p></div>
+<div class="regs">
+<div class="reg reg-a"><h3>Studio chrome</h3><p>The room around the story: deep navy, glass panels, gold leading and violet supporting.</p>
+<ul class="sw"><li><i style="background:#0a0e1a"></i><code>#0a0e1a</code></li><li><i style="background:rgba(255,255,255,.08)"></i><code>white 5%</code></li><li><i style="background:#f59e0b"></i><code>#F59E0B</code></li><li><i style="background:#7c6bff"></i><code>#7C6BFF</code></li></ul>
+<p class="spec-a">Geist for the interface</p></div>
+<div class="reg reg-b"><h3>Tape stock</h3><p>The object you hold: paper, ink, the label yellow, the tape red and the cassette shell.</p>
+<ul class="sw"><li><i style="background:#fffdf6"></i><code>#FFFDF6</code></li><li><i style="background:#1e1a16"></i><code>#1E1A16</code></li><li><i style="background:#ffc93c"></i><code>#FFC93C</code></li><li><i style="background:#e3452f"></i><code>#E3452F</code></li><li><i style="background:#3b3733"></i><code>#3B3733</code></li></ul>
+<p class="spec-b">Fraunces for the story</p><span class="spec-m">IBM PLEX MONO · SIDE A</span></div>
+</div>
+<p class="rule">The rule: chrome recedes, the story glows.</p>
+<div class="mark" data-id="lang-registers" data-label="Design language: the two registers and type"><p class="mlab">Your call on the two registers and the type</p><div class="seg" role="group" aria-label="Your verdict on Design language: the two registers and type"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-lang-registers" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on Design language: the two registers and type"></textarea><p class="st" aria-live="polite"></p></div>
+<div class="two">
+<div><h3>Eight moods</h3><p>One vocabulary for the music bed, the mood lane, the chips and the Read it in… panel.</p><ul class="moods"><li><i style="background:#f5b544"></i><b>Wonder</b><span>#f5b544</span></li><li><i style="background:#f28c38"></i><b>Adventure</b><span>#f28c38</span></li><li><i style="background:#5db4e8"></i><b>Calm</b><span>#5db4e8</span></li><li><i style="background:#f7d348"></i><b>Joy</b><span>#f7d348</span></li><li><i style="background:#a98bf5"></i><b>Hush</b><span>#a98bf5</span></li><li><i style="background:#8c9bb0"></i><b>Rain</b><span>#8c9bb0</span></li><li><i style="background:#7b7fe8"></i><b>Suspense</b><span>#7b7fe8</span></li><li><i style="background:#e58fa6"></i><b>Melancholy</b><span>#e58fa6</span></li></ul>
+<div class="mark" data-id="lang-moods" data-label="Design language: the eight moods"><p class="mlab">Your call on the moods</p><div class="seg" role="group" aria-label="Your verdict on Design language: the eight moods"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-lang-moods" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on Design language: the eight moods"></textarea><p class="st" aria-live="polite"></p></div></div>
+<div><h3>Motion and the one spectacle</h3>
+<ul class="plain"><li>Exactly one spectacle: the cassette pressed into the deck on the landing.</li><li>Everything else eases out in 300 to 600 ms.</li><li>Reduced motion is honoured everywhere; the tape is then still and already seated.</li><li>Don't lead with the Studio: the first door is Press play, the second is Make your own.</li><li>The ten-minute test: a newcomer hears a story within ten minutes of arriving, with nothing to install.</li></ul>
+<div class="mark" data-id="lang-motion" data-label="Design language: motion and the one spectacle"><p class="mlab">Your call on motion</p><div class="seg" role="group" aria-label="Your verdict on Design language: motion and the one spectacle"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-lang-motion" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on Design language: motion and the one spectacle"></textarea><p class="st" aria-live="polite"></p></div></div>
+</div>
+<div class="two">
+<div><h3>First-load JavaScript per route</h3><p>Share of each route's frozen budget, measured on the last mission run. The Player a share link opens has 1 KB left, so new Player code needs room made first.</p>
+<div class="bars"><div class="br"><span class="bl"><b>Landing</b><code>/</code></span><span class="bt"><span class="bf" style="width:82.4%"></span></span><span class="bv">140 of 170 KB</span></div><div class="br"><span class="bl"><b>Read Room</b><code>/read</code></span><span class="bt"><span class="bf" style="width:95.3%"></span></span><span class="bv">162 of 170 KB</span></div><div class="br"><span class="bl"><b>Player from Press play</b><code>/read?demo=1</code></span><span class="bt"><span class="bf hot" style="width:97.6%"></span></span><span class="bv">166 of 170 KB</span></div><div class="br"><span class="bl"><b>Player from a share link</b><code>/read?story=…</code></span><span class="bt"><span class="bf hot" style="width:99.4%"></span></span><span class="bv">169 of 170 KB</span></div><div class="br"><span class="bl"><b>Protocol</b><code>/protocol</code></span><span class="bt"><span class="bf" style="width:96.5%"></span></span><span class="bv">164 of 170 KB</span></div><div class="br"><span class="bl"><b>Studio</b><code>/studio</code></span><span class="bt"><span class="bf" style="width:92.8%"></span></span><span class="bv">232 of 250 KB</span></div></div></div>
+<div><div class="mark" data-id="lang-budgets" data-label="Design language: weight budgets"><p class="mlab">Your call on the budgets</p><div class="seg" role="group" aria-label="Your verdict on Design language: weight budgets"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-lang-budgets" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on Design language: weight budgets"></textarea><p class="st" aria-live="polite"></p></div></div>
+</div>
+</div></div>
+
+<div class="band alt" id="architecture"><div class="wrap">
+<div class="sec-h"><h2>One open file sits between the Creator and the Reader.</h2>
+<p>The Creator publishes a <code>.storysync</code> file of seven layers; the Reader opens it from a link, a QR code or the file itself, and every story ends with an invitation to make one back. The map is the reel's own; on a phone, scroll it sideways.</p></div>
+<div class="map"><svg class="sysmap" role="img" aria-labelledby="map-t" viewBox="0 0 1240 660" xmlns="http://www.w3.org/2000/svg" font-family="Geist, ui-sans-serif, system-ui, sans-serif"><title id="map-t">The StorySync system: the Creator publishes a .storysync file of seven layers, the Reader receives it by link, QR or file, and every story ends with an invitation to make your own.</title>
+  <defs>
+    <marker id="sm-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#ffc93c"/>
+    </marker>
+    <marker id="sm-arrow-v" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#a59bff"/>
+    </marker>
+    <linearGradient id="sm-glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.07"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0.025"/>
+    </linearGradient>
+  </defs>
+  <rect width="1240" height="660" fill="#0c1120"/>
+
+  <!-- Column labels -->
+  <text x="150" y="48" text-anchor="middle" fill="#f59e0b" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" letter-spacing="2.4">CREATE</text>
+  <text x="620" y="48" text-anchor="middle" fill="#ffc93c" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" letter-spacing="2.4">THE .STORYSYNC FILE</text>
+  <text x="1090" y="48" text-anchor="middle" fill="#a59bff" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12" letter-spacing="2.4">RECEIVE</text>
+
+  <!-- CREATE: StorySync Creator -->
+  <g>
+    <rect x="40" y="70" width="220" height="380" rx="18" fill="url(#sm-glass)" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="64" y="106" fill="#ffffff" font-size="19" font-weight="600">StorySync Creator</text>
+    <text x="64" y="128" fill="#8d96ad" font-size="13">Simple mode is the product</text>
+    <g font-size="14" fill="#cdd3e2">
+      <rect x="60" y="148" width="180" height="56" rx="12" fill="#ffffff" fill-opacity="0.05"/>
+      <text x="76" y="171" fill="#ffffff" font-weight="600">Phone · tablet</text>
+      <text x="76" y="191" fill="#8d96ad" font-size="12.5">Drawings and a voice</text>
+      <rect x="60" y="214" width="180" height="56" rx="12" fill="#ffffff" fill-opacity="0.05"/>
+      <text x="76" y="237" fill="#ffffff" font-weight="600">Web studio</text>
+      <text x="76" y="257" fill="#8d96ad" font-size="12.5">Stage, filmstrip, transport</text>
+      <rect x="60" y="280" width="180" height="56" rx="12" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.2" stroke-dasharray="4 4"/>
+      <text x="76" y="303" fill="#ffffff" font-weight="600">Desktop app</text>
+      <text x="76" y="323" fill="#8d96ad" font-size="12.5">Advanced mode · later</text>
+    </g>
+    <text x="64" y="370" fill="#8d96ad" font-size="12.5">Inputs</text>
+    <text x="64" y="392" fill="#cdd3e2" font-size="13.5">Photos · voice per page</text>
+    <text x="64" y="412" fill="#cdd3e2" font-size="13.5">Mood · page timing</text>
+    <text x="64" y="432" fill="#cdd3e2" font-size="13.5">Accessibility presets</text>
+  </g>
+
+  <!-- The packet: seven layers -->
+  <g>
+    <rect x="450" y="70" width="340" height="380" rx="14" fill="#fffdf6" stroke="#1e1a16" stroke-width="3"/>
+    <rect x="450" y="70" width="340" height="12" fill="#e3452f"/>
+    <rect x="450" y="82" width="340" height="30" fill="#ffc93c" stroke="#1e1a16" stroke-width="3"/>
+    <circle cx="472" cy="97" r="5" fill="#1e1a16"/><circle cx="488" cy="97" r="5" fill="#1e1a16"/>
+    <text x="770" y="101" text-anchor="end" fill="#1e1a16" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing="2.2">MANIFEST.JSON + ASSETS/</text>
+    <g font-family="IBM Plex Mono, ui-monospace, monospace" font-size="12.5" fill="#1e1a16">
+      <g><rect x="470" y="126" width="300" height="38" rx="8" fill="#f5eedc"/><text x="486" y="150" font-weight="600">1 · METADATA</text><text x="756" y="150" text-anchor="end" fill="#5a5148">title, author, age</text></g>
+      <g><rect x="470" y="170" width="300" height="38" rx="8" fill="#f5eedc"/><text x="486" y="194" font-weight="600">2 · VISUAL</text><text x="756" y="194" text-anchor="end" fill="#5a5148">pages, ≤2048 px</text></g>
+      <g><rect x="470" y="214" width="300" height="38" rx="8" fill="#f5eedc"/><text x="486" y="238" font-weight="600">3 · TEXT</text><text x="756" y="238" text-anchor="end" fill="#5a5148">read-along words</text></g>
+      <g><rect x="470" y="258" width="300" height="38" rx="8" fill="#ffc93c"/><text x="486" y="282" font-weight="600">4 · VOICE</text><text x="756" y="282" text-anchor="end">AAC/M4A, always</text></g>
+      <g><rect x="470" y="302" width="300" height="38" rx="8" fill="#f5eedc"/><text x="486" y="326" font-weight="600">5 · SOUND</text><text x="756" y="326" text-anchor="end" fill="#5a5148">mood bed, ducked −12 dB</text></g>
+      <g><rect x="470" y="346" width="300" height="38" rx="8" fill="#f5eedc"/><text x="486" y="370" font-weight="600">6 · BEHAVIOR</text><text x="756" y="370" text-anchor="end" fill="#5a5148">timing, turns, a11y</text></g>
+      <g><rect x="470" y="390" width="300" height="38" rx="8" fill="#1e1a16"/><text x="486" y="414" font-weight="600" fill="#fffdf6">7 · SIGNATURE</text><text x="756" y="414" text-anchor="end" fill="#ffc93c">consent · remix</text></g>
+    </g>
+  </g>
+
+  <!-- RECEIVE: StorySync Reader -->
+  <g>
+    <rect x="980" y="70" width="220" height="380" rx="18" fill="url(#sm-glass)" stroke="#ffffff" stroke-opacity="0.12"/>
+    <text x="1004" y="106" fill="#ffffff" font-size="19" font-weight="600">StorySync Reader</text>
+    <text x="1004" y="128" fill="#8d96ad" font-size="13">Any browser. No app.</text>
+    <g font-size="14">
+      <rect x="1000" y="148" width="180" height="56" rx="12" fill="#ffffff" fill-opacity="0.05"/>
+      <text x="1016" y="171" fill="#ffffff" font-weight="600">Tap to Begin</text>
+      <text x="1016" y="191" fill="#8d96ad" font-size="12.5">Unlocks sound on iPhone</text>
+      <rect x="1000" y="214" width="180" height="56" rx="12" fill="#ffffff" fill-opacity="0.05"/>
+      <text x="1016" y="237" fill="#ffffff" font-weight="600">Voice + melody</text>
+      <text x="1016" y="257" fill="#8d96ad" font-size="12.5">Read-along, pages turn</text>
+      <rect x="1000" y="280" width="180" height="56" rx="12" fill="#ffffff" fill-opacity="0.05" stroke="#ffffff" stroke-opacity="0.2" stroke-dasharray="4 4"/>
+      <text x="1016" y="303" fill="#ffffff" font-weight="600">TV and offline</text>
+      <text x="1016" y="323" fill="#8d96ad" font-size="12.5">Cast, saved tapes · later</text>
+    </g>
+    <text x="1004" y="370" fill="#8d96ad" font-size="12.5">Receives</text>
+    <text x="1004" y="392" fill="#cdd3e2" font-size="13.5">Unlisted link or QR</text>
+    <text x="1004" y="412" fill="#cdd3e2" font-size="13.5">A .storysync file</text>
+    <text x="1004" y="432" fill="#cdd3e2" font-size="13.5">The built-in demo tape</text>
+  </g>
+
+  <!-- Publish path: Creator -> packet -->
+  <path d="M262 170 C 340 170, 370 150, 446 150" fill="none" stroke="#ffc93c" stroke-width="2" marker-end="url(#sm-arrow)"/>
+  <text x="354" y="138" text-anchor="middle" fill="#ffc93c" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.6">PUBLISH</text>
+  <text x="354" y="196" text-anchor="middle" fill="#8d96ad" font-size="12">grown-up gate</text>
+  <text x="354" y="212" text-anchor="middle" fill="#8d96ad" font-size="12">voice → AAC</text>
+
+  <!-- Share path: packet -> Reader -->
+  <path d="M794 150 C 870 150, 900 170, 976 170" fill="none" stroke="#ffc93c" stroke-width="2" marker-end="url(#sm-arrow)"/>
+  <text x="886" y="138" text-anchor="middle" fill="#ffc93c" font-family="IBM Plex Mono, ui-monospace, monospace" font-size="11" letter-spacing="1.6">SHARE</text>
+  <text x="886" y="196" text-anchor="middle" fill="#8d96ad" font-size="12">link · QR · file</text>
+  <text x="886" y="212" text-anchor="middle" fill="#8d96ad" font-size="12">unlisted, revocable</text>
+
+  <!-- The loop: Reader -> Creator ("Make your own") -->
+  <path d="M1090 452 C 1090 560, 960 590, 620 590 C 280 590, 150 560, 150 452" fill="none" stroke="#a59bff" stroke-width="2" stroke-dasharray="6 6" marker-end="url(#sm-arrow-v)"/>
+  <rect x="530" y="572" width="180" height="36" rx="18" fill="#0c1120" stroke="#a59bff" stroke-opacity="0.6"/>
+  <text x="620" y="595" text-anchor="middle" fill="#cdc6ff" font-size="14" font-weight="600">Make your own</text>
+  <text x="620" y="632" text-anchor="middle" fill="#8d96ad" font-size="12.5">Every story ends with an invitation to make one back. Receive, then create.</text>
+
+  <!-- Satellites on the Signature layer -->
+  <g font-size="13">
+    <path d="M792 409 L 860 409 L 860 500" fill="none" stroke="#ffc93c" stroke-opacity="0.55" stroke-width="1.5"/><circle cx="860" cy="409" r="3.5" fill="#ffc93c"/>
+    <path d="M448 409 L 380 409 L 380 500" fill="none" stroke="#ffc93c" stroke-opacity="0.55" stroke-width="1.5"/><circle cx="380" cy="409" r="3.5" fill="#ffc93c"/>
+    <rect x="300" y="500" width="160" height="50" rx="12" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="380" y="521" text-anchor="middle" fill="#ffffff" font-weight="600">Family library</text>
+    <text x="380" y="539" text-anchor="middle" fill="#8d96ad" font-size="12">tapes on a shelf</text>
+    <rect x="780" y="500" width="160" height="50" rx="12" fill="#ffffff" fill-opacity="0.04" stroke="#ffffff" stroke-opacity="0.14"/>
+    <text x="860" y="521" text-anchor="middle" fill="#ffffff" font-weight="600">Consent + remix</text>
+    <text x="860" y="539" text-anchor="middle" fill="#8d96ad" font-size="12">who may use a voice</text>
+  </g>
+</svg>
+</div>
+<div class="two">
+<div><h3>The seven layers</h3><ol class="layers"><li><span class="ln">1</span><b>Metadata</b><span>title, author, age, narrator</span></li><li><span class="ln">2</span><b>Visual</b><span>pages, 2048 px or less</span></li><li><span class="ln">3</span><b>Text</b><span>read-along words</span></li><li><span class="ln">4</span><b>Voice</b><span>AAC/M4A, always</span></li><li><span class="ln">5</span><b>Sound</b><span>mood bed, ducked about 12 dB</span></li><li><span class="ln">6</span><b>Behavior</b><span>timing, turns, accessibility</span></li><li><span class="ln">7</span><b>Signature</b><span>consent, remix, reply</span></li></ol></div>
+<div><h3>The format and the system</h3><p>SSYNC v1 is a bare JSON document; v2 adds the ZIP container and the codec rule; the Signature layer is a v2.1 draft. The spec is <code>docs/format-spec.md</code>, and the schemas are under <code>public/protocol/</code>.</p>
+<div class="mark" data-id="arch-map" data-label="Architecture: the system and its seven layers"><p class="mlab">Your call on the system and the layers</p><div class="seg" role="group" aria-label="Your verdict on Architecture: the system and its seven layers"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-arch-map" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on Architecture: the system and its seven layers"></textarea><p class="st" aria-live="polite"></p></div></div>
+</div>
+<h3 class="grp">Locked decisions <span>From CLAUDE.md, with the reasons in ARCHITECTURE_REVIEW.md.</span></h3>
+<div class="row" id="d-file"><div class="rt"><h4>File format</h4><p>A <code>.storysync</code> file is a ZIP (fflate) holding <code>manifest.json</code> and <code>assets/</code>.</p></div><div class="mark compact" data-id="d-file" data-label="Decision: File format"><div class="seg" role="group" aria-label="Your verdict on Decision: File format"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-d-file" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on Decision: File format"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="d-codec"><div class="rt"><h4>Published narration</h4><p>Always AAC/M4A, normalised at publish. WAV is the only fallback. Opus or WebM is never valid in a published story; raw codecs stay in drafts.</p></div><div class="mark compact" data-id="d-codec" data-label="Decision: Published narration"><div class="seg" role="group" aria-label="Your verdict on Decision: Published narration"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-d-codec" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on Decision: Published narration"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="d-recorder"><div class="rt"><h4>Recorder</h4><p>MediaRecorder with a negotiated mime type. Never hardcode a codec: Safari throws on <code>audio/webm</code>.</p></div><div class="mark compact" data-id="d-recorder" data-label="Decision: Recorder"><div class="seg" role="group" aria-label="Your verdict on Decision: Recorder"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-d-recorder" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on Decision: Recorder"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="d-engine"><div class="rt"><h4>Audio engine</h4><p>Raw Web Audio: a narration bus and a music bed ducked about 12 dB under the voice. iOS unlocks on a tap. No Howler.</p></div><div class="mark compact" data-id="d-engine" data-label="Decision: Audio engine"><div class="seg" role="group" aria-label="Your verdict on Decision: Audio engine"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-d-engine" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on Decision: Audio engine"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="d-images"><div class="rt"><h4>Image input</h4><p>Camera-first native file input. Every upload is resized to 2048 px or less and compressed.</p></div><div class="mark compact" data-id="d-images" data-label="Decision: Image input"><div class="seg" role="group" aria-label="Your verdict on Decision: Image input"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-d-images" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on Decision: Image input"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="d-voice"><div class="rt"><h4>Voice synthesis</h4><p>The browser&#x27;s Web Speech API now; ElevenLabs in Phase 3.</p></div><div class="mark compact" data-id="d-voice" data-label="Decision: Voice synthesis"><div class="seg" role="group" aria-label="Your verdict on Decision: Voice synthesis"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-d-voice" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on Decision: Voice synthesis"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="d-dist"><div class="rt"><h4>Distribution</h4><p>Playback stays on the web for good: a share link, nothing to install. The editor assumes no server, so a Tauri 2 wrap is a Phase 3 packaging job.</p></div><div class="mark compact" data-id="d-dist" data-label="Decision: Distribution"><div class="seg" role="group" aria-label="Your verdict on Decision: Distribution"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-d-dist" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on Decision: Distribution"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="d-storage"><div class="rt"><h4>Storage</h4><p>Supabase with a localStorage fallback. R2 or Worker URLs come back up in Phase 3.</p></div><div class="mark compact" data-id="d-storage" data-label="Decision: Storage"><div class="seg" role="group" aria-label="Your verdict on Decision: Storage"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-d-storage" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on Decision: Storage"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="d-privacy"><div class="rt"><h4>Privacy</h4><p>COPPA first: a parent&#x27;s gate before publish or share, one-tap full deletion, no trackers in the player, unguessable unlisted share codes.</p></div><div class="mark compact" data-id="d-privacy" data-label="Decision: Privacy"><div class="seg" role="group" aria-label="Your verdict on Decision: Privacy"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-d-privacy" rows="2" placeholder="Note: what to keep, rework or add" aria-label="Note on Decision: Privacy"></textarea><p class="st" aria-live="polite"></p></div></div>
+</div></div>
+
+<div class="band" id="calls"><div class="wrap">
+<div class="sec-h"><h2>23 calls are waiting on you.</h2>
+<p>The build stopped short of each of these on purpose. The first four need your hands in production or on GitHub; the rest are product, privacy and format calls. Your note can be the answer.</p></div>
+<h3 class="grp">Production and repo <span>These need your hands.</span></h3><div class="row" id="q1"><div class="rt"><h4><span class="qn">Q1</span> Apply migration 002</h4><p>The share_code default becomes 16 random bytes. The app doesn&#x27;t depend on it, because it already inserts 128-bit codes.</p><p class="rel">On <a href="#s05">A5</a></p></div><div class="mark compact" data-id="q1" data-label="Q1 Apply migration 002"><div class="seg" role="group" aria-label="Your verdict on Q1 Apply migration 002"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q1" rows="2" placeholder="Your answer or direction" aria-label="Note on Q1 Apply migration 002"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q2"><div class="rt"><h4><span class="qn">Q2</span> Apply migration 003</h4><p>Adds the by-code lookup and drops the public read policies. Until it is applied, anyone with the shipped anon key can list every share code and published story, and each cloud link open costs one extra request. Afterwards the old fallback in <code>supabase.ts</code> can go.</p><p class="rel">On <a href="#s05">A5</a></p></div><div class="mark compact" data-id="q2" data-label="Q2 Apply migration 003"><div class="seg" role="group" aria-label="Your verdict on Q2 Apply migration 003"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q2" rows="2" placeholder="Your answer or direction" aria-label="Note on Q2 Apply migration 003"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q3"><div class="rt"><h4><span class="qn">Q3</span> Drop the unused view counters</h4><p><code>shared_links.views</code> and <code>storybooks.view_count</code> still exist, and nothing reads or writes them. The COPPA posture says no counters. This is a production migration.</p></div><div class="mark compact" data-id="q3" data-label="Q3 Drop the unused view counters"><div class="seg" role="group" aria-label="Your verdict on Q3 Drop the unused view counters"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q3" rows="2" placeholder="Your answer or direction" aria-label="Note on Q3 Drop the unused view counters"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q4"><div class="rt"><h4><span class="qn">Q4</span> Delete the leftover branch</h4><p><code>claude/push-probe</code> is still on origin.</p></div><div class="mark compact" data-id="q4" data-label="Q4 Delete the leftover branch"><div class="seg" role="group" aria-label="Your verdict on Q4 Delete the leftover branch"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q4" rows="2" placeholder="Your answer or direction" aria-label="Note on Q4 Delete the leftover branch"></textarea><p class="st" aria-live="polite"></p></div></div><h3 class="grp">Privacy and product</h3><div class="row" id="q5"><div class="rt"><h4><span class="qn">Q5</span> Home link prefetch in the Read Room</h4><p>Production Next prefetches the visible home link. Nothing personal is sent, but should it use <code>prefetch={false}</code> so the Read Room makes zero background requests?</p><p class="rel">On <a href="#s07">B2</a></p></div><div class="mark compact" data-id="q5" data-label="Q5 Home link prefetch in the Read Room"><div class="seg" role="group" aria-label="Your verdict on Q5 Home link prefetch in the Read Room"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q5" rows="2" placeholder="Your answer or direction" aria-label="Note on Q5 Home link prefetch in the Read Room"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q6"><div class="rt"><h4><span class="qn">Q6</span> Device-mode link inside the file</h4><p>A device-mode <code>.storysync</code> still carries its device-only share link in the signature. It&#x27;s harmless, since it only opens on that device. Drop it?</p><p class="rel">On <a href="#s05">A5</a></p></div><div class="mark compact" data-id="q6" data-label="Q6 Device-mode link inside the file"><div class="seg" role="group" aria-label="Your verdict on Q6 Device-mode link inside the file"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q6" rows="2" placeholder="Your answer or direction" aria-label="Note on Q6 Device-mode link inside the file"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q7"><div class="rt"><h4><span class="qn">Q7</span> Supabase on the Vercel preview</h4><p>The cloud card, the signed-in shelf and Sent to you from a cloud link are tested only in dev. Is the preview configured with Supabase so they can be walked by hand?</p><p class="rel">On <a href="#s05">A5</a>, <a href="#s07">B2</a></p></div><div class="mark compact" data-id="q7" data-label="Q7 Supabase on the Vercel preview"><div class="seg" role="group" aria-label="Your verdict on Q7 Supabase on the Vercel preview"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q7" rows="2" placeholder="Your answer or direction" aria-label="Note on Q7 Supabase on the Vercel preview"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q8"><div class="rt"><h4><span class="qn">Q8</span> The /protocol snippet</h4><p>Approve the two <code>?.</code> in “Write your own player”, or keep the reference&#x27;s exact text, which throws on a page with no picture?</p><p class="rel">On <a href="#s08">B3</a></p></div><div class="mark compact" data-id="q8" data-label="Q8 The /protocol snippet"><div class="seg" role="group" aria-label="Your verdict on Q8 The /protocol snippet"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q8" rows="2" placeholder="Your answer or direction" aria-label="Note on Q8 The /protocol snippet"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q9"><div class="rt"><h4><span class="qn">Q9</span> Whose name follows “VOICE:”</h4><p>Today it&#x27;s the lead name of “story by”. If a parent types “story by: Mom” over the child&#x27;s voice, the cover says MOM. Should the Creator ask “Whose voice?” directly?</p><p class="rel">On <a href="#s02">A2</a>, <a href="#s05">A5</a></p></div><div class="mark compact" data-id="q9" data-label="Q9 Whose name follows “VOICE:”"><div class="seg" role="group" aria-label="Your verdict on Q9 Whose name follows “VOICE:”"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q9" rows="2" placeholder="Your answer or direction" aria-label="Note on Q9 Whose name follows “VOICE:”"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q10"><div class="rt"><h4><span class="qn">Q10</span> Old 64-bit links</h4><p>Keep resolving them, or add “renew link”? Each cloud re-publish also adds a new link row, so a story can hold several codes; delete revokes them all.</p><p class="rel">On <a href="#s05">A5</a></p></div><div class="mark compact" data-id="q10" data-label="Q10 Old 64-bit links"><div class="seg" role="group" aria-label="Your verdict on Q10 Old 64-bit links"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q10" rows="2" placeholder="Your answer or direction" aria-label="Note on Q10 Old 64-bit links"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q11"><div class="rt"><h4><span class="qn">Q11</span> Onward sharing</h4><p>Replies and remixes carry the source tape&#x27;s unlisted link inside the new tape. Acceptable?</p><p class="rel">On <a href="#s06">B1</a></p></div><div class="mark compact" data-id="q11" data-label="Q11 Onward sharing"><div class="seg" role="group" aria-label="Your verdict on Q11 Onward sharing"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q11" rows="2" placeholder="Your answer or direction" aria-label="Note on Q11 Onward sharing"></textarea><p class="st" aria-live="polite"></p></div></div><h3 class="grp">Format and audio</h3><div class="row" id="q12"><div class="rt"><h4><span class="qn">Q12</span> Credits on the J-card</h4><p>Add an optional <code>metadata.credits</code> and a making-time field (duration only)?</p><p class="rel">On <a href="#s06">B1</a></p></div><div class="mark compact" data-id="q12" data-label="Q12 Credits on the J-card"><div class="seg" role="group" aria-label="Your verdict on Q12 Credits on the J-card"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q12" rows="2" placeholder="Your answer or direction" aria-label="Note on Q12 Credits on the J-card"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q13"><div class="rt"><h4><span class="qn">Q13</span> The QR row</h4><p>Keep the full URL with its scheme?</p><p class="rel">On <a href="#s05">A5</a></p></div><div class="mark compact" data-id="q13" data-label="Q13 The QR row"><div class="seg" role="group" aria-label="Your verdict on Q13 The QR row"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q13" rows="2" placeholder="Your answer or direction" aria-label="Note on Q13 The QR row"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q14"><div class="rt"><h4><span class="qn">Q14</span> Fullscreen on open</h4><p>Go fullscreen behind Tap to Begin?</p><p class="rel">On <a href="#s02">A2</a></p></div><div class="mark compact" data-id="q14" data-label="Q14 Fullscreen on open"><div class="seg" role="group" aria-label="Your verdict on Q14 Fullscreen on open"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q14" rows="2" placeholder="Your answer or direction" aria-label="Note on Q14 Fullscreen on open"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q15"><div class="rt"><h4><span class="qn">Q15</span> Levelling</h4><ul class="qb"><li>Add an 80 Hz rumble filter and use s09&#x27;s “Voice clean-up (level, rumble)” label?</li><li>Safari AAC takes stay as recorded where no AAC encoder exists. Agree?</li><li>Level to −20 dBFS, or −18 for phone speakers?</li><li>The +18 dB boost ceiling needs your yes.</li></ul><p class="rel">On <a href="#s05">A5</a></p></div><div class="mark compact" data-id="q15" data-label="Q15 Levelling"><div class="seg" role="group" aria-label="Your verdict on Q15 Levelling"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q15" rows="2" placeholder="Your answer or direction" aria-label="Note on Q15 Levelling"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q16"><div class="rt"><h4><span class="qn">Q16</span> Opening your own tape drops its voices</h4><p>Offer “Keep the voices” when the consent records match? How should a re-voiced tape credit the reader?</p><p class="rel">On <a href="#s03">A3</a></p></div><div class="mark compact" data-id="q16" data-label="Q16 Opening your own tape drops its voices"><div class="seg" role="group" aria-label="Your verdict on Q16 Opening your own tape drops its voices"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q16" rows="2" placeholder="Your answer or direction" aria-label="Note on Q16 Opening your own tape drops its voices"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q17"><div class="rt"><h4><span class="qn">Q17</span> New copy</h4><ul class="qb"><li>The adult trust line “Your voice never goes anywhere without you.”</li><li>“Snap the next drawing” adds a page and opens the camera.</li><li>Over 15 MB shows red but isn&#x27;t blocked.</li></ul><p class="rel">On <a href="#s03">A3</a>, <a href="#s04">A4</a>, <a href="#s05">A5</a></p></div><div class="mark compact" data-id="q17" data-label="Q17 New copy"><div class="seg" role="group" aria-label="Your verdict on Q17 New copy"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q17" rows="2" placeholder="Your answer or direction" aria-label="Note on Q17 New copy"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q18"><div class="rt"><h4><span class="qn">Q18</span> The shelf</h4><ul class="qb"><li>Sent tapes have no thumbnail.</li><li>NEW is only for received tapes.</li><li>The reply wording “its own little tape”.</li><li>Reply is hidden on the house tape.</li><li>Names learned from someone else&#x27;s tape appear in the voice row.</li><li>A signed-in cloud tape with no link can&#x27;t be copied from another device.</li></ul><p class="rel">On <a href="#s06">B1</a>, <a href="#s07">B2</a></p></div><div class="mark compact" data-id="q18" data-label="Q18 The shelf"><div class="seg" role="group" aria-label="Your verdict on Q18 The shelf"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q18" rows="2" placeholder="Your answer or direction" aria-label="Note on Q18 The shelf"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q19"><div class="rt"><h4><span class="qn">Q19</span> Protocol and moods</h4><ul class="qb"><li>Explode the tape you came from on <code>/protocol</code>?</li><li>Keep the validator&#x27;s real wording?</li><li>Simple mode&#x27;s mood choice clears per-page overrides.</li><li>An unrecognised feeling applies Wonder.</li></ul><p class="rel">On <a href="#s08">B3</a>, <a href="#s09">B4</a></p></div><div class="mark compact" data-id="q19" data-label="Q19 Protocol and moods"><div class="seg" role="group" aria-label="Your verdict on Q19 Protocol and moods"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q19" rows="2" placeholder="Your answer or direction" aria-label="Note on Q19 Protocol and moods"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q20"><div class="rt"><h4><span class="qn">Q20</span> Landing</h4><ul class="qb"><li>Retire “How the magic works” and the protocol teaser to match s01?</li><li>The wordmark icon.</li><li>An in-app privacy page?</li></ul><p class="rel">On <a href="#s01">A1</a></p></div><div class="mark compact" data-id="q20" data-label="Q20 Landing"><div class="seg" role="group" aria-label="Your verdict on Q20 Landing"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q20" rows="2" placeholder="Your answer or direction" aria-label="Note on Q20 Landing"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q21"><div class="rt"><h4><span class="qn">Q21</span> Fixtures and fonts</h4><p>Test tapes use WAV narration. The extra Fraunces 800 and italic and Plex Mono 600 weights are self-hosted.</p></div><div class="mark compact" data-id="q21" data-label="Q21 Fixtures and fonts"><div class="seg" role="group" aria-label="Your verdict on Q21 Fixtures and fonts"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q21" rows="2" placeholder="Your answer or direction" aria-label="Note on Q21 Fixtures and fonts"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="q22"><div class="rt"><h4><span class="qn">Q22</span> The last-page chime</h4><p>When the last page ends on its own, the end card opens without the page-turn chime. Should it chime?</p><p class="rel">On <a href="#s02">A2</a></p></div><div class="mark compact" data-id="q22" data-label="Q22 The last-page chime"><div class="seg" role="group" aria-label="Your verdict on Q22 The last-page chime"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-q22" rows="2" placeholder="Your answer or direction" aria-label="Note on Q22 The last-page chime"></textarea><p class="st" aria-live="polite"></p></div></div><h3 class="grp">Decided later <span>Raised after the report, in the M7 fixes.</span></h3><div class="row" id="silent"><div class="rt"><h4><span class="qn">M7</span> Silent pages</h4><p>A page with no music in a source tape opens in the Studio as the story mood, while the Player plays it silent. Matching the Player needs a “silent page” state the per-page mood store doesn&#x27;t have. It touches publish, the Inspector, the mood lane, Simple mode and the gate&#x27;s sheet.</p><p class="rel">On <a href="#s09">B4</a>, <a href="#s03">A3</a></p></div><div class="mark compact" data-id="silent" data-label="M7 Silent pages"><div class="seg" role="group" aria-label="Your verdict on M7 Silent pages"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-silent" rows="2" placeholder="Your answer or direction" aria-label="Note on M7 Silent pages"></textarea><p class="st" aria-live="polite"></p></div></div>
+</div></div>
+
+<div class="band alt" id="phase3"><div class="wrap">
+<div class="sec-h"><h2>Phase 3 stays drawn, not built.</h2>
+<p>These are in the reel so the road is visible, and labelled so nobody mistakes them for shipped. Mark Add to pull one forward.</p></div>
+<div class="row" id="p3-desktop"><div class="rt"><h4>Desktop, iPad and Android Creator</h4><p>The Creator as a Tauri 2 app with a professional timeline whose lanes are the SSYNC layers.</p></div><div class="mark compact" data-id="p3-desktop" data-label="Phase 3: Desktop, iPad and Android Creator"><div class="seg" role="group" aria-label="Your verdict on Phase 3: Desktop, iPad and Android Creator"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-p3-desktop" rows="2" placeholder="Keep it in Phase 3, rework it, or pull it forward" aria-label="Note on Phase 3: Desktop, iPad and Android Creator"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="p3-cast"><div class="rt"><h4>Cast and bilingual narration</h4><p>Several voice tracks per page. A change to the format (SSYNC v2.x).</p></div><div class="mark compact" data-id="p3-cast" data-label="Phase 3: Cast and bilingual narration"><div class="seg" role="group" aria-label="Your verdict on Phase 3: Cast and bilingual narration"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-p3-cast" rows="2" placeholder="Keep it in Phase 3, rework it, or pull it forward" aria-label="Note on Phase 3: Cast and bilingual narration"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="p3-voices"><div class="rt"><h4>Made voices</h4><p>Only with written, revocable consent. ElevenLabs is the planned engine.</p></div><div class="mark compact" data-id="p3-voices" data-label="Phase 3: Made voices"><div class="seg" role="group" aria-label="Your verdict on Phase 3: Made voices"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-p3-voices" rows="2" placeholder="Keep it in Phase 3, rework it, or pull it forward" aria-label="Note on Phase 3: Made voices"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="p3-schools"><div class="rt"><h4>StorySync for Schools</h4><p>Consent from home and a written retention policy; the class shelf from screen 10.</p></div><div class="mark compact" data-id="p3-schools" data-label="Phase 3: StorySync for Schools"><div class="seg" role="group" aria-label="Your verdict on Phase 3: StorySync for Schools"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-p3-schools" rows="2" placeholder="Keep it in Phase 3, rework it, or pull it forward" aria-label="Note on Phase 3: StorySync for Schools"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="p3-library"><div class="rt"><h4>Library and reach</h4><p>A licensed music library, PDF import, embed, print and EPUB3, and storysynchq.com.</p></div><div class="mark compact" data-id="p3-library" data-label="Phase 3: Library and reach"><div class="seg" role="group" aria-label="Your verdict on Phase 3: Library and reach"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-p3-library" rows="2" placeholder="Keep it in Phase 3, rework it, or pull it forward" aria-label="Note on Phase 3: Library and reach"></textarea><p class="st" aria-live="polite"></p></div></div><div class="row" id="p3-plans"><div class="rt"><h4>Plans</h4><p>Drafted as tape lengths C-30, C-60 and C-90. Not on sale.</p></div><div class="mark compact" data-id="p3-plans" data-label="Phase 3: Plans"><div class="seg" role="group" aria-label="Your verdict on Phase 3: Plans"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-p3-plans" rows="2" placeholder="Keep it in Phase 3, rework it, or pull it forward" aria-label="Note on Phase 3: Plans"></textarea><p class="st" aria-live="polite"></p></div></div>
+<div class="row" id="ideas"><div class="rt"><h4>Ideas, never shown as working</h4><ul class="ideas"><li>Tap a word and the picture answers</li><li>The listening mascot and “Hear it”</li><li>“Keep it on this phone”</li><li>Shelf search and genre pills</li><li>The curated catalog and sealed originals</li><li>Premium badges</li><li>The violet “Next” chips</li></ul></div><div class="mark compact" data-id="ideas" data-label="Ideas not built"><div class="seg" role="group" aria-label="Your verdict on Ideas not built"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-ideas" rows="2" placeholder="Any idea to pull forward or drop?" aria-label="Note on Ideas not built"></textarea><p class="st" aria-live="polite"></p></div></div>
+</div></div>
+
+<div class="band" id="next"><div class="wrap">
+<div class="sec-h"><h2>Before the next build, five steps need your hands.</h2>
+<p>You said you'd move this to a local project first, so the Supabase steps can wait until it's connected.</p></div>
+<div class="two">
+<div><h3>Waiting on you</h3><ul class="plain">
+<li>Turn on main's ruleset, then post <code>A2-ATTEST ruleset</code> on a PR.</li>
+<li>Apply migrations 002 and 003 to production (<a href="#q1">Q1</a>, <a href="#q2">Q2</a>). Until 003, anyone with the anon key can list stories.</li>
+<li>Authorise the cloud run that PR #12's spec judges (C3b, C4).</li>
+<li>Run the two Safari checks on a Mac (C2b, C8). Branch <code>fix/webkit-aac-esds</code> holds an unmerged Safari AAC fix.</li>
+<li>Check row-level security on the <code>booksynchq</code> project.</li></ul></div>
+<div><h3>Branches not merged</h3><ul class="plain">
+<li><code>fix/webkit-aac-esds</code>: makes AAC encoded in Safari's engine playable, and pins the CI runner.</li>
+<li><code>claude/project-thread-w5dmsa</code>: a cloud-judge variant and a state reconcile.</li>
+<li><code>diag/webkit-aac</code>: a diagnostic, not for merging.</li>
+<li><code>wip-migration</code>: a snapshot from March.</li>
+<li><code>claude/push-probe</code>: leftover; delete it (<a href="#q4">Q4</a>).</li></ul></div>
+</div>
+<h3 class="grp">The build's claims <span>8 verified, 4 waiting on Safari or production.</span></h3>
+<div class="scroll"><table class="stack"><thead><tr><th>Claim</th><th>What it proves</th><th>Status</th></tr></thead><tbody><tr><td data-l="Claim"><b>C1</b></td><td data-l="What it proves">The Child Journey runs end to end in a production build, laptop and phone</td><td data-l="Status"><span class="cs ok">Verified</span></td></tr><tr><td data-l="Claim"><b>C2</b></td><td data-l="What it proves">Published narration is AAC/M4A or WAV, never Opus/WebM; a tape round-trips unchanged</td><td data-l="Status"><span class="cs ok">Verified</span></td></tr><tr><td data-l="Claim"><b>C2b</b></td><td data-l="What it proves">The AAC path works on a browser with an AAC encoder</td><td data-l="Status"><span class="cs wait">Unverified: needs Safari or an AAC encoder</span></td></tr><tr><td data-l="Claim"><b>C3</b></td><td data-l="What it proves">The client keeps the COPPA posture: gate, one-tap delete, no third-party requests, 128-bit codes</td><td data-l="Status"><span class="cs ok">Verified</span></td></tr><tr><td data-l="Claim"><b>C3b</b></td><td data-l="What it proves">Production&#x27;s database refuses anonymous listing</td><td data-l="Status"><span class="cs wait">Waiting on migration 003</span></td></tr><tr><td data-l="Claim"><b>C4</b></td><td data-l="What it proves">A link shared from production opens on another device with no account</td><td data-l="Status"><span class="cs wait">Waiting on the cloud run</span></td></tr><tr><td data-l="Claim"><b>C5</b></td><td data-l="What it proves">No sideways scroll from 320 to 1440 px or on landscape phones</td><td data-l="Status"><span class="cs ok">Verified</span></td></tr><tr><td data-l="Claim"><b>C6</b></td><td data-l="What it proves">No serious or critical accessibility violations on the product routes</td><td data-l="Status"><span class="cs ok">Verified</span></td></tr><tr><td data-l="Claim"><b>C7</b></td><td data-l="What it proves">First-load JavaScript stays within each route budget</td><td data-l="Status"><span class="cs ok">Verified</span></td></tr><tr><td data-l="Claim"><b>C8</b></td><td data-l="What it proves">The Player reads a tape in WebKit as it does in Chromium</td><td data-l="Status"><span class="cs wait">Unverified: needs Safari or an AAC encoder</span></td></tr><tr><td data-l="Claim"><b>C9</b></td><td data-l="What it proves">Every merge crossed the full ladder and a review round</td><td data-l="Status"><span class="cs ok">Verified</span></td></tr><tr><td data-l="Claim"><b>C10</b></td><td data-l="What it proves">Production serves main&#x27;s tip and opens the demo tape</td><td data-l="Status"><span class="cs ok">Verified</span></td></tr></tbody></table></div>
+<div class="mark" data-id="ops" data-label="Before the next build"><p class="mlab">Your call on these steps</p><div class="seg" role="group" aria-label="Your verdict on Before the next build"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-ops" rows="2" placeholder="Anything to change in these steps?" aria-label="Note on Before the next build"></textarea><p class="st" aria-live="polite"></p></div>
+</div></div>
+
+<div class="band alt" id="marks"><div class="wrap">
+<div class="sec-h"><h2>Your marks so far</h2><p>This updates as you mark. Anything new that isn't on this page goes in the box at the end.</p></div>
+<div class="tally"><div class="k"><b id="c-keep">0</b>Keep</div><div class="r"><b id="c-rework">0</b>Rework</div><div class="a"><b id="c-add">0</b>Add</div><div><b id="c-none">0</b>Not marked</div></div>
+<div class="sums">
+<div><h3>To rework</h3><ul id="sum-rework"><li class="empty">Nothing yet.</li></ul></div>
+<div><h3>To add</h3><ul id="sum-add"><li class="empty">Nothing yet.</li></ul></div>
+<div><h3>Notes without a mark</h3><ul id="sum-note"><li class="empty">Nothing yet.</li></ul></div>
+</div>
+<div class="mark" data-id="general" data-label="Something new"><p class="mlab">Something that isn&#x27;t on this page</p><div class="seg" role="group" aria-label="Your verdict on Something new"><button type="button" data-v="keep" aria-pressed="false">Keep</button><button type="button" data-v="rework" aria-pressed="false">Rework</button><button type="button" data-v="add" aria-pressed="false">Add</button></div><textarea id="note-general" rows="2" placeholder="Anything missing from this review, or new you want built" aria-label="Note on Something new"></textarea><p class="st" aria-live="polite"></p></div>
+</div></div>
+
+<footer class="band"><div class="wrap">
+<p>Sources: <code>docs/vision/HANDOFF.md</code>, <code>docs/vision/evidence/REPORT.md</code>, <code>docs/design-direction.md</code>, <code>CLAUDE.md</code> and <code>agent_docs/decisions.md</code> (M7) in the storysynchq repository, and the mission records under <code>ops/mission/</code>.</p>
+<p>Today's screenshots come from a production build of main (6bbf03c), driven into each reference state by <code>tests/vision-fidelity.spec.ts</code>. The family in the reel is invented, and its names never enter the app's code.</p>
+<p>The full Vision Reel is its own page: <a href="https://claude.ai/artifact/JQhdTEk23dJnkDDqoR41JS">StorySync Vision Reel</a>.</p>
+</div></footer>
+
+<dialog class="lb" id="lb" aria-label="Full-size picture"><img id="lb-img" alt=""><div class="lbbar"><span id="lb-cap"></span><button type="button" data-close>Close</button></div></dialog>
+
+<script>
+{
+const marks = Array.from(document.querySelectorAll('.mark[data-id]'));
+const byId = {};
+marks.forEach(m => { byId[m.dataset.id] = m; });
+const local = {};
+const flight = {};
+const pending = {};
+const NAMES = {keep: 'Keep', rework: 'Rework', add: 'Add'};
+const statusEl = document.getElementById('dbstatus');
+let col = null, ready = false, readOnly = false, fresh = false;
+
+const say = t => { statusEl.textContent = t; };
+const itemSay = (id, t) => { const s = byId[id] && byId[id].querySelector('.st'); if (s) s.textContent = t; };
+const blank = () => ({verdict: null, note: ''});
+const norm = d => ({verdict: d && ['keep', 'rework', 'add'].includes(d.verdict) ? d.verdict : null, note: d && typeof d.note === 'string' ? d.note : ''});
+
+function setEnabled(on) {
+  marks.forEach(m => m.querySelectorAll('button, textarea').forEach(el => { el.disabled = !on; }));
+}
+function busy(id) {
+  const ta = byId[id].querySelector('textarea');
+  return document.activeElement === ta || Boolean(pending[id]) || Boolean(flight[id] && flight[id].busy);
+}
+function anchorOf(id) {
+  const host = byId[id].closest('[id]');
+  return host ? host.id : 'marks';
+}
+function fill(listId, rows) {
+  const ul = document.getElementById(listId);
+  if (!ul) return;
+  ul.textContent = '';
+  if (!rows.length) {
+    const li = document.createElement('li'); li.className = 'empty'; li.textContent = 'Nothing yet.'; ul.append(li); return;
+  }
+  rows.forEach(r => {
+    const li = document.createElement('li');
+    const a = document.createElement('a'); a.href = '#' + anchorOf(r.id); a.textContent = r.label; li.append(a);
+    if (r.note.trim()) { const p = document.createElement('p'); p.textContent = r.note; li.append(p); }
+    ul.append(li);
+  });
+}
+function paint() {
+  const count = {keep: 0, rework: 0, add: 0, none: 0};
+  const rows = {rework: [], add: [], note: []};
+  marks.forEach(m => {
+    const id = m.dataset.id, s = local[id] || blank();
+    m.querySelectorAll('.seg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === s.verdict)));
+    const ta = m.querySelector('textarea');
+    if (document.activeElement !== ta && ta.value !== s.note) ta.value = s.note;
+    if (s.verdict) count[s.verdict] += 1; else if (!s.note.trim()) count.none += 1;
+    const row = {id, label: m.dataset.label, note: s.note};
+    if (s.verdict === 'rework' || s.verdict === 'add') rows[s.verdict].push(row);
+    else if (!s.verdict && s.note.trim()) rows.note.push(row);
+  });
+  document.querySelectorAll('[data-chip]').forEach(c => {
+    const s = local[c.dataset.chip], v = s && s.verdict;
+    c.className = 'chip ' + (v || 'none');
+    c.textContent = v ? NAMES[v] : 'Not marked';
+  });
+  ['keep', 'rework', 'add', 'none'].forEach(k => { document.getElementById('c-' + k).textContent = String(count[k]); });
+  fill('sum-rework', rows.rework); fill('sum-add', rows.add); fill('sum-note', rows.note);
+}
+
+async function save(id) {
+  if (!col || readOnly || !ready) return;
+  const f = flight[id] || (flight[id] = {busy: false, again: false});
+  if (f.busy) { f.again = true; return; }
+  f.busy = true;
+  itemSay(id, 'Saving…');
+  const s = local[id] || blank();
+  const empty = !s.verdict && !s.note.trim();
+  const ref = col.doc(id);
+  const run = () => empty ? ref.delete() : ref.set({verdict: s.verdict, note: s.note.slice(0, 4000), label: byId[id].dataset.label, at: new Date().toISOString()});
+  try {
+    try { await run(); }
+    catch (e) {
+      if (e && e.code === 'unavailable') { await new Promise(r => setTimeout(r, 400 + Math.random() * 900)); await run(); }
+      else throw e;
+    }
+    itemSay(id, empty ? 'Cleared' : 'Saved');
+  } catch (e) {
+    const code = e && e.code;
+    if (['invalid_argument', 'not_granted', 'revoked', 'capability_disabled', 'capability_removed'].includes(code)) {
+      readOnly = true; setEnabled(false);
+      say("You can read this page, but marks can't be saved from this view.");
+      itemSay(id, 'Not saved');
+    } else if (code === 'quota_exceeded') {
+      itemSay(id, "Not saved: this page's storage is full.");
+    } else {
+      itemSay(id, 'Not saved. Change it again to retry.');
+    }
+  } finally {
+    f.busy = false;
+    if (f.again && !readOnly) { f.again = false; save(id); }
+  }
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('.seg button');
+  if (!b || b.disabled) return;
+  const m = b.closest('.mark'), id = m.dataset.id;
+  const s = Object.assign(blank(), local[id]);
+  s.verdict = s.verdict === b.dataset.v ? null : b.dataset.v;
+  s.note = m.querySelector('textarea').value;
+  local[id] = s;
+  paint();
+  save(id);
+});
+document.addEventListener('input', e => {
+  const ta = e.target.closest && e.target.closest('.mark textarea');
+  if (!ta) return;
+  const id = ta.closest('.mark').dataset.id;
+  const s = Object.assign(blank(), local[id]);
+  s.note = ta.value;
+  local[id] = s;
+  clearTimeout(pending[id]);
+  itemSay(id, 'Not saved yet…');
+  pending[id] = setTimeout(() => { pending[id] = null; paint(); save(id); }, 900);
+});
+document.addEventListener('focusout', e => {
+  const ta = e.target.closest && e.target.closest('.mark textarea');
+  if (!ta) return;
+  const id = ta.closest('.mark').dataset.id;
+  if (pending[id]) { clearTimeout(pending[id]); pending[id] = null; paint(); save(id); }
+});
+
+const lb = document.getElementById('lb'), lbImg = document.getElementById('lb-img'), lbCap = document.getElementById('lb-cap');
+document.addEventListener('click', e => {
+  const a = e.target.closest('a.zoom');
+  if (!a || !lb || typeof lb.showModal !== 'function') return;
+  e.preventDefault();
+  lbImg.src = a.getAttribute('href');
+  lbImg.alt = a.dataset.cap || '';
+  lbCap.textContent = a.dataset.cap || '';
+  try { lb.showModal(); } catch (err) { lb.setAttribute('open', ''); }
+});
+lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('[data-close]')) lb.close(); });
+
+setEnabled(false);
+paint();
+const loadTimer = setTimeout(() => {
+  if (!fresh && !readOnly) say("Your marks can't be reached yet. Everything else on the page works, and marking turns on when they load.");
+}, 10000);
+
+(async () => {
+  let db = null;
+  try { db = window.claude && window.claude.use ? await window.claude.use('db') : null; } catch (err) { db = null; }
+  if (!db) {
+    clearTimeout(loadTimer);
+    say("Marks are off in this view, so the page is read-only here. Open it on claude.ai, signed in, to mark it.");
+    return;
+  }
+  col = db.collection('marks');
+  col.onSnapshot(snap => {
+    const remote = {};
+    snap.docs.forEach(d => { remote[d.id] = d.data(); });
+    marks.forEach(m => { const id = m.dataset.id; if (!busy(id)) local[id] = norm(remote[id]); });
+    if (!snap.metadata.fromCache) {
+      fresh = true;
+      clearTimeout(loadTimer);
+      if (!ready && !readOnly) { ready = true; setEnabled(true); }
+      if (!readOnly) say('Marks save as you go. Anyone you share this page with can see them.');
+    } else if (!fresh) {
+      say('Showing the marks saved earlier while checking for newer ones…');
+    }
+    paint();
+  }, err => {
+    clearTimeout(loadTimer);
+    readOnly = true;
+    setEnabled(false);
+    say("Your marks couldn't load, so marking is off for this visit. Everything else still reads.");
+  });
+})();
+}
+</script>
+</body>
+</html>

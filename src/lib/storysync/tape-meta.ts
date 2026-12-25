@@ -2,8 +2,8 @@
  * Tape meta — the facts printed on a tape's label, derived from its manifest.
  *
  * One source for a story's runtime arithmetic and its narration kind, so no
- * surface ever hand-types a label that can drift from the tape (the landing
- * once printed "4:32 · AAC/M4A" for a read-along tape that runs ~1:47).
+ * surface ever hand-types a label that can drift from the tape (an earlier
+ * front page once printed "4:32 · AAC/M4A" for a read-along tape that runs ~1:47).
  * The Player's timing helpers re-export from here.
  *
  * Pure and dependency-free: no React, no DOM, no `@/` aliases — Node-side

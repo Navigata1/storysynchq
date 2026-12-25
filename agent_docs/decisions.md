@@ -875,3 +875,50 @@ deleting the story forgets it everywhere.**
   The cloud library could not be reached, so a cloud copy may still be there." A cloud-only
   tape whose cloud cannot be reached keeps its draft and places.
 - Judged by tests/a2-codec.spec.ts and tests/a2-pullout.spec.ts (contract A15, A16).
+
+## 2026-12-24 · A desktop app, three front pages and a redesign, all proposed on one branch
+- `desktop/` holds a Tauri 2 shell around the static export (`STORYSYNC_EXPORT=1`), built and driven
+  in CI on Windows, macOS and Ubuntu, and by hand on Arch Linux. It is an unsigned test build.
+  Tauri was chosen over Electron for size and because WebKitGTK publishes AAC on Linux, where
+  Chrome and Chromium cannot. Five WebKitGTK sound faults are worked around inside the shell
+  (`desktop/README.md`). The shell switches the website's service worker off, because on Windows it
+  answered for pages that live in the program.
+- `docs/launch/` holds three working front pages, a prototype studio, a State of the Union and a
+  plan. They are static, sit outside the app, and change nothing on the live site. The hang-up bag
+  is recommended for the front: three of four blind AI reviewers put it first, against the page the
+  builder preferred (House lights). No family has been asked yet.
+- `docs/redesign-direction.md` proposes replacing Simple and Advanced with one dial: Listen, Tell,
+  Arrange, Direct, Build. It also proposes making in daylight, which would reverse the locked navy
+  background. **Both wait for the owner.**
+- Left alone on purpose: `src/lib/audio/transcode.ts`. PR #13 rewrites the lines that would hold the
+  permanent fix for WebKitGTK's repeated AAC timestamps, so that fix follows #13.
+
+## 2026-12-25 · The hang-up bag is the front page
+- The owner asked for it ("Build the front page"). `/` is now The hang-up bag, drawn first in
+  `docs/launch/1-library/`: read-along bags on a library rail, in daylight. It replaces the
+  cassette-into-deck landing, whose hero, bands, sky and nav are deleted with the kit's `Cassette`,
+  which nothing else used. The studio, the reader and /protocol keep the two registers of
+  `docs/design-direction.md`; whether they follow into daylight is still open.
+- Press play no longer goes to `/read?demo=1`. The story comes off the rail and reads itself where
+  you are. `/read` stays one press away ("Open a story") at every size.
+- The demo tape has a voice on this page: eight AAC readings by an open computer voice (Kokoro),
+  with a time for every word, in `public/demo/voice/` and `public/demo/brave-little-star.voice.json`.
+  The manifest itself is unchanged, so `/read?demo=1` still uses the browser's voice. The page says
+  the voice is a computer's. A person should read it one day.
+- Page one can be recorded here. The take lives in the page's memory: not stored, not sent, gone
+  when you leave, also when Back brings the page out of the browser's memory (PRIVACY.md). Anything
+  saved to the library or shared still goes through the Creator and its parental gate.
+- The page has its own style sheet and two self-hosted faces (Caprasimo, Andika). All of its rules
+  sit inside `.landing`, so they cannot reach another page after an in-app visit. The exception is
+  the `art-*` classes: they colour shapes inside `<symbol>`, and the copies `<use>` makes do not
+  match a rule that starts from an ancestor.
+- The front page uses none of the studio's fonts, so the root layout no longer preloads them. The
+  pages that use them import `src/app/studio-fonts.ts`, which preloads the same seven files there.
+- It differs from the drawing in one way that matters: on a phone the rail slides sideways, so all
+  five bags can be reached. The drawing hid two of them.
+- The service worker is v3. It keeps the demo voice once it has been heard, and no longer answers a
+  missing sound with the home page.
+- A page whose voice fails to load, or takes more than six seconds, runs its words in silence and
+  asks for the voice again on the next visit. A melody that is late comes in when it is here. The recorder keeps a take when its microphone is
+  unplugged part way, and closes the microphone when a recording cannot start.
+- Judged by `tests/front-page.spec.ts` and the unchanged landing checks (contract A21).

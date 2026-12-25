@@ -7,14 +7,7 @@ desktop › critic-landing.spec.ts › CRITIC · WP-L /protocol › carries the 
 desktop › critic-landing.spec.ts › CRITIC · WP-L /protocol › draws all seven layers as real inline-SVG text
 desktop › critic-landing.spec.ts › CRITIC · WP-L /protocol › no horizontal overflow at the project viewport (landing hero and /protocol)
 desktop › critic-landing.spec.ts › CRITIC · WP-L /protocol › the download button emits a .storysync whose assets are bundled, not linked
-desktop › critic-landing.spec.ts › CRITIC · WP-L hero: press play inserts the tape › prefers-reduced-motion: the CSS cannot animate, and the route still opens
-desktop › critic-landing.spec.ts › CRITIC · WP-L hero: press play inserts the tape › press play → /read?demo=1 with the cover gate inside 3s
-desktop › critic-landing.spec.ts › CRITIC · WP-L hero: press play inserts the tape › the cassette animation is within the 900ms budget and really travels
-desktop › critic-landing.spec.ts › CRITIC · WP-L hero: press play inserts the tape › the landing points at /protocol from the protocol section and the footer
-desktop › critic-landing.spec.ts › CRITIC · WP-L hero: press play inserts the tape › the secondary 'or scroll' affordance survives and opens the doors
 desktop › critic-landing.spec.ts › CRITIC · WP-L round 2: try to break it › /protocol is one document: a single h1, a main landmark, named links
-desktop › critic-landing.spec.ts › CRITIC · WP-L round 2: try to break it › a double press threads one tape, not two
-desktop › critic-landing.spec.ts › CRITIC · WP-L round 2: try to break it › back from the Read Room restores the tape, and press play works twice
 desktop › critic-landing.spec.ts › CRITIC · WP-L round 2: try to break it › neither route logs a console error or throws
 desktop › critic-landing.spec.ts › CRITIC · WP-L round 2: try to break it › the demo can be packed twice in a row
 desktop › critic-landing.spec.ts › CRITIC · WP-L round 2: try to break it › the packed tape really plays: download it, drop it on the reader
@@ -72,6 +65,52 @@ desktop › fixtures-vision.spec.ts › vision fixtures · helpers drive the app
 desktop › fixtures-vision.spec.ts › vision fixtures · helpers drive the app › seedDeviceLibrary + ?story= opens Goodnight, Mia
 desktop › fixtures-vision.spec.ts › vision fixtures · helpers drive the app › seedStudioDraft + restoreDraft opens the Studio on five voiced pages
 desktop › fixtures-vision.spec.ts › vision fixtures · helpers drive the app › the drawings are crayon on paper with an 8 px paper margin
+desktop › front-page.spec.ts › front page · hear a feeling, open the bag, write your name › Unpack the real one: the demo tape is packed, opened and checked in the browser
+desktop › front-page.spec.ts › front page · hear a feeling, open the bag, write your name › a name written on the empty bag goes onto its tape, however long
+desktop › front-page.spec.ts › front page · hear a feeling, open the bag, write your name › eight crayons are the format's eight moods, and a press plays page five under one
+desktop › front-page.spec.ts › front page · page one in your voice › Back brings the page out of the browser's memory without the voice in it
+desktop › front-page.spec.ts › front page · page one in your voice › a microphone that is unplugged keeps what it had heard
+desktop › front-page.spec.ts › front page · page one in your voice › a recorder that gave up by itself, with nothing to show, still lets the microphone go
+desktop › front-page.spec.ts › front page · page one in your voice › a recording that cannot start does not leave the microphone open
+desktop › front-page.spec.ts › front page · page one in your voice › hearing page one stops where the page ends, also on a screen that shows the table too
+desktop › front-page.spec.ts › front page · page one in your voice › leaving in the middle of a take closes the microphone
+desktop › front-page.spec.ts › front page · page one in your voice › no microphone: it says so, every time it is asked
+desktop › front-page.spec.ts › front page · page one in your voice › record it, hear it back, find it in the book, and put the computer back
+desktop › front-page.spec.ts › front page · the bag comes off the rail › Press play: the book opens and reads itself, word by word, and turns its own page
+desktop › front-page.spec.ts › front page · the bag comes off the rail › if the phone takes the sound away, the story goes on when it comes back
+desktop › front-page.spec.ts › front page · the bag comes off the rail › the house reading fits the story: a voice for every page, AAC, and a time for every word
+desktop › front-page.spec.ts › front page · the bag comes off the rail › the last page hands the book over: read page one, or play it again
+desktop › front-page.spec.ts › front page · the bag comes off the rail › the page brings its story with it, and the other pages do not fetch this one ahead of time
+desktop › front-page.spec.ts › front page · the bag comes off the rail › the player's keys and the arrows turn the pages; Stop stops; hanging it up keeps the place
+desktop › front-page.spec.ts › front page · the bag comes off the rail › the story comes from /public: no title, author or sentence is typed into the page's code
+desktop › front-page.spec.ts › front page · the bag comes off the rail › whatever plays can be stopped from wherever you are
+desktop › front-page.spec.ts › front page · the rail › a bag nobody has made leads to how to make that very one
+desktop › front-page.spec.ts › front page · the rail › a phone turned upright shows the finished bag in the middle
+desktop › front-page.spec.ts › front page · the rail › on a phone the rail slides: it opens at the finished bag, and every bag can be reached
+desktop › front-page.spec.ts › front page · the rail › on a phone, a bag reached with the keyboard comes to the middle, and a tap still works
+desktop › front-page.spec.ts › front page · the rail › while the bags swing in, what can be pressed stays on the screen
+desktop › front-page.spec.ts › front page · the voice itself › a voice that never arrives does not hold the story for ever, nor the page after it, and is asked for anew
+desktop › front-page.spec.ts › front page · the voice itself › no voice to be had: the words keep time in silence, and it is asked for again on the next visit
+desktop › front-page.spec.ts › front page · the voice itself › the melody's code never arrives: the story is read without it
+desktop › front-page.spec.ts › front page · the voice itself › the sound is taken away while the first voice loads: the words run all the same
+desktop › front-page.spec.ts › front page · the voice itself › the voice is heard: the needle follows it
+desktop › front-page.spec.ts › front page · what it owes its visitors › a double press starts one story and does not stop it again
+desktop › front-page.spec.ts › front page · what it owes its visitors › a high-contrast theme still shows the word being read, and the faders
+desktop › front-page.spec.ts › front page · what it owes its visitors › a plain way to every other page, in this tab
+desktop › front-page.spec.ts › front page · what it owes its visitors › in a very low window the player is out of sight, so the bar at the bottom offers the Stop
+desktop › front-page.spec.ts › front page · what it owes its visitors › it asks early only for the faces it uses
+desktop › front-page.spec.ts › front page · what it owes its visitors › keyboard: Press play within eight Tabs, ringed, and Enter plays; Escape hangs it back up
+desktop › front-page.spec.ts › front page · what it owes its visitors › leaving lets the sound go, and coming back finds a page that plays
+desktop › front-page.spec.ts › front page · what it owes its visitors › nothing invented: no audience, no codec, no link shape that does not exist
+desktop › front-page.spec.ts › front page · what it owes its visitors › nothing on the table covers anything else, whatever the shape of the window
+desktop › front-page.spec.ts › front page · what it owes its visitors › one heading, and it names the brand; one main, one footer
+desktop › front-page.spec.ts › front page · what it owes its visitors › reduced motion: nothing moves, everything is there before a scroll, and it still plays
+desktop › front-page.spec.ts › front page · what it owes its visitors › the first screen holds the headline and the first action, at every size
+desktop › front-page.spec.ts › front page · what it owes its visitors › the labels on the bags can be read, and a slip that comes up shows all its words
+desktop › front-page.spec.ts › front page · what it owes its visitors › the name and the menu keep clear of each other at every width
+desktop › front-page.spec.ts › front page · what it owes its visitors › the other pages keep their own look after a visit here
+desktop › front-page.spec.ts › front page · what it owes its visitors › the promises: no ads, no trackers, a privacy page, and a way to read them
+desktop › front-page.spec.ts › front page · what it owes its visitors › the skip link goes straight to the story
 desktop › share-code.spec.ts › share code · links on this device › a browser with no getRandomValues gets no link at all, never a guessable one
 desktop › share-code.spec.ts › share code · links on this device › a tape kept under a 16-hex code from before still opens
 desktop › share-code.spec.ts › share code · links on this device › publish at 1180×820 › the private link is story=<32 hex>, fits the page, and Copy writes all of it
@@ -183,7 +222,6 @@ desktop › vision-deck-status.spec.ts › deck status · the countdown and the 
 desktop › vision-deck-status.spec.ts › deck status · the countdown and the foot line (node) › the ring's share: empty while the voice speaks and before the hold, the elapsed share during it
 desktop › vision-deck-status.spec.ts › deck status · the countdown and the foot line (node) › the status is a pure function of what it is handed
 desktop › vision-deck-status.spec.ts › deck status · the countdown and the foot line (node) › the waveform is lit only while a voice is speaking
-desktop › vision-fidelity.spec.ts › T25 · vision fidelity sweep › s01 · landing: the tape poised in the deck, the one light behind the play key
 desktop › vision-fidelity.spec.ts › T25 · vision fidelity sweep › s02 · reader 1120x700: house tape page 2, "cats" lit, the deck chip's three sounds
 desktop › vision-fidelity.spec.ts › T25 · vision fidelity sweep › s02 · reader 375x812: house tape page 2, "cats" lit, the deck chip's three sounds
 desktop › vision-fidelity.spec.ts › T25 · vision fidelity sweep › s03 · studio 1180x820: Simple mode, Twinkle page 3, Voice open; then a take listening
@@ -247,61 +285,7 @@ desktop › vision-gate-sheet.spec.ts › T14 · the grown-up moment and what go
 desktop › vision-gate-sheet.spec.ts › T14 · the grown-up moment and what goes into the tape › 7 · two voices: a group each, mixed grantors stamp '2 VOICES', records in order
 desktop › vision-gate-sheet.spec.ts › T14 · the grown-up moment and what goes into the tape › 8 · no recorded voice: nothing to consent to, and the sheet says so
 desktop › vision-gate-sheet.spec.ts › T14 · the grown-up moment and what goes into the tape › 9 · keyboard: answer → byline → whose voice → consent → Not now → Continue; Escape saves nothing
-desktop › vision-landing-bands.spec.ts › T07 · Remember the magic? › 1 · the band's four strings, verbatim and in order, right after the two doors
-desktop › vision-landing-bands.spec.ts › T07 · Three surfaces · one file › 2 · the label and exactly three rows with the exact lines; no links inside
-desktop › vision-landing-bands.spec.ts › T07 · calm, and one h1 › 6 · reduced motion: the bands are visible without scrolling; nothing new animates; one h1
-desktop › vision-landing-bands.spec.ts › T07 · calm, and one h1 › 6b · with motion allowed nothing in the new sections loops or animates
-desktop › vision-landing-bands.spec.ts › T07 · the footer signs the page › 3 · privacy line kept, company line added (mono, muted), footer links unchanged
-desktop › vision-landing-bands.spec.ts › T07 · the s01 top nav › 4 · at 1280: wordmark → /, four links with exact names and hrefs, Tab order and focus ring
-desktop › vision-landing-bands.spec.ts › T07 · the s01 top nav › 4b · from 640 px up the row holds with room to spare and clears the hero kicker, short screens too
-desktop › vision-landing-bands.spec.ts › T07 · the s01 top nav › 5 · at 390×844: wordmark + Menu only; Enter opens, Escape closes and refocuses, outside click closes
-desktop › vision-landing-hero.spec.ts › T06 · insertion depth › 4 · at rest the tape is poised in the mouth: 55–75% of it shows, the slide is untransformed
-desktop › vision-landing-hero.spec.ts › T06 · insertion depth › 4b · press play: ls-insert ≤ 900ms ease-out forwards, the readout lights, the route opens
-desktop › vision-landing-hero.spec.ts › T06 · insertion depth › 4c · reduced motion: the tape is already in (≤ 40% shows), reels still, button unpressed
-desktop › vision-landing-hero.spec.ts › T06 · insertion depth › 4d · reduced motion: Press play reaches the cover gate without ever inserting
-desktop › vision-landing-hero.spec.ts › T06 · one light: page 1's star behind the play key › 2 · star point within 6px of the key centre at 1080×675
-desktop › vision-landing-hero.spec.ts › T06 · one light: page 1's star behind the play key › 2 · star point within 6px of the key centre at 1280×720
-desktop › vision-landing-hero.spec.ts › T06 · one light: page 1's star behind the play key › 2 · star point within 6px of the key centre at 1440×900
-desktop › vision-landing-hero.spec.ts › T06 · one light: page 1's star behind the play key › 2 · star point within 6px of the key centre at 390×844
-desktop › vision-landing-hero.spec.ts › T06 · one light: page 1's star behind the play key › 2b · the sky is the demo's page-1 illustration, faint, masked, with a brighter star core
-desktop › vision-landing-hero.spec.ts › T06 · one light: page 1's star behind the play key › 2c · exactly one gold glow in the hero, centred on the play key; the old hero glow is gone
-desktop › vision-landing-hero.spec.ts › T06 · one light: page 1's star behind the play key › 2d · the deck has a round ~30px gold-rimmed play key; the readout keeps its states
-desktop › vision-landing-hero.spec.ts › T06 · the fold at 1080×675 › 3 · headline, subline and Press play are inside the viewport; the doors peek in
-desktop › vision-landing-hero.spec.ts › T06 · the fold at 1080×675 › 3b · exactly one visible primary gold action in the hero: Press play
-desktop › vision-landing-hero.spec.ts › T06 · the hero tape carries the demo's title › 1 · label title is the demo manifest's metadata.title; meta, band and kicker verbatim
-desktop › vision-landing-hero.spec.ts › T06 · the hero tape carries the demo's title › 1b · the hero's components never type the demo title (it comes from the manifest import)
-desktop › vision-landing-hero.spec.ts › T06 · the play key is decoration › 5 · aria-hidden, never focused by Tab, never clickable
-desktop › vision-landing-hero.spec.ts › T06 · the sky never scrolls the page sideways › 6 · aria-hidden, and no horizontal overflow from 320 to 1440
-desktop › vision-landing-m6.spec.ts › M6 s01 · 3 · the Play door body is the brief's copy, verbatim
-desktop › vision-landing-m6.spec.ts › M6 s01 · 4 · the footer privacy promise meets WCAG AA (≥ 4.5:1)
-desktop › vision-landing-m6.spec.ts › M6 s01 · 7 · the visible headline is the one h1, and still names the brand
-desktop › vision-landing-m6.spec.ts › M6 s01 · 8 · the how-it-works eyebrow carries no invented number
-desktop › vision-landing-m6.spec.ts › M6 s01 · 9 · the hero cassette: a tape pack behind the left reel only, a smoked-brown window
-desktop › vision-landing-m6.spec.ts › M6 s01 · Press play is the gold pill › 2 · radius ≥ half the height; still 84px tall; pressed state intact
-desktop › vision-landing-m6.spec.ts › M6 s01 · Press play is the gold pill › 2b · the kit default stays the 16px BigButton (the pill is opt-in)
-desktop › vision-landing-m6.spec.ts › M6 s01 · the doors peek in at the fold › 1 · 1080×675 reduced motion: Press play in, the door card tops peek, revealed
-desktop › vision-landing-m6.spec.ts › M6 s01 · the doors peek in at the fold › 1 · 1080×675: Press play in, the door card tops peek, revealed
-desktop › vision-landing-m6.spec.ts › M6 s01 · the doors peek in at the fold › 1 · 1280×720 reduced motion: Press play in, the door card tops peek, revealed
-desktop › vision-landing-m6.spec.ts › M6 s01 · the doors peek in at the fold › 1 · 1280×720: Press play in, the door card tops peek, revealed
-desktop › vision-landing-m6.spec.ts › M6 s01 · the doors peek in at the fold › 1 · 390×844 reduced motion: Press play in, the door card tops peek, revealed
-desktop › vision-landing-m6.spec.ts › M6 s01 · the doors peek in at the fold › 1 · 390×844: Press play in, the door card tops peek, revealed
-desktop › vision-landing-m6.spec.ts › M6 s01 · the doors peek in at the fold › 1b · the doors section keeps its accessible name; no visible head above the cards
-desktop › vision-landing-m6.spec.ts › M6 s01 · the hero kicker breaks only after the · › 6 · 320: 'REBUILT FOR THE WEB' stays on one line
-desktop › vision-landing-m6.spec.ts › M6 s01 · the hero kicker breaks only after the · › 6 · 375: 'REBUILT FOR THE WEB' stays on one line
-desktop › vision-landing-m6.spec.ts › M6 s01 · the hero kicker breaks only after the · › 6 · 390: 'REBUILT FOR THE WEB' stays on one line
-desktop › vision-landing-m6.spec.ts › M6 s01 · the share chip shows the real share-link shape › 5 · 1280: /read?story=<code…code>, no /s/ route, fits its chip
-desktop › vision-landing-m6.spec.ts › M6 s01 · the share chip shows the real share-link shape › 5 · 375: /read?story=<code…code>, no /s/ route, fits its chip
-desktop › vision-landing-m6.spec.ts › M6 s01 · the share chip shows the real share-link shape › 5 · 390: /read?story=<code…code>, no /s/ route, fits its chip
-desktop › vision-landing-m6.spec.ts › M6 wave B s01 · on a phone the doors follow the hint, no empty band › 10 · 375×812 reduced motion: hint → first door ≤ 48px, the door peeks ≥ 60px
-desktop › vision-landing-m6.spec.ts › M6 wave B s01 · on a phone the doors follow the hint, no empty band › 10 · 375×812: hint → first door ≤ 48px, the door peeks ≥ 60px
-desktop › vision-landing-m6.spec.ts › M6 wave B s01 · on a phone the doors follow the hint, no empty band › 10 · 390×844 reduced motion: hint → first door ≤ 48px, the door peeks ≥ 60px
-desktop › vision-landing-m6.spec.ts › M6 wave B s01 · on a phone the doors follow the hint, no empty band › 10 · 390×844: hint → first door ≤ 48px, the door peeks ≥ 60px
-desktop › vision-landing-m6.spec.ts › M6 wave B s01 · on a phone the doors follow the hint, no empty band › 10 · 414×896 reduced motion: hint → first door ≤ 48px, the door peeks ≥ 60px
-desktop › vision-landing-m6.spec.ts › M6 wave B s01 · on a phone the doors follow the hint, no empty band › 10 · 414×896: hint → first door ≤ 48px, the door peeks ≥ 60px
-desktop › vision-landing-teaser.spec.ts › landing protocol teaser (E2E) › 4:32 is nowhere, and the teaser never claims AAC/M4A for the house tape
 desktop › vision-landing-teaser.spec.ts › landing protocol teaser (E2E) › the Player cover still prints SIDE A · 8 PAGES · ~1:47 for the demo
-desktop › vision-landing-teaser.spec.ts › landing protocol teaser (E2E) › the demo manifest is a build-time import: no runtime request for it
-desktop › vision-landing-teaser.spec.ts › landing protocol teaser (E2E) › the teaser label is derived from the demo manifest: ~1:47 · READ-ALONG
 desktop › vision-landing-teaser.spec.ts › tape-meta (Node) › a manifest-level pauseBetweenPages is the default pause (as in the Player)
 desktop › vision-landing-teaser.spec.ts › tape-meta (Node) › narration kind: AAC/M4A only when every recorded page is aac
 desktop › vision-landing-teaser.spec.ts › tape-meta (Node) › narration kind: an undeclared codec is read off the URL, never assumed
@@ -844,20 +828,17 @@ desktop › vision-tape-stock.spec.ts › tape stock · TapeLabel matches the re
 desktop › vision-tape-stock.spec.ts › tape stock · TapeLabel matches the reference › 1b · /read chooser: the file tape keeps its accent band, aligned; the blank tape is the shelf's dashed face
 desktop › vision-tape-stock.spec.ts › tape stock · TapeLabel matches the reference › 2 · the Twinkle cover at 375×812: aligned, and no sideways scroll
 desktop › vision-tape-stock.spec.ts › tape stock · TapeLabel matches the reference › 5 · the publish card's printing label
-desktop › vision-tape-stock.spec.ts › tape stock · every TapeLabel consumer at 375×812 › /: the protocol teaser
 desktop › vision-tape-stock.spec.ts › tape stock · every TapeLabel consumer at 375×812 › /protocol: the demo download is the hero's button, with no label
 desktop › vision-tape-stock.spec.ts › tape stock · every TapeLabel consumer at 375×812 › /read: the three choices
 desktop › vision-tape-stock.spec.ts › tape stock · every TapeLabel consumer at 375×812 › the Twinkle end card
 desktop › vision-tape-stock.spec.ts › tape stock · every TapeLabel consumer at 375×812 › the publish card
-desktop › vision-tape-stock.spec.ts › tape stock · every colour is an SSYNC token (node) › cassette.css: no colour literal; the shell, foot and ribbon tokens
 desktop › vision-tape-stock.spec.ts › tape stock · every colour is an SSYNC token (node) › kit.css: the .sk-tape* and .sk-reel* rules carry no hex literal
-desktop › vision-tape-stock.spec.ts › tape stock · the hero is the kit Cassette › 3 · / renders <Cassette className='ls-cassette'> in the tape slide
-desktop › vision-tape-stock.spec.ts › tape stock · the hero is the kit Cassette › 4 · / under reduced motion: every reel rests on the 18° frame, no animation
-desktop › vision-tape-stock.spec.ts › tape stock · the hero is the kit Cassette › 4b · a reel that is not spinning rests on the 18° frame too, not 0°
-desktop › vision-tape-stock.spec.ts › tape stock · the hero is the kit Cassette › the hero cassette sits inside the phone at 375×812
+desktop › vision-tape-stock.spec.ts › tape stock · the cover's reels and key, at rest › a reel that is not spinning rests on the 18° frame, not 0° (motion: no-preference)
+desktop › vision-tape-stock.spec.ts › tape stock · the cover's reels and key, at rest › a reel that is not spinning rests on the 18° frame, not 0° (motion: reduce)
+desktop › vision-tape-stock.spec.ts › tape stock · the cover's reels and key, at rest › the kit's big key is the 16px one; the pill is asked for
+desktop › vision-tape-stock.spec.ts › tape stock · the cover's reels and key, at rest › the reel is drawn as the reference draws it: rim, dashed ring, six spokes, hub, in one ink
 desktop › vision-tokens.spec.ts › T05a · tokens in the browser › /: every :root token equals the mirror
 desktop › vision-tokens.spec.ts › T05a · tokens in the browser › /: italic 800 Fraunces and Plex Mono 600 are self-hosted
-desktop › vision-tokens.spec.ts › T05a · tokens in the browser › /: tape label renders unchanged (guard)
 desktop › vision-tokens.spec.ts › T05a · tokens in the browser › /classic: body background untouched, tokens additive
 desktop › vision-tokens.spec.ts › T05a · tokens in the browser › /protocol: every :root token equals the mirror
 desktop › vision-tokens.spec.ts › T05a · tokens in the browser › /protocol: packet bands keep their seven fills
@@ -906,12 +887,6 @@ desktop › wp-landing.spec.ts › WP-L · /protocol › downloads the demo as a
 desktop › wp-landing.spec.ts › WP-L · /protocol › neither route scrolls sideways, at any width from 320 to 1440
 desktop › wp-landing.spec.ts › WP-L · /protocol › renders the seven-layer packet, in order, as inline SVG
 desktop › wp-landing.spec.ts › WP-L · /protocol › the code blocks scroll themselves, keyboard-reachably, at 375px
-desktop › wp-landing.spec.ts › WP-L · the hero plays the tape › Press play lands on /read?demo=1 with the demo cover gate inside 3s
-desktop › wp-landing.spec.ts › WP-L · the hero plays the tape › keyboard: the hero button is reachable, ringed, and plays on Enter
-desktop › wp-landing.spec.ts › WP-L · the hero plays the tape › prefers-reduced-motion: the tape cannot animate and never travels
-desktop › wp-landing.spec.ts › WP-L · the hero plays the tape › the cassette travels into the deck and the animation budget is <= 900ms
-desktop › wp-landing.spec.ts › WP-L · the hero plays the tape › the landing points at the protocol page
-desktop › wp-landing.spec.ts › WP-L · the hero plays the tape › the secondary 'or scroll' affordance still opens the two doors
 desktop › wp-melody.spec.ts › WP-M (a) mood vocabulary › a phrase containing a known word still finds its bed
 desktop › wp-melody.spec.ts › WP-M (a) mood vocabulary › an unknown non-empty mood falls back to Wonder
 desktop › wp-melody.spec.ts › WP-M (a) mood vocabulary › every Studio mood (page.music as written today) resolves
@@ -965,14 +940,7 @@ mobile › critic-landing.spec.ts › CRITIC · WP-L /protocol › carries the c
 mobile › critic-landing.spec.ts › CRITIC · WP-L /protocol › draws all seven layers as real inline-SVG text
 mobile › critic-landing.spec.ts › CRITIC · WP-L /protocol › no horizontal overflow at the project viewport (landing hero and /protocol)
 mobile › critic-landing.spec.ts › CRITIC · WP-L /protocol › the download button emits a .storysync whose assets are bundled, not linked
-mobile › critic-landing.spec.ts › CRITIC · WP-L hero: press play inserts the tape › prefers-reduced-motion: the CSS cannot animate, and the route still opens
-mobile › critic-landing.spec.ts › CRITIC · WP-L hero: press play inserts the tape › press play → /read?demo=1 with the cover gate inside 3s
-mobile › critic-landing.spec.ts › CRITIC · WP-L hero: press play inserts the tape › the cassette animation is within the 900ms budget and really travels
-mobile › critic-landing.spec.ts › CRITIC · WP-L hero: press play inserts the tape › the landing points at /protocol from the protocol section and the footer
-mobile › critic-landing.spec.ts › CRITIC · WP-L hero: press play inserts the tape › the secondary 'or scroll' affordance survives and opens the doors
 mobile › critic-landing.spec.ts › CRITIC · WP-L round 2: try to break it › /protocol is one document: a single h1, a main landmark, named links
-mobile › critic-landing.spec.ts › CRITIC · WP-L round 2: try to break it › a double press threads one tape, not two
-mobile › critic-landing.spec.ts › CRITIC · WP-L round 2: try to break it › back from the Read Room restores the tape, and press play works twice
 mobile › critic-landing.spec.ts › CRITIC · WP-L round 2: try to break it › neither route logs a console error or throws
 mobile › critic-landing.spec.ts › CRITIC · WP-L round 2: try to break it › the demo can be packed twice in a row
 mobile › critic-landing.spec.ts › CRITIC · WP-L round 2: try to break it › the packed tape really plays: download it, drop it on the reader
@@ -1030,6 +998,52 @@ mobile › fixtures-vision.spec.ts › vision fixtures · helpers drive the app 
 mobile › fixtures-vision.spec.ts › vision fixtures · helpers drive the app › seedDeviceLibrary + ?story= opens Goodnight, Mia
 mobile › fixtures-vision.spec.ts › vision fixtures · helpers drive the app › seedStudioDraft + restoreDraft opens the Studio on five voiced pages
 mobile › fixtures-vision.spec.ts › vision fixtures · helpers drive the app › the drawings are crayon on paper with an 8 px paper margin
+mobile › front-page.spec.ts › front page · hear a feeling, open the bag, write your name › Unpack the real one: the demo tape is packed, opened and checked in the browser
+mobile › front-page.spec.ts › front page · hear a feeling, open the bag, write your name › a name written on the empty bag goes onto its tape, however long
+mobile › front-page.spec.ts › front page · hear a feeling, open the bag, write your name › eight crayons are the format's eight moods, and a press plays page five under one
+mobile › front-page.spec.ts › front page · page one in your voice › Back brings the page out of the browser's memory without the voice in it
+mobile › front-page.spec.ts › front page · page one in your voice › a microphone that is unplugged keeps what it had heard
+mobile › front-page.spec.ts › front page · page one in your voice › a recorder that gave up by itself, with nothing to show, still lets the microphone go
+mobile › front-page.spec.ts › front page · page one in your voice › a recording that cannot start does not leave the microphone open
+mobile › front-page.spec.ts › front page · page one in your voice › hearing page one stops where the page ends, also on a screen that shows the table too
+mobile › front-page.spec.ts › front page · page one in your voice › leaving in the middle of a take closes the microphone
+mobile › front-page.spec.ts › front page · page one in your voice › no microphone: it says so, every time it is asked
+mobile › front-page.spec.ts › front page · page one in your voice › record it, hear it back, find it in the book, and put the computer back
+mobile › front-page.spec.ts › front page · the bag comes off the rail › Press play: the book opens and reads itself, word by word, and turns its own page
+mobile › front-page.spec.ts › front page · the bag comes off the rail › if the phone takes the sound away, the story goes on when it comes back
+mobile › front-page.spec.ts › front page · the bag comes off the rail › the house reading fits the story: a voice for every page, AAC, and a time for every word
+mobile › front-page.spec.ts › front page · the bag comes off the rail › the last page hands the book over: read page one, or play it again
+mobile › front-page.spec.ts › front page · the bag comes off the rail › the page brings its story with it, and the other pages do not fetch this one ahead of time
+mobile › front-page.spec.ts › front page · the bag comes off the rail › the player's keys and the arrows turn the pages; Stop stops; hanging it up keeps the place
+mobile › front-page.spec.ts › front page · the bag comes off the rail › the story comes from /public: no title, author or sentence is typed into the page's code
+mobile › front-page.spec.ts › front page · the bag comes off the rail › whatever plays can be stopped from wherever you are
+mobile › front-page.spec.ts › front page · the rail › a bag nobody has made leads to how to make that very one
+mobile › front-page.spec.ts › front page · the rail › a phone turned upright shows the finished bag in the middle
+mobile › front-page.spec.ts › front page · the rail › on a phone the rail slides: it opens at the finished bag, and every bag can be reached
+mobile › front-page.spec.ts › front page · the rail › on a phone, a bag reached with the keyboard comes to the middle, and a tap still works
+mobile › front-page.spec.ts › front page · the rail › while the bags swing in, what can be pressed stays on the screen
+mobile › front-page.spec.ts › front page · the voice itself › a voice that never arrives does not hold the story for ever, nor the page after it, and is asked for anew
+mobile › front-page.spec.ts › front page · the voice itself › no voice to be had: the words keep time in silence, and it is asked for again on the next visit
+mobile › front-page.spec.ts › front page · the voice itself › the melody's code never arrives: the story is read without it
+mobile › front-page.spec.ts › front page · the voice itself › the sound is taken away while the first voice loads: the words run all the same
+mobile › front-page.spec.ts › front page · the voice itself › the voice is heard: the needle follows it
+mobile › front-page.spec.ts › front page · what it owes its visitors › a double press starts one story and does not stop it again
+mobile › front-page.spec.ts › front page · what it owes its visitors › a high-contrast theme still shows the word being read, and the faders
+mobile › front-page.spec.ts › front page · what it owes its visitors › a plain way to every other page, in this tab
+mobile › front-page.spec.ts › front page · what it owes its visitors › in a very low window the player is out of sight, so the bar at the bottom offers the Stop
+mobile › front-page.spec.ts › front page · what it owes its visitors › it asks early only for the faces it uses
+mobile › front-page.spec.ts › front page · what it owes its visitors › keyboard: Press play within eight Tabs, ringed, and Enter plays; Escape hangs it back up
+mobile › front-page.spec.ts › front page · what it owes its visitors › leaving lets the sound go, and coming back finds a page that plays
+mobile › front-page.spec.ts › front page · what it owes its visitors › nothing invented: no audience, no codec, no link shape that does not exist
+mobile › front-page.spec.ts › front page · what it owes its visitors › nothing on the table covers anything else, whatever the shape of the window
+mobile › front-page.spec.ts › front page · what it owes its visitors › one heading, and it names the brand; one main, one footer
+mobile › front-page.spec.ts › front page · what it owes its visitors › reduced motion: nothing moves, everything is there before a scroll, and it still plays
+mobile › front-page.spec.ts › front page · what it owes its visitors › the first screen holds the headline and the first action, at every size
+mobile › front-page.spec.ts › front page · what it owes its visitors › the labels on the bags can be read, and a slip that comes up shows all its words
+mobile › front-page.spec.ts › front page · what it owes its visitors › the name and the menu keep clear of each other at every width
+mobile › front-page.spec.ts › front page · what it owes its visitors › the other pages keep their own look after a visit here
+mobile › front-page.spec.ts › front page · what it owes its visitors › the promises: no ads, no trackers, a privacy page, and a way to read them
+mobile › front-page.spec.ts › front page · what it owes its visitors › the skip link goes straight to the story
 mobile › share-code.spec.ts › share code · links on this device › a browser with no getRandomValues gets no link at all, never a guessable one
 mobile › share-code.spec.ts › share code · links on this device › a tape kept under a 16-hex code from before still opens
 mobile › share-code.spec.ts › share code · links on this device › publish at 1180×820 › the private link is story=<32 hex>, fits the page, and Copy writes all of it
@@ -1185,61 +1199,7 @@ mobile › vision-gate-sheet.spec.ts › T14 · the grown-up moment and what goe
 mobile › vision-gate-sheet.spec.ts › T14 · the grown-up moment and what goes into the tape › 7 · two voices: a group each, mixed grantors stamp '2 VOICES', records in order
 mobile › vision-gate-sheet.spec.ts › T14 · the grown-up moment and what goes into the tape › 8 · no recorded voice: nothing to consent to, and the sheet says so
 mobile › vision-gate-sheet.spec.ts › T14 · the grown-up moment and what goes into the tape › 9 · keyboard: answer → byline → whose voice → consent → Not now → Continue; Escape saves nothing
-mobile › vision-landing-bands.spec.ts › T07 · Remember the magic? › 1 · the band's four strings, verbatim and in order, right after the two doors
-mobile › vision-landing-bands.spec.ts › T07 · Three surfaces · one file › 2 · the label and exactly three rows with the exact lines; no links inside
-mobile › vision-landing-bands.spec.ts › T07 · calm, and one h1 › 6 · reduced motion: the bands are visible without scrolling; nothing new animates; one h1
-mobile › vision-landing-bands.spec.ts › T07 · calm, and one h1 › 6b · with motion allowed nothing in the new sections loops or animates
-mobile › vision-landing-bands.spec.ts › T07 · the footer signs the page › 3 · privacy line kept, company line added (mono, muted), footer links unchanged
-mobile › vision-landing-bands.spec.ts › T07 · the s01 top nav › 4 · at 1280: wordmark → /, four links with exact names and hrefs, Tab order and focus ring
-mobile › vision-landing-bands.spec.ts › T07 · the s01 top nav › 4b · from 640 px up the row holds with room to spare and clears the hero kicker, short screens too
-mobile › vision-landing-bands.spec.ts › T07 · the s01 top nav › 5 · at 390×844: wordmark + Menu only; Enter opens, Escape closes and refocuses, outside click closes
-mobile › vision-landing-hero.spec.ts › T06 · insertion depth › 4 · at rest the tape is poised in the mouth: 55–75% of it shows, the slide is untransformed
-mobile › vision-landing-hero.spec.ts › T06 · insertion depth › 4b · press play: ls-insert ≤ 900ms ease-out forwards, the readout lights, the route opens
-mobile › vision-landing-hero.spec.ts › T06 · insertion depth › 4c · reduced motion: the tape is already in (≤ 40% shows), reels still, button unpressed
-mobile › vision-landing-hero.spec.ts › T06 · insertion depth › 4d · reduced motion: Press play reaches the cover gate without ever inserting
-mobile › vision-landing-hero.spec.ts › T06 · one light: page 1's star behind the play key › 2 · star point within 6px of the key centre at 1080×675
-mobile › vision-landing-hero.spec.ts › T06 · one light: page 1's star behind the play key › 2 · star point within 6px of the key centre at 1280×720
-mobile › vision-landing-hero.spec.ts › T06 · one light: page 1's star behind the play key › 2 · star point within 6px of the key centre at 1440×900
-mobile › vision-landing-hero.spec.ts › T06 · one light: page 1's star behind the play key › 2 · star point within 6px of the key centre at 390×844
-mobile › vision-landing-hero.spec.ts › T06 · one light: page 1's star behind the play key › 2b · the sky is the demo's page-1 illustration, faint, masked, with a brighter star core
-mobile › vision-landing-hero.spec.ts › T06 · one light: page 1's star behind the play key › 2c · exactly one gold glow in the hero, centred on the play key; the old hero glow is gone
-mobile › vision-landing-hero.spec.ts › T06 · one light: page 1's star behind the play key › 2d · the deck has a round ~30px gold-rimmed play key; the readout keeps its states
-mobile › vision-landing-hero.spec.ts › T06 · the fold at 1080×675 › 3 · headline, subline and Press play are inside the viewport; the doors peek in
-mobile › vision-landing-hero.spec.ts › T06 · the fold at 1080×675 › 3b · exactly one visible primary gold action in the hero: Press play
-mobile › vision-landing-hero.spec.ts › T06 · the hero tape carries the demo's title › 1 · label title is the demo manifest's metadata.title; meta, band and kicker verbatim
-mobile › vision-landing-hero.spec.ts › T06 · the hero tape carries the demo's title › 1b · the hero's components never type the demo title (it comes from the manifest import)
-mobile › vision-landing-hero.spec.ts › T06 · the play key is decoration › 5 · aria-hidden, never focused by Tab, never clickable
-mobile › vision-landing-hero.spec.ts › T06 · the sky never scrolls the page sideways › 6 · aria-hidden, and no horizontal overflow from 320 to 1440
-mobile › vision-landing-m6.spec.ts › M6 s01 · 3 · the Play door body is the brief's copy, verbatim
-mobile › vision-landing-m6.spec.ts › M6 s01 · 4 · the footer privacy promise meets WCAG AA (≥ 4.5:1)
-mobile › vision-landing-m6.spec.ts › M6 s01 · 7 · the visible headline is the one h1, and still names the brand
-mobile › vision-landing-m6.spec.ts › M6 s01 · 8 · the how-it-works eyebrow carries no invented number
-mobile › vision-landing-m6.spec.ts › M6 s01 · 9 · the hero cassette: a tape pack behind the left reel only, a smoked-brown window
-mobile › vision-landing-m6.spec.ts › M6 s01 · Press play is the gold pill › 2 · radius ≥ half the height; still 84px tall; pressed state intact
-mobile › vision-landing-m6.spec.ts › M6 s01 · Press play is the gold pill › 2b · the kit default stays the 16px BigButton (the pill is opt-in)
-mobile › vision-landing-m6.spec.ts › M6 s01 · the doors peek in at the fold › 1 · 1080×675 reduced motion: Press play in, the door card tops peek, revealed
-mobile › vision-landing-m6.spec.ts › M6 s01 · the doors peek in at the fold › 1 · 1080×675: Press play in, the door card tops peek, revealed
-mobile › vision-landing-m6.spec.ts › M6 s01 · the doors peek in at the fold › 1 · 1280×720 reduced motion: Press play in, the door card tops peek, revealed
-mobile › vision-landing-m6.spec.ts › M6 s01 · the doors peek in at the fold › 1 · 1280×720: Press play in, the door card tops peek, revealed
-mobile › vision-landing-m6.spec.ts › M6 s01 · the doors peek in at the fold › 1 · 390×844 reduced motion: Press play in, the door card tops peek, revealed
-mobile › vision-landing-m6.spec.ts › M6 s01 · the doors peek in at the fold › 1 · 390×844: Press play in, the door card tops peek, revealed
-mobile › vision-landing-m6.spec.ts › M6 s01 · the doors peek in at the fold › 1b · the doors section keeps its accessible name; no visible head above the cards
-mobile › vision-landing-m6.spec.ts › M6 s01 · the hero kicker breaks only after the · › 6 · 320: 'REBUILT FOR THE WEB' stays on one line
-mobile › vision-landing-m6.spec.ts › M6 s01 · the hero kicker breaks only after the · › 6 · 375: 'REBUILT FOR THE WEB' stays on one line
-mobile › vision-landing-m6.spec.ts › M6 s01 · the hero kicker breaks only after the · › 6 · 390: 'REBUILT FOR THE WEB' stays on one line
-mobile › vision-landing-m6.spec.ts › M6 s01 · the share chip shows the real share-link shape › 5 · 1280: /read?story=<code…code>, no /s/ route, fits its chip
-mobile › vision-landing-m6.spec.ts › M6 s01 · the share chip shows the real share-link shape › 5 · 375: /read?story=<code…code>, no /s/ route, fits its chip
-mobile › vision-landing-m6.spec.ts › M6 s01 · the share chip shows the real share-link shape › 5 · 390: /read?story=<code…code>, no /s/ route, fits its chip
-mobile › vision-landing-m6.spec.ts › M6 wave B s01 · on a phone the doors follow the hint, no empty band › 10 · 375×812 reduced motion: hint → first door ≤ 48px, the door peeks ≥ 60px
-mobile › vision-landing-m6.spec.ts › M6 wave B s01 · on a phone the doors follow the hint, no empty band › 10 · 375×812: hint → first door ≤ 48px, the door peeks ≥ 60px
-mobile › vision-landing-m6.spec.ts › M6 wave B s01 · on a phone the doors follow the hint, no empty band › 10 · 390×844 reduced motion: hint → first door ≤ 48px, the door peeks ≥ 60px
-mobile › vision-landing-m6.spec.ts › M6 wave B s01 · on a phone the doors follow the hint, no empty band › 10 · 390×844: hint → first door ≤ 48px, the door peeks ≥ 60px
-mobile › vision-landing-m6.spec.ts › M6 wave B s01 · on a phone the doors follow the hint, no empty band › 10 · 414×896 reduced motion: hint → first door ≤ 48px, the door peeks ≥ 60px
-mobile › vision-landing-m6.spec.ts › M6 wave B s01 · on a phone the doors follow the hint, no empty band › 10 · 414×896: hint → first door ≤ 48px, the door peeks ≥ 60px
-mobile › vision-landing-teaser.spec.ts › landing protocol teaser (E2E) › 4:32 is nowhere, and the teaser never claims AAC/M4A for the house tape
 mobile › vision-landing-teaser.spec.ts › landing protocol teaser (E2E) › the Player cover still prints SIDE A · 8 PAGES · ~1:47 for the demo
-mobile › vision-landing-teaser.spec.ts › landing protocol teaser (E2E) › the demo manifest is a build-time import: no runtime request for it
-mobile › vision-landing-teaser.spec.ts › landing protocol teaser (E2E) › the teaser label is derived from the demo manifest: ~1:47 · READ-ALONG
 mobile › vision-landing-teaser.spec.ts › tape-meta (Node) › a manifest-level pauseBetweenPages is the default pause (as in the Player)
 mobile › vision-landing-teaser.spec.ts › tape-meta (Node) › narration kind: AAC/M4A only when every recorded page is aac
 mobile › vision-landing-teaser.spec.ts › tape-meta (Node) › narration kind: an undeclared codec is read off the URL, never assumed
@@ -1768,20 +1728,17 @@ mobile › vision-tape-stock.spec.ts › tape stock · TapeLabel matches the ref
 mobile › vision-tape-stock.spec.ts › tape stock · TapeLabel matches the reference › 1b · /read chooser: the file tape keeps its accent band, aligned; the blank tape is the shelf's dashed face
 mobile › vision-tape-stock.spec.ts › tape stock · TapeLabel matches the reference › 2 · the Twinkle cover at 375×812: aligned, and no sideways scroll
 mobile › vision-tape-stock.spec.ts › tape stock · TapeLabel matches the reference › 5 · the publish card's printing label
-mobile › vision-tape-stock.spec.ts › tape stock · every TapeLabel consumer at 375×812 › /: the protocol teaser
 mobile › vision-tape-stock.spec.ts › tape stock · every TapeLabel consumer at 375×812 › /protocol: the demo download is the hero's button, with no label
 mobile › vision-tape-stock.spec.ts › tape stock · every TapeLabel consumer at 375×812 › /read: the three choices
 mobile › vision-tape-stock.spec.ts › tape stock · every TapeLabel consumer at 375×812 › the Twinkle end card
 mobile › vision-tape-stock.spec.ts › tape stock · every TapeLabel consumer at 375×812 › the publish card
-mobile › vision-tape-stock.spec.ts › tape stock · every colour is an SSYNC token (node) › cassette.css: no colour literal; the shell, foot and ribbon tokens
 mobile › vision-tape-stock.spec.ts › tape stock · every colour is an SSYNC token (node) › kit.css: the .sk-tape* and .sk-reel* rules carry no hex literal
-mobile › vision-tape-stock.spec.ts › tape stock · the hero is the kit Cassette › 3 · / renders <Cassette className='ls-cassette'> in the tape slide
-mobile › vision-tape-stock.spec.ts › tape stock · the hero is the kit Cassette › 4 · / under reduced motion: every reel rests on the 18° frame, no animation
-mobile › vision-tape-stock.spec.ts › tape stock · the hero is the kit Cassette › 4b · a reel that is not spinning rests on the 18° frame too, not 0°
-mobile › vision-tape-stock.spec.ts › tape stock · the hero is the kit Cassette › the hero cassette sits inside the phone at 375×812
+mobile › vision-tape-stock.spec.ts › tape stock · the cover's reels and key, at rest › a reel that is not spinning rests on the 18° frame, not 0° (motion: no-preference)
+mobile › vision-tape-stock.spec.ts › tape stock · the cover's reels and key, at rest › a reel that is not spinning rests on the 18° frame, not 0° (motion: reduce)
+mobile › vision-tape-stock.spec.ts › tape stock · the cover's reels and key, at rest › the kit's big key is the 16px one; the pill is asked for
+mobile › vision-tape-stock.spec.ts › tape stock · the cover's reels and key, at rest › the reel is drawn as the reference draws it: rim, dashed ring, six spokes, hub, in one ink
 mobile › vision-tokens.spec.ts › T05a · tokens in the browser › /: every :root token equals the mirror
 mobile › vision-tokens.spec.ts › T05a · tokens in the browser › /: italic 800 Fraunces and Plex Mono 600 are self-hosted
-mobile › vision-tokens.spec.ts › T05a · tokens in the browser › /: tape label renders unchanged (guard)
 mobile › vision-tokens.spec.ts › T05a · tokens in the browser › /classic: body background untouched, tokens additive
 mobile › vision-tokens.spec.ts › T05a · tokens in the browser › /protocol: every :root token equals the mirror
 mobile › vision-tokens.spec.ts › T05a · tokens in the browser › /protocol: packet bands keep their seven fills
@@ -1822,12 +1779,6 @@ mobile › wp-landing.spec.ts › WP-L · /protocol › downloads the demo as a 
 mobile › wp-landing.spec.ts › WP-L · /protocol › neither route scrolls sideways, at any width from 320 to 1440
 mobile › wp-landing.spec.ts › WP-L · /protocol › renders the seven-layer packet, in order, as inline SVG
 mobile › wp-landing.spec.ts › WP-L · /protocol › the code blocks scroll themselves, keyboard-reachably, at 375px
-mobile › wp-landing.spec.ts › WP-L · the hero plays the tape › Press play lands on /read?demo=1 with the demo cover gate inside 3s
-mobile › wp-landing.spec.ts › WP-L · the hero plays the tape › keyboard: the hero button is reachable, ringed, and plays on Enter
-mobile › wp-landing.spec.ts › WP-L · the hero plays the tape › prefers-reduced-motion: the tape cannot animate and never travels
-mobile › wp-landing.spec.ts › WP-L · the hero plays the tape › the cassette travels into the deck and the animation budget is <= 900ms
-mobile › wp-landing.spec.ts › WP-L · the hero plays the tape › the landing points at the protocol page
-mobile › wp-landing.spec.ts › WP-L · the hero plays the tape › the secondary 'or scroll' affordance still opens the two doors
 mobile › wp-melody.spec.ts › WP-M (a) mood vocabulary › a phrase containing a known word still finds its bed
 mobile › wp-melody.spec.ts › WP-M (a) mood vocabulary › an unknown non-empty mood falls back to Wonder
 mobile › wp-melody.spec.ts › WP-M (a) mood vocabulary › every Studio mood (page.music as written today) resolves

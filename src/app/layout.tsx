@@ -2,13 +2,16 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono, Fraunces, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 
+// Declared here for the :root tokens; the pages that use them preload them (studio-fonts.ts).
 const geistSans = Geist({
   variable: "--font-geist-sans",
+  preload: false,
   subsets: ["latin"],
 });
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  preload: false,
   subsets: ["latin"],
 });
 
@@ -17,6 +20,7 @@ const geistMono = Geist_Mono({
 // and italic — titles 700–800, story text 400–500, authors and quotes in italic.
 const fraunces = Fraunces({
   variable: "--font-fraunces",
+  preload: false,
   subsets: ["latin"],
   style: ["normal", "italic"],
 });
@@ -24,6 +28,7 @@ const fraunces = Fraunces({
 // Mono kickers, meta, readouts and codes: 400 / 500, 600 for emphasis.
 const plexMono = IBM_Plex_Mono({
   variable: "--font-plex-mono",
+  preload: false,
   subsets: ["latin"],
   weight: ["400", "500", "600"],
 });
@@ -72,7 +77,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={fontVariables}>
+    <html lang="en" className={fontVariables} data-scroll-behavior="smooth">
       <head>
         {/* Service Worker registration */}
         <script
