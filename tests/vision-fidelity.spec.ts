@@ -12,7 +12,7 @@
  * sideways page scroll, no console error and no page error) and only then
  * shoots, so a broken surface fails instead of leaving a misleading picture.
  *
- *   s01  /           landing hero, 1080×675 · 390×844 · 1080×675 reduced motion
+ *   s01  /           retired with the landing it drew (contract A21); see tests/front-page.spec.ts
  *   s02  /read       house tape page 2, mid-sentence, deck chip up · 1120×700 · 375×812
  *   s03  /studio     Simple mode, Twinkle page 3, Voice open; a take listening · 1180×820 · 375×812
  *   s04  gate        the grown-up moment and the seven-layer sheet; the stamp inked · 1180×820
@@ -46,7 +46,6 @@ import { runtimeLabel } from "../src/lib/storysync/tape-meta";
 /* ------------------------------------------------------------------ facts */
 
 type Size = { width: number; height: number };
-const LAPTOP_S01: Size = { width: 1080, height: 675 };
 const LAPTOP_S02: Size = { width: 1120, height: 700 };
 const TABLET: Size = { width: 1180, height: 820 };
 const LAPTOP_SHELF: Size = { width: 1140, height: 712 };
@@ -316,42 +315,6 @@ async function publishTwinkle(page: Page): Promise<string> {
 test.describe("T25 · vision fidelity sweep", () => {
   test.beforeEach(({}, testInfo) => {
     test.skip(testInfo.project.name !== "desktop", "fidelity shots set their own viewports; one project is enough");
-  });
-
-  /* ---------------------------------------------------------- s01 landing */
-
-  test("s01 · landing: the tape poised in the deck, the one light behind the play key", async ({ page }) => {
-    test.setTimeout(90000);
-    const errors = watchErrors(page);
-    for (const [size, reduced] of [
-      [LAPTOP_S01, false],
-      [IPHONE, false],
-      [LAPTOP_S01, true],
-    ] as const) {
-      await prepare(page, size, reduced);
-      await page.goto("/");
-      const where = `s01 ${tag(size)}${reduced ? " reduced" : ""}`;
-      const cassette = page.locator('[data-ls="tape-slide"] [data-sk="cassette"]');
-      await expect(cassette).toHaveCount(1);
-      await expect(cassette.locator(".sk-tape-title")).toHaveText("The Brave Little Star");
-      await expect(cassette.locator(".sk-tape-meta")).toHaveText("SIDE A · PRESS PLAY");
-      await expect(page.locator('[data-ls="hero-kicker"]')).toHaveText(/THE LIBRARY CASSETTE · REBUILT FOR THE WEB/i);
-      await expect(page.locator(".ls-hero-line")).toHaveText("Press play on the stories you make together.");
-      await settle(page);
-      await page.evaluate(() => window.scrollTo(0, 0));
-      await expectInView(page, page.locator(".ls-hero-line"), `${where}: headline`);
-      await expectInView(page, page.locator('[data-ls="press-play"]'), `${where}: Press play`);
-      await expectInView(page, page.locator('[data-ls="play-key"]'), `${where}: the deck's play key`);
-      if (reduced) {
-        // the tape is simply already in: nothing spins
-        const spinning = await page.evaluate(
-          () => document.getAnimations().filter((a) => a.playState === "running").length,
-        );
-        expect(spinning, `${where}: nothing runs under reduced motion`).toBe(0);
-      }
-      await expectClean(page, errors, where);
-      await evidenceShot(page, `s01-landing-${tag(size)}${reduced ? "-reduced" : ""}.png`);
-    }
   });
 
   /* ----------------------------------------------------------- s02 reader */

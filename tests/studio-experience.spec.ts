@@ -7,16 +7,16 @@ test.describe("New experience", () => {
   test("landing renders the hero and both doors", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByRole("heading", { name: "StorySyncHQ" })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Play a story/i })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Make a story/i })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Open a story", exact: true })).toBeVisible();
+    await expect(page.getByRole("link", { name: "Make one", exact: true }).first()).toBeVisible();
   });
 
   test("landing doors route to /read and /studio", async ({ page }) => {
     await page.goto("/");
-    await page.getByRole("link", { name: /Play a story/i }).click();
+    await page.getByRole("link", { name: "Open a story", exact: true }).click();
     await expect(page).toHaveURL(/\/read/);
     await page.goto("/");
-    await page.getByRole("link", { name: /Make a story/i }).click();
+    await page.getByRole("link", { name: "Make one", exact: true }).first().click();
     await expect(page).toHaveURL(/\/studio/);
   });
 

@@ -384,3 +384,118 @@ tests for it, which pin:
 - for a kept tape, the reason.
 
 No existing assertion changes. `ops/mission/contract.md` changes by this appended section.
+
+### A17 · 2026-11-08 · P1: C3b and C4's judge is written
+
+P1's judge `tests/a2-cloud.spec.ts` (judges/order.json) is new. It is the first registered
+change on a branch that holds no `src/` change, so it precedes any `src/` change it may share a
+PR with (S1b K40). It is collected only under `cloud_e2e.sh` (A2_CLOUD_E2E=1 with production's
+public URL and anon key). It also needs a grown-up test account the operator provides,
+A2_CLOUD_EMAIL and A2_CLOUD_PASSWORD, and fails without one rather than pass on nothing.
+
+It publishes one public test tape as that account: a storybook row, its 128-bit link
+(`shareLinkRow`) and a page_media row. It then pins three things:
+- C3b: anonymous listing of storybooks, shared_links and page_media returns none of it;
+- C4: the link opens the tape in a fresh browser context with no account;
+- once the tape is deleted, the same link opens nothing.
+
+It deletes the tape whatever fails. Its five tests carry the exact keys
+`judges/required-P1-cloud.json` names. Before migration 003 is applied to production, the
+three listing tests are expected to fail: 001's broad read policies list those rows.
+`ops/mission/contract.md` changes by this appended section.
+
+### A18 · 2026-12-10 · CI's verify job stays on Ubuntu 24.04
+
+GitHub's `ubuntu-latest` runner image moved from Ubuntu 24.04 to 26.04. The last green verify
+run (16 Nov) ran on image ubuntu-24.04. The run at `5e05b61` (10 Dec) ran on ubuntu-26.04 and
+failed at "Install Chromium", before any judge ran: Playwright 1.58.2 reports "Playwright does
+not support chromium on ubuntu26.04-x64". No product or judge change caused it, and every PR
+and push to main fails the same way.
+
+`.github/workflows/ci.yml` now names `runs-on: ubuntu-24.04` for the verify job, with a comment
+saying why. Nothing else in it changes: the same steps, the same Playwright version and
+projects, the same judges, so verify runs exactly what it ran before. `mission-guard.yml` stays
+on `ubuntu-latest`, since it runs only git and Python. Moving verify to 26.04 waits for a
+Playwright upgrade that supports it, which is its own change. `ops/mission/contract.md` changes
+by this appended section.
+
+### A19 · 2026-12-24 · A desktop build workflow joins CI, beside verify
+
+`.github/workflows/desktop.yml` is new. It builds the desktop shell in `desktop/` on
+windows-2025, macos-15, macos-26 and ubuntu-24.04, has that app make a three-page tape, save it
+and play it back, and uploads the reports and unsigned installers. It runs only when a pull
+request changes `desktop/`, `next.config.ts`, `src/lib/audio/` or the workflow itself, or when
+someone starts it by hand. It reads the repository and nothing else: no secrets, no writes.
+
+It is not a mission judge and decides no claim. In particular it does not settle C2b (AAC in
+WebKit): it runs a desktop webview with a stand-in microphone, not Safari with a person. `ci.yml`
+and `mission-guard.yml` are unchanged, and so is every test. `ops/mission/ROOTSUMS` gains the new
+file's line, and `ops/mission/contract.md` changes by this appended section.
+
+### A20 · 2026-12-24 · The desktop workflow reports a hang instead of waiting on it
+
+The first run of `.github/workflows/desktop.yml` found two faults in the app, both now fixed in
+`desktop/src-tauri/src/main.rs`. On Ubuntu, with no Downloads folder named by the system, the
+saved tape went to the wrong place. On Windows, from the second start, the website's service
+worker answered for the app's own pages, so a tape opened on an error page and the step waited
+until its limit.
+
+The workflow changes in three ways. It no longer makes `~/Downloads` for the app, because the app
+must cope without one. It installs `at-spi2-core` on Ubuntu, without which the window waits for
+half a minute. It gives each run 80 seconds, then stops the app and records "FAILED: no report".
+What must be true to pass is the same: the tape is saved, and it plays to the end. No mission
+judge changes. `ops/mission/ROOTSUMS` carries the workflow's new sum, and
+`ops/mission/contract.md` changes by this appended section.
+
+### A21 · 2026-12-25 · A new front page: its design tests are retired, its requirements move
+
+The owner asked for the front page to be rebuilt as The hang-up bag (`docs/launch/1-library/`), and
+`src/components/landing/` now holds that page instead of the cassette pressed into a deck. Tests that
+described the old drawing cannot pass on a page that is not that drawing. This amendment retires
+those and keeps what any front page of this app owes its visitors.
+
+**Deleted, because the page they measured is gone:** `tests/vision-landing-hero.spec.ts`,
+`tests/vision-landing-bands.spec.ts` and `tests/vision-landing-m6.spec.ts`.
+
+**Edited, only to take out the parts about the old page:**
+- `tests/critic-landing.spec.ts`: the describe "press play inserts the tape", and the two round-2
+  tests that press the old key. Everything about /protocol stays, and so do the two checks of `/`
+  that hold for any page: no sideways scroll, and a clean console.
+- `tests/wp-landing.spec.ts`: the describe "the hero plays the tape". /protocol, and the check of
+  `/` at every width from 320 to 1440, stay.
+- `tests/vision-landing-teaser.spec.ts`: the three tests of the teaser label on `/`. The Player's
+  cover and all label arithmetic stay.
+- `tests/vision-tape-stock.spec.ts`: the teaser, the hero cassette and the rule for `cassette.css`,
+  a kit part that nothing uses any more and that is deleted. Its two checks of a resting reel and
+  the check of how a reel is drawn move to the Player's cover, where the ink is the cover's own, and
+  the check that a big key is the 16 px one by default moves here from the m6 file.
+- `tests/vision-tokens.spec.ts`: the tape label is no longer drawn on `/`, so that guard runs on
+  `/read` alone.
+- `tests/vision-fidelity.spec.ts`: picture s01, the old hero. s02 to s10 stay.
+- `tests/studio-experience.spec.ts`: the two tests of the doors now press "Open a story" and "Make
+  one". The same two routes must open, in the same tab.
+
+**Where each requirement went.** `tests/front-page.spec.ts` is new and holds: one h1 that names
+the brand; a visible way to `/read`, `/studio`, `/protocol` and `/classic` at both sizes, in the
+same tab; headline, the line under it and first action above the fold, now at nine sizes instead
+of four; Press play within eight Tabs, started by Enter, with a ring on every stop on the way; a
+double press that starts one story; Back from another page to a page that still plays; stillness
+and full visibility under reduced motion; a footer promise at 4.5:1 or better with a privacy
+link; no invented numbers, no codec claim for the house tape, no `/s/` links; and a story that
+comes from `/public`, never typed into a component of the page or the kit, and never fetched as
+a manifest while the page runs.
+
+**Retired as design, with nothing in their place:** that Press play opens `/read?demo=1` within three
+seconds (the story now plays where you are, and `/read?demo=1` keeps its own tests); the insert
+animation and its 900 ms budget; the sky, the single glow, the gold pill, the doors that peek in, the
+share chip, the bands and the phone menu; and the rule that nothing loops, which the old page needed
+because it promised calm. The new page's own motion is bounded by the reduced-motion test.
+
+**Looser or stricter.** `ops/mission/judges/e2e-present.txt` loses the keys of the retired tests and
+gains the keys of the new file, so the new page's tests cannot quietly disappear either.
+`ops/mission/judges/e2e-skips.txt` loses the one skip that named s01. No limit is raised:
+`ops/mission/judges/js-budget.json` is untouched, and `/` must still fit in 174,080 bytes, although
+that file's note still describes `/read?demo=1` as what the landing's Press play opens.
+`tests/a2-a11y.spec.ts` and `tests/a2-layout.spec.ts` are unchanged and judge the new page as they
+judged the old. `ops/mission/ROOTSUMS` and `ops/mission/SHA256SUMS` are regenerated, and
+`ops/mission/contract.md` changes by this appended section.

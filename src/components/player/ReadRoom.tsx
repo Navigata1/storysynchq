@@ -5,8 +5,7 @@
  *
  * Five ways a story reaches a listener, in resolution order:
  *   ?story=<shareCode>  → the cloud copy, then this device's own library
- *   ?demo=1             → straight onto the demo tape's cover gate (the
- *                         landing's "Press play" lands here)
+ *   ?demo=1             → straight onto the demo tape's cover gate
  *   your tapes          → the shelf (T20a): this device's library and, when a
  *                         grown-up is signed in, their cloud library
  *   a .storysync file   → unpacked on this device, never uploaded
@@ -824,7 +823,7 @@ export function ReadRoom() {
     }
   }, []);
 
-  /* ── ?demo=1 — the landing's "Press play" lands on the cover gate ─────── */
+  /* ── ?demo=1 — straight onto the cover gate ────────────────────────────── */
   const openedDemoFor = React.useRef<string | null>(null);
   React.useEffect(() => {
     if (code || !wantsDemo) return;
@@ -936,7 +935,7 @@ export function ReadRoom() {
       <div className={inChooser ? "pl-room-inner rr-inner" : "pl-room-inner"}>
         <div className={inChooser ? "rr-head" : "flex items-center justify-between gap-4"}>
           <Kicker>StorySync Reader</Kicker>
-          <Link href="/" className="pl-chip sk-focus">
+          <Link href="/" prefetch={false} className="pl-chip sk-focus">
             ← Home
           </Link>
         </div>
