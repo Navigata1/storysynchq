@@ -922,3 +922,13 @@ deleting the story forgets it everywhere.**
   asks for the voice again on the next visit. A melody that is late comes in when it is here. The recorder keeps a take when its microphone is
   unplugged part way, and closes the microphone when a recording cannot start.
 - Judged by `tests/front-page.spec.ts` and the unchanged landing checks (contract A21).
+
+## 2026-12-27 · "Everything deleted." only when it is
+- `deleteBooks` returns the copies it could not remove, and the studio shows them in a note under
+  the top bar with "Try again". Ids and reasons are kept in this browser (`ssync-undeleted`), never
+  content, so the offer survives a closed tab. Signing in tries them again by itself.
+- Row level security answers a signed-out delete with no rows and no error, so `deleteStorybook`
+  returns how many rows went, and none while signed out counts as not deleted. None while signed in
+  counts as already gone.
+- A copy kept on the device in place of a cloud one is marked `inCloud`, so a tape that was only ever
+  on this device raises no false alarm.

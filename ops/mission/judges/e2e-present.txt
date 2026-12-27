@@ -47,6 +47,17 @@ desktop › critic-studio.spec.ts › CRITIC · WP-S share loop › consent cann
 desktop › critic-studio.spec.ts › CRITIC · WP-S share loop › music off strips an existing page.music; music on writes the shared mood
 desktop › critic-studio.spec.ts › CRITIC · WP-S share loop › the .storysync file carries the signature layer and a compliant codec
 desktop › critic-studio.spec.ts › CRITIC · WP-S share loop › the link is unguessable, public-by-link, and opens the tape
+desktop › delete-truth.spec.ts › deleteBooks · every copy is tried, and what is left comes back › a copy kept here in place of a cloud one is not taken for a tape that was only here
+desktop › delete-truth.spec.ts › deleteBooks · every copy is tried, and what is left comes back › a failure in the middle blocks nothing and is returned with its reason
+desktop › delete-truth.spec.ts › deleteBooks · every copy is tried, and what is left comes back › the words fit the reason, and never claim a cloud copy that was not seen
+desktop › delete-truth.spec.ts › deleteCloudCopy · resolves only when no copy is left › a tape that was only ever on this device leaves nothing to find in the cloud
+desktop › delete-truth.spec.ts › deleteCloudCopy · resolves only when no copy is left › an id no cloud row can have is not sent
+desktop › delete-truth.spec.ts › deleteCloudCopy · resolves only when no copy is left › links that cannot be revoked do not stop the row, which takes them along
+desktop › delete-truth.spec.ts › deleteCloudCopy · resolves only when no copy is left › nobody signed in: no rows and no error is not a delete
+desktop › delete-truth.spec.ts › deleteCloudCopy · resolves only when no copy is left › signed in and nothing there: it was already gone
+desktop › delete-truth.spec.ts › deleteCloudCopy · resolves only when no copy is left › the cloud out of reach, or refusing
+desktop › delete-truth.spec.ts › deleteCloudCopy · resolves only when no copy is left › the row goes, its links first
+desktop › delete-truth.spec.ts › the studio · a delete that could not reach every copy › it says so, remembers across a visit, and Try again finishes the job
 desktop › fable-pass.spec.ts › Fable pass · player › arrow keys keep working while a top-chrome chip holds focus
 desktop › fable-pass.spec.ts › Fable pass · player › mashing next never freezes — 8 rapid presses reach the end card
 desktop › fable-pass.spec.ts › Fable pass · studio › a blank story never leaves an autosave envelope behind
@@ -980,6 +991,17 @@ mobile › critic-studio.spec.ts › CRITIC · WP-S share loop › consent canno
 mobile › critic-studio.spec.ts › CRITIC · WP-S share loop › music off strips an existing page.music; music on writes the shared mood
 mobile › critic-studio.spec.ts › CRITIC · WP-S share loop › the .storysync file carries the signature layer and a compliant codec
 mobile › critic-studio.spec.ts › CRITIC · WP-S share loop › the link is unguessable, public-by-link, and opens the tape
+mobile › delete-truth.spec.ts › deleteBooks · every copy is tried, and what is left comes back › a copy kept here in place of a cloud one is not taken for a tape that was only here
+mobile › delete-truth.spec.ts › deleteBooks · every copy is tried, and what is left comes back › a failure in the middle blocks nothing and is returned with its reason
+mobile › delete-truth.spec.ts › deleteBooks · every copy is tried, and what is left comes back › the words fit the reason, and never claim a cloud copy that was not seen
+mobile › delete-truth.spec.ts › deleteCloudCopy · resolves only when no copy is left › a tape that was only ever on this device leaves nothing to find in the cloud
+mobile › delete-truth.spec.ts › deleteCloudCopy · resolves only when no copy is left › an id no cloud row can have is not sent
+mobile › delete-truth.spec.ts › deleteCloudCopy · resolves only when no copy is left › links that cannot be revoked do not stop the row, which takes them along
+mobile › delete-truth.spec.ts › deleteCloudCopy · resolves only when no copy is left › nobody signed in: no rows and no error is not a delete
+mobile › delete-truth.spec.ts › deleteCloudCopy · resolves only when no copy is left › signed in and nothing there: it was already gone
+mobile › delete-truth.spec.ts › deleteCloudCopy · resolves only when no copy is left › the cloud out of reach, or refusing
+mobile › delete-truth.spec.ts › deleteCloudCopy · resolves only when no copy is left › the row goes, its links first
+mobile › delete-truth.spec.ts › the studio · a delete that could not reach every copy › it says so, remembers across a visit, and Try again finishes the job
 mobile › fable-pass.spec.ts › Fable pass · player › arrow keys keep working while a top-chrome chip holds focus
 mobile › fable-pass.spec.ts › Fable pass · player › mashing next never freezes — 8 rapid presses reach the end card
 mobile › fable-pass.spec.ts › Fable pass · studio › a blank story never leaves an autosave envelope behind

@@ -41,10 +41,12 @@ import {
   isCloudEnabled,
   saveBook,
   saveLocalBook,
+  type UndeletedCopy,
   shareBook,
   type BookInput,
 } from "@/lib/cloud-storage";
 import { getUser, signIn, signUp } from "@/lib/supabase-lazy";
+import { keepUndeleted, loadUndeleted, undeletedLine } from "./undeleted";
 import { forgetPlaces, placeKeysOfStories, placeKeysOfTape } from "@/components/player/resume-store";
 import { VOICE_PARAM, voiceFromHash, voiceName } from "@/components/player/known-voices";
 
@@ -320,6 +322,9 @@ export default function Studio() {
   const [magicBusy, setMagicBusy] = React.useState(false);
   /** Magic's idea, kept here so a take that sets Magic aside never loses it. */
   const [magicPrompt, setMagicPrompt] = React.useState("");
+  /** Saved copies a "delete everything" could not remove; the note under the bar offers another try. */
+  const [undeleted, setUndeleted] = React.useState<UndeletedCopy[]>([]);
+  const [undeletedBusy, setUndeletedBusy] = React.useState(false);
   const [draftNote, setDraftNote] = React.useState<string | null>(null);
   const [steps, setSteps] = React.useState<PublishStep[]>(STEP_TEMPLATE);
   const [publishError, setPublishError] = React.useState<string | null>(null);
@@ -403,6 +408,8 @@ export default function Studio() {
    */
   const readerRef = React.useRef<string | null>(null);
   const publishedRef = React.useRef<SsyncManifest | null>(null);
+  const undeletedRef = React.useRef<UndeletedCopy[]>([]);
+  const deletingRef = React.useRef(false);
   const authorRef = React.useRef("");
   /** Each voice and who consented to it — a retry publishes with the same consent. */
   const consentRef = React.useRef<ConsentChoice[]>([]);
@@ -1441,6 +1448,39 @@ export default function Studio() {
 
   /* ------------------------------------------------------- auth (honest path) */
 
+  /** Remember what is left, on screen and for the next visit. */
+  const recordUndeleted = React.useCallback((left: UndeletedCopy[]) => {
+    undeletedRef.current = left;
+    keepUndeleted(left);
+    setUndeleted(left);
+  }, []);
+
+  // What an earlier visit could not delete is still offered. Read after mount: the server has no storage.
+  React.useEffect(() => {
+    const left = loadUndeleted();
+    undeletedRef.current = left;
+    if (left.length) setUndeleted(left);
+  }, []);
+
+  /** Try the copies that are left again: from the note, and by itself once somebody has signed in. */
+  const deleteAgain = React.useCallback(async () => {
+    const before = undeletedRef.current;
+    if (!before.length || deletingRef.current) return;
+    deletingRef.current = true;
+    setUndeletedBusy(true);
+    try {
+      const left = await deleteBooks(before);
+      recordUndeleted(left);
+      reannounce(left.length ? "Not everything is deleted yet." : "Everything deleted.");
+      // the note goes, and its button with it: the hand moves on to where a story starts
+      if (!left.length && document.activeElement?.closest('[data-studio="undeleted-note"]'))
+        roomRef.current?.querySelector<HTMLElement>('[data-studio-tool="photo"]')?.focus({ preventScroll: true });
+    } finally {
+      deletingRef.current = false;
+      setUndeletedBusy(false);
+    }
+  }, [reannounce, recordUndeleted]);
+
   const handleAuth = React.useCallback(
     async (mode: AuthMode, email: string, password: string, name: string) => {
       setAuthBusy(true);
@@ -1456,13 +1496,14 @@ export default function Studio() {
           return;
         }
         setAuthReady(true);
+        void deleteAgain();
       } catch (err) {
         setAuthError(humanizeAuthError(err));
       } finally {
         setAuthBusy(false);
       }
     },
-    [],
+    [deleteAgain],
   );
 
   const makeLink = React.useCallback(async () => {
@@ -1507,6 +1548,8 @@ export default function Studio() {
   };
 
   const deleteEverything = async () => {
+    if (deletingRef.current) return;
+    deletingRef.current = true;
     stopAudio();
     const { manifest, published, publishedIds } = stateRef.current;
     const ids = Array.from(new Set([...(published ? [published.id] : []), ...publishedIds]));
@@ -1517,7 +1560,10 @@ export default function Studio() {
       ...placeKeysOfTape(publishedRef.current ?? manifest, { shareCode: published?.shareCode }),
       ...placeKeysOfTape(manifest, {}),
     ]);
-    await deleteBooks(ids);
+    clearDraft(); // this device first, also if the tab is closed while the cloud is asked
+    const left = await deleteBooks(ids);
+    deletingRef.current = false;
+    recordUndeleted([...undeletedRef.current.filter((copy) => !ids.includes(copy.id)), ...left]);
     clearDraft();
     cancelRecording();
     storyGenerationRef.current += 1;
@@ -1540,7 +1586,8 @@ export default function Studio() {
       roomRef.current
         ?.querySelector<HTMLElement>('[data-studio-tool="photo"]')
         ?.focus({ preventScroll: true });
-      setAnnouncement("Everything deleted.");
+      // The note under the bar says the rest, with a way to try again.
+      setAnnouncement(left.length ? "The story is off this screen. Not everything is deleted yet." : "Everything deleted.");
     });
   };
 
@@ -1950,6 +1997,24 @@ export default function Studio() {
             </p>
           ) : null}
         </header>
+
+        {/* A delete that could not reach every copy is said until it has (PRIVACY.md rule 2). */}
+        {undeleted.length ? (
+          <div
+            data-studio="undeleted-note"
+            className="flex items-center justify-center gap-3 border-b border-[#E3452F]/55 bg-[#2a100c] px-3 py-1.5 text-[#FFD9D2]"
+          >
+            <p className="m-0 max-w-3xl text-[13px] leading-snug sm:text-[14px]">{undeletedLine(undeleted)}</p>
+            <button
+              type="button"
+              onClick={() => void deleteAgain()}
+              aria-disabled={undeletedBusy}
+              className="sk-focus min-h-11 flex-none rounded-lg border border-[#FFD9D2]/45 px-4 text-[14px] font-semibold hover:bg-white/10"
+            >
+              {undeletedBusy ? "Trying…" : "Try again"}
+            </button>
+          </div>
+        ) : null}
 
         {/* A thank-you says what it answers, right under the bar, at every width
             (s06 phone 2). Draft-only: the title is never in the manifest. */}

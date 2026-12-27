@@ -499,3 +499,15 @@ that file's note still describes `/read?demo=1` as what the landing's Press play
 `tests/a2-a11y.spec.ts` and `tests/a2-layout.spec.ts` are unchanged and judge the new page as they
 judged the old. `ops/mission/ROOTSUMS` and `ops/mission/SHA256SUMS` are regenerated, and
 `ops/mission/contract.md` changes by this appended section.
+
+### A22 · 2026-12-27 · "Everything deleted." has a judge of its own
+
+The studio said "Everything deleted." whatever had happened: `deleteBooks` dropped every error, and
+a cloud delete sent while nobody is signed in removes no row and reports none. The studio now says
+it only when no copy is left, and otherwise says why one may remain and offers another try.
+
+`tests/delete-truth.spec.ts` is new and holds that: each answer the cloud can give (with stand-ins,
+since the build under test has no cloud), every copy tried, the words that fit each reason, and in
+the studio the note, its memory across a visit and its "Try again". `ops/mission/judges/e2e-present.txt`
+gains its keys. No other judge changes. `ops/mission/ROOTSUMS` and `ops/mission/SHA256SUMS` are
+regenerated, and `ops/mission/contract.md` changes by this appended section.
