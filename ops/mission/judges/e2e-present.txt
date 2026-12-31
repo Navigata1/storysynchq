@@ -1,3 +1,8 @@
+desktop › aac-description.spec.ts › AAC description · a WebKit-style encoder publishes AAC that plays › AAC that will not decode is never published: the take falls back to WAV
+desktop › aac-description.spec.ts › AAC description · a WebKit-style encoder publishes AAC that plays › the ES_Descriptor is unwrapped: the take is AAC, its esds holds one config, it decodes
+desktop › aac-description.spec.ts › AAC description · the config an esds box needs, from either encoder › a bare AudioSpecificConfig (Chromium) is returned as it is
+desktop › aac-description.spec.ts › AAC description · the config an esds box needs, from either encoder › an ES_Descriptor (WebKit) gives up the config inside it
+desktop › aac-description.spec.ts › AAC description · the config an esds box needs, from either encoder › nothing usable is null, never a guess
 desktop › creator-v2.spec.ts › Creator v2 › delete removes the story, recordings, and draft in one tap
 desktop › creator-v2.spec.ts › Creator v2 › landing offers opening a .storysync file
 desktop › creator-v2.spec.ts › Creator v2 › reader splash gates playback behind Tap to Begin
@@ -942,6 +947,11 @@ desktop › wp-studio.spec.ts › WP-S · the share loop › music off deletes p
 desktop › wp-studio.spec.ts › WP-S · the share loop › narration normalized once is never decoded again on a re-publish
 desktop › wp-studio.spec.ts › WP-S · the share loop › publish mints an unlisted link that /read?story= actually opens
 desktop › wp-studio.spec.ts › WP-S · the share loop › re-publishing updates the same tape; delete-all leaves nothing
+mobile › aac-description.spec.ts › AAC description · a WebKit-style encoder publishes AAC that plays › AAC that will not decode is never published: the take falls back to WAV
+mobile › aac-description.spec.ts › AAC description · a WebKit-style encoder publishes AAC that plays › the ES_Descriptor is unwrapped: the take is AAC, its esds holds one config, it decodes
+mobile › aac-description.spec.ts › AAC description · the config an esds box needs, from either encoder › a bare AudioSpecificConfig (Chromium) is returned as it is
+mobile › aac-description.spec.ts › AAC description · the config an esds box needs, from either encoder › an ES_Descriptor (WebKit) gives up the config inside it
+mobile › aac-description.spec.ts › AAC description · the config an esds box needs, from either encoder › nothing usable is null, never a guess
 mobile › creator-v2.spec.ts › Creator v2 › delete removes the story, recordings, and draft in one tap
 mobile › creator-v2.spec.ts › Creator v2 › landing offers opening a .storysync file
 mobile › creator-v2.spec.ts › Creator v2 › reader splash gates playback behind Tap to Begin

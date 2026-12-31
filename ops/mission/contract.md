@@ -511,3 +511,17 @@ since the build under test has no cloud), every copy tried, the words that fit e
 the studio the note, its memory across a visit and its "Try again". `ops/mission/judges/e2e-present.txt`
 gains its keys. No other judge changes. `ops/mission/ROOTSUMS` and `ops/mission/SHA256SUMS` are
 regenerated, and `ops/mission/contract.md` changes by this appended section.
+
+### A23 · 2026-12-31 · A judge for AAC written in Safari's engine
+
+`tests/aac-description.spec.ts` is new. WebKit's audio encoder describes its AAC in a longer form
+than Chromium's, and the file publish made from it could not be decoded anywhere (P5's gate on a
+Mac, 2026-11-09). The spec holds the reduction to the bare config, a published take that decodes
+when the encoder answers as WebKit does, and the fall to WAV when what was written does not decode.
+`ops/mission/judges/e2e-present.txt` gains its keys. No existing judge changes.
+
+It uses a stand-in for WebKit's encoder, so C2b stays unverified until
+`ops/mission/gates/aac_publish.sh` is green on a Mac. This work was first numbered A17 on its own
+branch, beside a pin of the CI runner that main made on its own (A18). `ops/mission/ROOTSUMS` and
+`ops/mission/SHA256SUMS` are regenerated, and `ops/mission/contract.md` changes by this appended
+section.
