@@ -1,0 +1,25 @@
+[package]
+name = "storysync"
+version = "0.1.0"
+description = "StorySync desktop shell: the web app in its own window, plus double-click for .storysync files"
+edition = "2021"
+publish = false
+
+[features]
+default = ["tauri/custom-protocol"] # serve the web app from inside the binary
+# Adds STORYSYNC_PROBE: write what this machine's webview can do to a JSON file, then quit.
+probe = []
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2.13", features = [] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+webkit2gtk = { version = "3", features = ["v2_38"] } # the version Tauri uses
+
+[profile.release]
+opt-level = "s"
+lto = "thin"
+strip = true

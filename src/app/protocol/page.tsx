@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import "../studio-fonts";
 import { ProtocolPage } from "@/components/protocol/ProtocolPage";
 
 export const metadata: Metadata = {

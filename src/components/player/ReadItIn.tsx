@@ -32,7 +32,7 @@
  *            mood; the Creator prefills its "read by" with the name.
  *
  * The panel fetches nothing: the house tape's facts are read at build time
- * from /public (a static JSON import, as the landing reads them) and a shelf
+ * from /public (a static JSON import, as the front page reads them) and a shelf
  * tape's from the shelf. Its one picture is lazy: beside the shelves (≥ 1024
  * px) it is in the first screen and loads at once; on a phone, where the panel
  * stands below the fold, it waits until the panel comes near. Choosing a

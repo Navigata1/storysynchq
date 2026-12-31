@@ -38,6 +38,20 @@ export function sweepDeviceCopy(id: string): boolean {
   return true;
 }
 
+/**
+ * Is this tape on this device and nowhere else, as far as the device knows? A copy kept here in
+ * place of a cloud one (`saveLocalBook`) carries `inCloud`. Ask before the copy is swept.
+ */
+export function isDeviceOnly(id: string): boolean {
+  try {
+    const rows: unknown = JSON.parse(window.localStorage.getItem(LIBRARY_KEY) || "[]");
+    const mine = (rows as { id?: unknown; inCloud?: unknown }[]).filter((row) => row?.id === id);
+    return mine.length > 0 && !mine.some((row) => row.inCloud);
+  } catch {
+    return false;
+  }
+}
+
 /** What pulling a tape out did, for the Read Room to say exactly that. */
 export type PullOutcome =
   /** every copy this device could reach is gone */

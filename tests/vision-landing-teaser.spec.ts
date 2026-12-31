@@ -1,20 +1,15 @@
 /**
- * T01 — the landing's protocol teaser tells the truth about the house tape
+ * T01 — the label tells the truth about the house tape
  * (docs/vision/tickets/T01-landing-teaser-truth.md; brief screens[0].realism).
  *
- * The house tape "The Brave Little Star" has no recorded narration — the
- * browser voice reads it — and runs ~1:47 (184 words at 2.5 words/s + 33 s of
- * pauses). The teaser used to print a hand-typed "4:32 · AAC/M4A". Now the
- * label is derived from the demo manifest in /public, so it cannot drift.
+ * The house tape "The Brave Little Star" has no recorded narration in its
+ * manifest — the browser voice reads it — and runs ~1:47 (184 words at 2.5
+ * words/s + 33 s of pauses). The landing that printed this on a teaser label
+ * is gone (contract A21); the Player's cover still does.
  *
- *   · E2E (desktop + mobile): the teaser's TapeLabel reads exactly
- *     `SIDE A · 8 PAGES · ~1:47 · READ-ALONG`, with the title and author the
- *     manifest carries; "4:32" is nowhere on the page; the teaser never claims
- *     AAC/M4A while the protocol rule sentence stays; the manifest is a static
- *     import (no runtime request for it); the Player cover agrees (~1:47).
+ *   · E2E (desktop + mobile): the Player cover prints ~1:47, never "4:32".
  *   · Node: the tape-meta module pins runtime arithmetic and the narration
- *     kind for recorded tapes (AAC, WAV, mixed) and `ms` pauses — the landing
- *     can only ever show the house tape, so E2E cannot vary it.
+ *     kind for recorded tapes (AAC, WAV, mixed) and `ms` pauses.
  *
  * Expected strings are hard-coded here (not imported from the source) so the
  * test can fail.
@@ -36,8 +31,6 @@ import { estimateSeconds, formatClock, parseDuration } from "../src/components/p
 import type { SsyncManifest, SsyncPage } from "../src/lib/storysync/manifest";
 
 const HOUSE_LABEL = "SIDE A · 8 PAGES · ~1:47 · READ-ALONG";
-const HOUSE_TITLE = "The Brave Little Star";
-const HOUSE_AUTHOR = "Island Development Crew";
 
 const DEMO_PATH = path.join(process.cwd(), "public", "demo", "brave-little-star.ssync.json");
 
@@ -48,51 +41,6 @@ function readDemo(): SsyncManifest {
 /* ------------------------------------------------------------------ E2E */
 
 test.describe("landing protocol teaser (E2E)", () => {
-  test("the teaser label is derived from the demo manifest: ~1:47 · READ-ALONG", async ({ page }) => {
-    await page.goto("/");
-    const teaser = page.locator(".ls-protocol-tape");
-    await teaser.scrollIntoViewIfNeeded();
-    const tape = teaser.locator('[data-sk="tape"]');
-    await expect(tape).toHaveCount(1);
-
-    await expect(tape).toContainText(HOUSE_LABEL);
-    await expect(tape).toContainText(HOUSE_TITLE);
-    await expect(tape).toContainText(HOUSE_AUTHOR);
-
-    // Exact, field by field (text content; the label CSS uppercases the meta).
-    await expect(tape.locator(".sk-tape-title")).toHaveText(HOUSE_TITLE);
-    await expect(tape.locator(".sk-tape-author")).toHaveText(`by ${HOUSE_AUTHOR}`);
-    await expect(tape.locator(".sk-tape-meta")).toHaveText(HOUSE_LABEL);
-  });
-
-  test("4:32 is nowhere, and the teaser never claims AAC/M4A for the house tape", async ({ page }) => {
-    await page.goto("/");
-    const teaser = page.locator(".ls-protocol-tape");
-    await teaser.scrollIntoViewIfNeeded();
-    await expect(teaser.locator('[data-sk="tape"]')).toContainText("READ-ALONG");
-
-    await expect(page.locator("body")).not.toContainText("4:32");
-    await expect(teaser).not.toContainText("AAC/M4A");
-
-    // The protocol rule is not a claim about this tape — it stays.
-    await expect(page.locator(".ls-section--protocol")).toContainText(
-      "Published narration is always AAC/M4A",
-    );
-  });
-
-  test("the demo manifest is a build-time import: no runtime request for it", async ({ page }) => {
-    const manifestRequests: string[] = [];
-    page.on("request", (req) => {
-      if (/brave-little-star\.ssync\.json/.test(req.url())) manifestRequests.push(req.url());
-    });
-    await page.goto("/");
-    const teaser = page.locator(".ls-protocol-tape");
-    await teaser.scrollIntoViewIfNeeded();
-    await expect(teaser.locator(".sk-tape-meta")).toHaveText(HOUSE_LABEL);
-    await page.waitForLoadState("networkidle");
-    expect(manifestRequests, "the landing fetched the demo manifest at runtime").toEqual([]);
-  });
-
   test("the Player cover still prints SIDE A · 8 PAGES · ~1:47 for the demo", async ({ page }) => {
     await page.goto("/read?demo=1");
     const cover = page.locator('[data-pl="cover"] [data-sk="tape"]');

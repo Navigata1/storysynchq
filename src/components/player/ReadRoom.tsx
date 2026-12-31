@@ -5,8 +5,7 @@
  *
  * Five ways a story reaches a listener, in resolution order:
  *   ?story=<shareCode>  → the cloud copy, then this device's own library
- *   ?demo=1             → straight onto the demo tape's cover gate (the
- *                         landing's "Press play" lands here)
+ *   ?demo=1             → straight onto the demo tape's cover gate
  *   your tapes          → the shelf (T20a): this device's library and, when a
  *                         grown-up is signed in, their cloud library
  *   a .storysync file   → unpacked on this device, never uploaded
@@ -85,7 +84,7 @@ import { HOUSE_TAPE_URL, loadTapeByCode, normalizeTapeManifest } from "@/lib/sto
 import { REPLY_QUERY, REPLY_SEED_KEY, replySeed, serializeReplySeed } from "@/lib/storysync/reply";
 import { getUser, isSupabaseConfigured as isCloudEnabled } from "@/lib/supabase-lazy";
 import { clearDraft, DRAFT_KEY } from "@/components/studio/draft-key";
-import { pullOutcomeLine, pullTapeOut } from "@/lib/device-library";
+import { isDeviceOnly, pullOutcomeLine, pullTapeOut } from "@/lib/device-library";
 import { BigButton, GlassPanel, Reel, TapeLabel, TAPE } from "@/components/studio-kit/kit";
 import { Shelf, ShelfTape } from "@/components/studio-kit/Shelf";
 import { PullTapeIcon } from "@/components/studio-kit/PrintSlot";
@@ -697,12 +696,13 @@ export function ReadRoom() {
       // leaves this device even when the cloud library code cannot be fetched (offline); only
       // the cloud half waits on that code (P4-R3-01). The draft and reading places are
       // forgotten once a copy is really gone (pullTapeOut, P6-R1-02).
+      const onlyHere = isDeviceOnly(entry.id); // asked before its copy here goes
       const outcome = await pullTapeOut(entry.id, {
         forgetHere: () => {
           forgetDraftOf(entry.id);
           setPlaces(forgetPlaces(placeKeysOfTape(entry.manifest, entry)));
         },
-        cloud: isCloudEnabled() ? async () => (await loadLibrary()).deleteBook(entry.id) : undefined,
+        cloud: isCloudEnabled() ? async () => (await loadLibrary()).deleteBook(entry.id, onlyHere) : undefined,
       });
       const notAll = pullOutcomeLine(outcome);
       if (notAll !== null) {
@@ -824,7 +824,7 @@ export function ReadRoom() {
     }
   }, []);
 
-  /* ── ?demo=1 — the landing's "Press play" lands on the cover gate ─────── */
+  /* ── ?demo=1 — straight onto the cover gate ────────────────────────────── */
   const openedDemoFor = React.useRef<string | null>(null);
   React.useEffect(() => {
     if (code || !wantsDemo) return;
@@ -936,7 +936,7 @@ export function ReadRoom() {
       <div className={inChooser ? "pl-room-inner rr-inner" : "pl-room-inner"}>
         <div className={inChooser ? "rr-head" : "flex items-center justify-between gap-4"}>
           <Kicker>StorySync Reader</Kicker>
-          <Link href="/" className="pl-chip sk-focus">
+          <Link href="/" prefetch={false} className="pl-chip sk-focus">
             ← Home
           </Link>
         </div>

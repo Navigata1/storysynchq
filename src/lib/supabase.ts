@@ -112,10 +112,12 @@ export async function getUserStorybooks(userId: string) {
   return data || [];
 }
 
-export async function deleteStorybook(id: string) {
+/** Returns how many rows went: the row level security refuses by deleting none, without an error. */
+export async function deleteStorybook(id: string): Promise<number> {
   if (!supabase) throw new Error("Supabase not configured");
-  const { error } = await supabase.from("storybooks").delete().eq("id", id);
+  const { data, error } = await supabase.from("storybooks").delete().eq("id", id).select("id");
   if (error) throw error;
+  return data?.length ?? 0;
 }
 
 // ── A shared story, by its code ──

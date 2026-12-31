@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Plan of Attack</title>
+<meta name="claude:search" content="What StorySync should do next, in order, with a test that ends each step: make the family loop true, put up the new front page, build the five-stop dial, release on Omarchy Linux, then Windows and macOS, then open the format. Includes how to run the desktop app on Omarchy, Windows and macOS today, and why it is built with Tauri.">
+<meta name="description" content="What to do next on StorySync, in order, and how to run it on Omarchy, Windows and macOS.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a1b3d'/%3E%3Ccircle cx='16' cy='16' r='10' fill='%23f6c85f'/%3E%3Cpath d='M13 10.5v11l9-5.5z' fill='%232a1b3d'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="kit/type.css">
+<link rel="stylesheet" href="report.css">
+<script src="report.js"></script>
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <div class="bar"><a href="index.html"><b>StorySync</b></a>
+    <nav aria-label="Pages"><a href="index.html">Three front pages</a><a href="studio/index.html">Studio prototype</a><a href="union.html">State of the Union</a><a href="plan.html" aria-current="page">Plan of attack</a></nav></div>
+  <div class="head">
+    <div>
+      <h1>What to do next, in order</h1>
+      <p>StorySync turns pictures and a recorded voice into a storybook that reads itself. First make that true for one family. Then put up a new front page, rebuild the studio around one dial, and ship the desktop app, first on Omarchy, a version of Linux. Then open the file format properly, so that others can build on it.</p>
+      <p>Each step ends with a test anybody can watch. There are no dates here, because nobody has the evidence to promise one.</p>
+    </div>
+    <figure>
+      <img class="shot" src="img/arch-recording.webp" width="1800" height="1125" alt="The StorySync studio running as a desktop app on Arch Linux while it records page two: a smiling star in a nightcap on a cloud above a village.">
+      <figcaption>The studio recording a page inside the Linux app. This is today’s design. The redesign is in the <a href="studio/index.html">studio prototype</a>.</figcaption>
+    </figure>
+  </div>
+</div></header>
+
+<main>
+<section><div class="wrap">
+  <h2>Seven steps, in order</h2>
+  <ol class="steps">
+    <li><div>
+      <h3>Make it true for one family</h3>
+      <div class="in"><ul>
+        <li>Choose a licence. Releases and helpers both wait for it.</li>
+        <li>Keep stories in the browser’s larger store, so eight full pages save without an account.</li>
+        <li>Merge the Safari fix, so a voice recorded on a Mac or an iPhone can always be played.</li>
+        <li>Say so when the online copy of a story could not be deleted, and try again. Give a deleted page a way back. Decide when the Studio may keep the voices in a tape it opens. It drops them today to protect consent.</li>
+        <li>Put a human narrator on the example story, and tell the listener when a device has no reading voice.</li>
+        <li>Apply the database privacy update, and say in the privacy page that some browsers read aloud through their maker’s servers.</li>
+      </ul><div class="done"><b>Done when</b><p>On film, on the live site: a signed-in grown-up records eight pages on an iPhone, and somebody with no account plays them from a link on an Android phone. A deleted page comes back. A person reads the example story.</p><p>Needs the owner: a licence, a Mac, two phones, a voice, a decision on consent, and the database.</p></div></div>
+    </div></li>
+    <li><div>
+      <h3>Put up the new front page</h3>
+      <div class="in"><ul>
+        <li>Move The hang-up bag, the recommended page, to the front of the live site. (Built into the app on 25 December 2026.)</li>
+        <li>Make House lights the page that shows how a story is made, and The blank tape the page about the format.</li>
+        <li>Keep every sentence to what is true that day. The old page said a tape from an Android phone plays on a grandparent’s iPad. Nobody has shown that.</li>
+      </ul><div class="done"><b>Done when</b><p>Five people who have never heard of StorySync each say what it is and press play, without help, in the first ten seconds.</p></div></div>
+    </div></li>
+    <li><div>
+      <h3>Rebuild the studio around one dial</h3>
+      <div class="in"><ul>
+        <li>Replace Simple and Advanced with five stops: Listen (just play), Tell (record), Arrange (order the pages), Direct (set the timing) and Build (edit the file itself).</li>
+        <li>Give the file a place for scenes, the bell and word timings first. Arrange and Direct need them.</li>
+        <li>Ship the stops in that order. Each one works on the same story, the same page and the same undo.</li>
+        <li>Hold one rule above the rest: a stop may hide a setting, but may never erase it.</li>
+        <li>Ring a bell when it is time to turn the page, and let a child do the turning.</li>
+        <li>Use a light screen for making and a dark one for listening.</li>
+      </ul><div class="done"><b>Done when</b><p>A story made in Tell is timed in Direct, edited as text in Build, and comes back to Tell with nothing lost. A machine checks that on every change.</p><p>And one child, one teacher and one author each finish a story at the stop meant for them.</p></div></div>
+    </div></li>
+    <li><div>
+      <h3>Release on Omarchy</h3>
+      <div class="in"><ul>
+        <li>Try today’s test build on a real Omarchy machine with a real microphone. Nobody has. Try one with an NVIDIA card too. The web engine used to crash there at startup. A fix came out in October, and nobody has checked it here.</li>
+        <li>Give the app a reading voice. Arch builds this engine without one, so nobody reads pages with no recording aloud.</li>
+        <li>Give shared links the public web address. Today a link made in the app opens nowhere else.</li>
+        <li>Refuse unsafe paths, outside addresses and oversized files before a tape is opened.</li>
+        <li>Publish the package to the Arch User Repository, then offer it to Omarchy.</li>
+        <li>Then other versions of Linux. The app already runs on Ubuntu and a Debian package builds, though nobody has installed it. Fedora comes next. Flathub, a Linux app store, can wait: it wants packages written by people, and AI wrote much of this one.</li>
+      </ul><div class="done"><b>Done when</b><p>One command installs it on a clean Omarchy machine, and a tape recorded there plays on an iPhone.</p><p>Needs the licence from step one, and the owner’s machine.</p></div></div>
+    </div></li>
+    <li><div>
+      <h3>Then Windows and macOS</h3>
+      <div class="in"><ul>
+        <li>Offer the website as an installable app first. It costs nothing on either system. Today it does not work offline: every page falls back to the front page.</li>
+        <li>Sign the Mac app and have Apple approve it, which it calls notarising. That takes a membership at $99 a year.</li>
+        <li>Put the Windows app in the Microsoft Store, the only route left that avoids the first-download warning. The installed website can go there free. So can the desktop app if somebody packages it as MSIX, which Tauri does not make. Today’s installer would need a paid certificate.</li>
+        <li>Test with real microphones. The machines used so far have none.</li>
+      </ul><div class="done"><b>Done when</b><p>A stranger installs it on each system without a warning they have to argue with, records a page, and sends the file to the other.</p></div></div>
+    </div></li>
+    <li><div>
+      <h3>Open the format properly</h3>
+      <div class="in"><ul>
+        <li>Make the spec, the schema and the checker agree, and publish the tapes that prove it.</li>
+        <li>Give the file a place for the melody itself, so every player sounds the same.</li>
+        <li>Write a second small player that shares no code with the first.</li>
+        <li>Credit Bloom and EPUB, and talk to the people behind them.</li>
+      </ul><div class="done"><b>Done when</b><p>Somebody outside the project writes a player from the spec alone, and it plays every test tape.</p></div></div>
+    </div></li>
+    <li><div>
+      <h3>Reach the rest of the first idea</h3>
+      <div class="in"><ul>
+        <li>A cast of voices, sound effects, and stories that branch.</li>
+        <li>A shelf for a classroom, and a board that prints.</li>
+      </ul><div class="done"><b>Done when</b><p>Each one has been asked for by a person using the app, and tried by them before it ships.</p></div></div>
+    </div></li>
+  </ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>How it runs on each system today</h2>
+  <p>One small program, about 9 MB once installed, holds the whole app and uses the web engine the system already has. The same source builds it for Linux, Windows and macOS.</p>
+  <!--PLATFORMS--><table class="stack systems"><thead><tr><th scope="col">System</th><th scope="col">Result</th><th scope="col">Voice in the finished file</th><th scope="col">Voice for pages with no recording</th><th scope="col">Size of the app</th></tr></thead><tbody><tr><th scope="row">Arch Linux<small>WebKitGTK 2.54.6, in a cloud machine with no real screen. Omarchy is built from Arch, but this is not Omarchy itself.</small></th><td class="state good">Works</td><td data-l="Voice in the file: ">AAC, 3 to 4 seconds of sound</td><td data-l="Reading voice: ">None. Nobody reads such pages aloud</td><td data-l="Size: ">4.8 MB, plus 10 MB of sound plugins on a new Omarchy</td></tr><tr><th scope="row">Ubuntu 24.04<small>WebKitGTK, on GitHub’s machine.</small></th><td class="state good">Works</td><td data-l="Voice in the file: ">AAC, 3.0 seconds of sound</td><td data-l="Reading voice: ">None</td><td data-l="Size: ">Debian package 5.1 MB, AppImage 84 MB</td></tr><tr><th scope="row">Windows<small>Edge WebView2 158, on GitHub’s Windows Server 2025.</small></th><td class="state good">Works</td><td data-l="Voice in the file: ">AAC, 3.0 seconds of sound</td><td data-l="Reading voice: ">Three Microsoft voices</td><td data-l="Size: ">4.5 MB installer, unsigned</td></tr><tr><th scope="row">macOS 26<small>WebKit in macOS 26, on GitHub’s Apple silicon machine.</small></th><td class="state good">Works</td><td data-l="Voice in the file: ">AAC, 3.1 seconds of sound</td><td data-l="Reading voice: ">Several Apple voices</td><td data-l="Size: ">5.1 MB disk image, unsigned</td></tr><tr><th scope="row">macOS 15<small>WebKit in macOS 15, on GitHub’s Apple silicon machine.</small></th><td class="state good">Works</td><td data-l="Voice in the file: ">AAC, 3.1 to 3.3 seconds of sound</td><td data-l="Reading voice: ">Several Apple voices</td><td data-l="Size: ">5.2 MB disk image, unsigned</td></tr></tbody></table><!--/PLATFORMS-->
+  <div class="home">
+    <div><h3>Omarchy and Arch Linux</h3>
+<pre tabindex="0" aria-label="Commands"><code>git clone -b claude/storysync-audit-refactor-soq121 \
+https://github.com/Navigata1/storysynchq
+cd storysynchq/desktop/linux
+makepkg -sir</code></pre>
+      <p>It took four minutes on our machine, after fetching about 130 MB of build tools, which it removes at the end. The desktop app is not on the main branch yet, so the first line asks for the branch that has it.</p>
+    </div>
+      <ul>
+        <li>Adds StorySync to the launcher and to the file manager. From a terminal, <code>storysync my-story.storysync</code> opens a tape.</li>
+        <li>Brings four sound plugins that a new Omarchy does not have: 10 MB to download, 32 MB on disk.</li>
+        <li>Publishes voices as AAC, a small sound format phones can play. Chrome and Chromium on Linux cannot, so here the app does better than the website.</li>
+        <li>Five faults in Linux’s web engine lost sound, cut a voice short or froze the story. The app works around all five.</li>
+      </ul>
+  </div>
+  <div class="pair">
+    <div><h3>Windows</h3>
+      <ul>
+        <li>Open the latest finished <a href="https://github.com/Navigata1/storysynchq/actions/workflows/desktop.yml" target="_blank" rel="noopener">Desktop run</a> and take <code>storysync-unsigned-windows-2025</code> and unzip it. GitHub asks you to sign in, and keeps each build for 90 days.</li>
+        <li>Run the installer. Windows warns about an unknown publisher: choose More info, then Run anyway. A PC with Smart App Control switched on will refuse it.</li>
+        <li>It uses Edge’s engine, which Windows 11 already has.</li>
+      </ul>
+    </div>
+    <div><h3>macOS</h3>
+      <ul>
+        <li>From the same run, take <code>storysync-unsigned-macos-26</code>, for Apple silicon.</li>
+        <li>macOS refuses it at first. Allow it in System Settings, under Privacy &amp; Security.</li>
+        <li>It asks for the microphone the first time you record, and again after each new test build.</li>
+      </ul>
+    </div>
+  </div>
+  <p style="margin-top:40px;max-width:46em">To use the website as an app on Omarchy without building anything, choose Install, then Web App, in the Omarchy menu, and give it <code>https://storysynchq.vercel.app</code>. It opens in Chrome, or in Chromium on older installs. Both publish voices as WAV on Linux, in files more than twice the size.</p>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Why Tauri, and what would change that</h2>
+  <p>Tauri and Electron are two ways to wrap a website as a desktop app. Tauri borrows the web engine each system already has. Electron brings its own.</p>
+  <table class="stack">
+    <thead><tr><th scope="col"><span class="sr">Question</span></th><th scope="col">Installed website</th><th scope="col">Tauri, chosen</th><th scope="col">Electron</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">What people download</th><td data-l="Installed website: ">Almost nothing</td><td data-l="Tauri: ">About 5 MB, or 9 MB once installed. The Linux AppImage carries its own engine and is 84 MB</td><td data-l="Electron: ">A whole browser with every copy</td></tr>
+      <tr><th scope="row">Opens a tape by double-click</th><td data-l="Installed website: ">In Chrome and Edge, once the site declares it</td><td data-l="Tauri: ">Claimed on every system. On Arch one command opens it. Nobody has double-clicked one yet</td><td data-l="Electron: ">Yes, once set up</td></tr>
+      <tr><th scope="row">AAC voices on Arch Linux</th><td data-l="Installed website: ">No. Chrome falls back to WAV</td><td data-l="Tauri: ">Yes, measured</td><td data-l="Electron: ">Not tested. It is built on Chromium</td></tr>
+      <tr><th scope="row">The risk</th><td data-l="Installed website: ">The browser decides what it may do</td><td data-l="Tauri: ">A different web engine on each system, each with its own faults</td><td data-l="Electron: ">Size, and keeping a browser up to date</td></tr>
+    </tbody>
+  </table>
+  <p style="margin-top:28px;max-width:46em">If a real Mac cannot record reliably in its own engine, Electron is the way out, and the same exported site would go inside it.</p>
+</div></section>
+</main>
+<footer><div class="wrap"><a href="union.html">Back to the State of the Union</a><a href="index.html">The three front pages</a><a href="https://github.com/Navigata1/storysynchq" target="_blank" rel="noopener">Source</a><p>StorySync, a product of Island Development Crew.</p></div></footer>
+</body>
+</html>

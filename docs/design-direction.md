@@ -16,6 +16,11 @@ codec readouts, and the raw manifest. Both are the same room. The product is the
 — and the power to *make* that feeling and hand it to someone else as one file or
 one link. That loop (receive ↔ create) IS the SSYNC protocol's reason to exist.
 
+> **Since 2026-12-25 this covers every page except `/`.** The front page is now The hang-up bag: a
+> library in daylight, in its own colours and type (`docs/launch/1-library/`, `src/components/landing/`).
+> What this document says about the landing describes the page it replaced. Whether the studio follows
+> it into daylight is still open (`docs/redesign-direction.md`).
+
 ## 2. The two-register design language
 
 The interface fuses two aesthetics, used with discipline:

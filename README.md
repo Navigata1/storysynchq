@@ -19,7 +19,7 @@ Live: https://storysynchq.vercel.app
 
 | Route | What it is |
 |---|---|
-| `/` | Landing — the cassette-into-deck hero, then two doors: play a story or make one |
+| `/` | The front page — read-along bags on a library rail. Press play and the demo story opens and reads itself; record page one in your own voice; unpack the demo tape |
 | `/read` | The reader — open a share code, a `.storysync` file, or the demo tape; "Tap to Begin" unlocks audio on iOS |
 | `/studio` | The Digital Studio — photograph drawings, record a voice per page, pick a mood, publish behind a parental gate |
 | `/protocol` | The SSYNC page — packet diagram, codec rule, container layout, downloadable demo container |

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>House lights · StorySync</title>
+<meta name="claude:search" content="A landing page for StorySync, picture books that read themselves aloud. One story plays in the middle of the page while a dimmer moves it through five depths: Listen, Tell, Arrange, Direct and Build. Visitors can record their own voice, reorder pages, change the music, drag pauses on a timeline and watch the file change. Two screens in a drawn house show a child and an author on the same story.">
+<meta name="description" content="A storybook for a four-year-old to start and a studio to finish. Play one story and bring the lights up on how it is made.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2a1b3d">
+<link rel="preload" as="image" href="../kit/art/p1.webp">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<svg class="defs" aria-hidden="true" width="0" height="0">
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.2v13.6L18.8 12z" fill="currentColor" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pause" viewBox="0 0 24 24"><path d="M8.2 5.5v13M15.8 5.5v13" stroke="currentColor" stroke-width="4.4" stroke-linecap="round"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8.2" y="2" width="7.6" height="12.4" rx="3.8" fill="currentColor"/><path d="M4.8 11.2a7.2 7.2 0 0 0 14.4 0M12 18.6V22M8.4 22h7.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2.4" fill="currentColor"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M12 3c-4 0-6.2 3-6.2 6.8 0 4-1.3 5.4-2.3 6.7h17c-1-1.3-2.3-2.7-2.3-6.7C18.2 6 16 3 12 3z" fill="currentColor"/><path d="M9.6 19a2.5 2.5 0 0 0 4.8 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+
+  <symbol id="m-Wonder" viewBox="0 0 32 32"><path d="M16 5l3.3 7 7.7.9-5.7 5.2 1.5 7.6L16 22l-6.8 3.7 1.5-7.6L5 12.9l7.7-.9z" fill="currentColor" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/></symbol>
+  <symbol id="m-Adventure" viewBox="0 0 32 32"><path d="M8 4v25" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M10 5l17 6-17 7z" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></symbol>
+  <symbol id="m-Calm" viewBox="0 0 32 32"><path d="M3 12c4.3-4 8.7-4 13 0s8.7 4 13 0M3 21c4.3-4 8.7-4 13 0s8.7 4 13 0" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round"/></symbol>
+  <symbol id="m-Joy" viewBox="0 0 32 32"><circle cx="16" cy="16" r="6.5" fill="currentColor"/><path d="M16 3v3M16 26v3M3 16h3M26 16h3M6.8 6.8L9 9M23 23l2.2 2.2M25.2 6.8L23 9M9 23l-2.2 2.2" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
+  <symbol id="m-Hush" viewBox="0 0 32 32"><path d="M20.5 4.5A12 12 0 1 0 27.8 20 9.8 9.8 0 0 1 20.5 4.5z" fill="currentColor"/></symbol>
+  <symbol id="m-Rain" viewBox="0 0 32 32"><g fill="currentColor"><path d="M10 4c3 4.4 4 6 4 7.8a4 4 0 0 1-8 0C6 10 7 8.4 10 4z"/><path d="M22.5 9c3 4.4 4 6 4 7.8a4 4 0 0 1-8 0c0-1.8 1-3.4 4-7.8z"/><path d="M12.5 18c2.8 4 3.8 5.6 3.8 7.3a3.8 3.8 0 0 1-7.6 0c0-1.7 1-3.3 3.8-7.3z"/></g></symbol>
+  <symbol id="m-Suspense" viewBox="0 0 32 32"><path d="M16 4a7.5 7.5 0 0 0-4 13.8L9 28h14l-3-10.2A7.5 7.5 0 0 0 16 4z" fill="currentColor"/></symbol>
+  <symbol id="m-Melancholy" viewBox="0 0 32 32"><path d="M27 5C13 4 5 11 7 22c9 3 19-2 20-17z" fill="currentColor"/><path d="M4 28L17 14" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+
+  <!-- the last page of the book: the star from the first page, with everything else turned down -->
+  <symbol id="finis" viewBox="0 0 1024 1024" preserveAspectRatio="xMidYMid slice"><image href="img/end.webp" width="1024" height="1024"/><text class="finis" x="512" y="772" text-anchor="middle">The End</text></symbol>
+</svg>
+
+<main>
+<section class="stage" id="top" data-depth="1">
+  <header class="bar">
+    <a class="mark" href="#top">StorySync</a>
+    <nav aria-label="Main">
+      <a href="https://storysynchq.vercel.app/protocol" target="_blank" rel="noopener"><span>The </span>format</a>
+      <a href="https://github.com/Navigata1/storysynchq" target="_blank" rel="noopener">Source</a>
+      <a class="solid" href="https://storysynchq.vercel.app/studio" target="_blank" rel="noopener">Make your own</a>
+    </nav>
+  </header>
+
+  <!-- One view of the story at five depths. page.js copies it for the two screens further down. -->
+  <div class="view main">
+
+    <section class="room listen on" data-room="1" aria-label="Listen">
+      <div class="say part">
+        <div class="opening">
+          <h1>A storybook for <br>a&nbsp;<span class="one">four-year-old</span> to start <br>and a&nbsp;studio to finish.</h1>
+          <p>One story. Turn the dial to see more of how it is made.</p>
+        </div>
+        <p class="outro">Now bring the lights up<br> and see how it was made.</p>
+        <p class="words" data-words></p>
+      </div>
+      <div class="slot at-page" data-slot="page">
+        <span class="page"><span class="leaf"><img src="../kit/art/p1.webp" width="1024" height="1024" alt="A tiny star shining brighter than all the others in a beautiful night sky"></span></span>
+      </div>
+      <div class="go">
+        <div class="slot at-play" data-slot="play">
+          <button class="play" type="button" aria-label="Play the story" aria-keyshortcuts="ArrowLeft ArrowRight">
+            <svg class="disc" viewBox="0 0 100 100" aria-hidden="true">
+              <circle class="edge" cx="50" cy="53" r="38"/><circle class="face" cx="50" cy="49" r="38"/>
+              <g class="ring" transform="rotate(-90 50 50)"><circle class="track" cx="50" cy="50" r="46.5"/><circle class="rest" cx="50" cy="50" r="46.5" pathLength="100"/><circle class="done" cx="50" cy="50" r="46.5" pathLength="100"/></g>
+              <use class="g-play" href="#i-play" x="29" y="28" width="42" height="42"/><use class="g-pause" href="#i-pause" x="30" y="29" width="40" height="40"/>
+            </svg>
+          </button>
+        </div>
+        <p class="note first part"><b>Play the story</b> <span>A computer is reading this one. Your voice goes here.</span></p>
+        <p class="note again part"><b>Play it again</b></p>
+      </div>
+    </section>
+
+    <section class="room tell" data-room="2" aria-label="Tell">
+      <p class="words part" data-words></p>
+      <div class="slot at-play" data-slot="play"></div>
+      <div class="slot at-page" data-slot="page"></div>
+      <div class="dots part" role="group" aria-label="Pages"></div>
+      <div class="mic part">
+        <i class="beam" aria-hidden="true"></i>
+        <svg class="lamp" viewBox="0 0 444 270" aria-hidden="true">
+          <path class="pipe" d="M1200 74H272q-50 0-50 50v14"/><path class="pipe-lit" d="M1200 71H272q-47 0-47 47"/>
+          <path class="lamp-3" d="M199 134h46v22h-46z"/><path class="lamp-1" d="M199 134h30v22h-30zM199 154C132 160 80 190 72 236h300c-8-46-60-76-127-82z"/>
+          <path class="lamp-2" d="M236 154h9c67 6 119 36 127 82h-54c-6-42-34-74-82-82z"/><path class="glint" d="M152 176c-26 11-44 28-51 50h16c6-18 18-32 39-43z"/>
+          <ellipse class="inside" cx="222" cy="236" rx="150" ry="17"/><path class="bulb" d="M178 243a44 26 0 0 0 88 0 44 7 0 0 0-88 0z"/><path class="rim" d="M72 236a150 17 0 0 0 300 0"/>
+        </svg>
+        <button class="rec" type="button"><span class="swell" aria-hidden="true"></span><svg aria-hidden="true"><use href="#i-mic"/></svg><span class="secs" aria-hidden="true"></span><span class="sr">Read this page aloud</span></button>
+        <div class="after"><p class="told" aria-live="polite"></p>
+        <button class="undo" type="button" hidden>Undo this take</button></div>
+      </div>
+    </section>
+
+    <section class="room arrange" data-room="3" aria-label="Arrange">
+      <ol class="wall" aria-label="The eight pages, in order"></ol>
+      <div class="tray part">
+        <h2 class="tray-title"></h2>
+        <div class="moods" role="group" aria-label="Feeling of the music"></div>
+        <div class="shift"><span class="by-mouse">Drag a page to move it, or</span><span class="by-touch">Hold a page to drag it, or</span><button type="button" data-shift="-1">Earlier</button><button type="button" data-shift="1">Later</button></div>
+      </div>
+      <div class="slot at-play" data-slot="play"></div>
+    </section>
+
+    <section class="room direct" data-room="4" aria-label="Direct">
+      <div class="slot at-play" data-slot="play"></div>
+      <div class="clock part"><b data-time>0:00</b><span data-total></span></div>
+      <div class="slot at-page" data-slot="page"></div>
+      <p class="words part" data-words></p>
+      <div class="zoom part" role="group" aria-label="Timeline size"><button type="button" data-zoom="all" aria-pressed="true">Whole tape</button><button type="button" data-zoom="close" aria-pressed="false">Close up</button></div>
+      <p class="hint part"><span>Pull a dark grip to change a pause.</span> <span>The file does not store the sound levels yet.</span></p>
+      <div class="tracks part">
+        <div class="heads">
+          <span>Pictures</span><span>Words</span>
+          <label>Voice<input type="range" min="0" max="100" value="100" data-mix="voice"></label>
+          <label>Melody<input type="range" min="0" max="100" value="100" data-mix="music"></label>
+          <label>Chime<input type="range" min="0" max="100" value="100" data-mix="chime"></label>
+        </div>
+        <div class="reel" tabindex="0" role="group" aria-label="Timeline of the whole tape. Left and right arrows move one second."><div class="tape"><i class="needle" aria-hidden="true"></i></div></div>
+      </div>
+    </section>
+
+    <section class="room build" data-room="5" aria-label="Build">
+      <div class="tree part"><h2>The file</h2><ul class="files"></ul><p class="check"></p></div>
+      <div class="slot at-play" data-slot="play"></div>
+      <div class="slot at-page" data-slot="page"></div>
+      <div class="code part"><div class="code-top"><h2>manifest.json</h2><span class="when"></span><button class="copy" type="button">Copy</button></div><pre class="json" tabindex="0" role="region" aria-label="manifest.json"></pre></div>
+    </section>
+  </div>
+
+  <div class="apron">
+    <i class="pool from-page" aria-hidden="true"></i><i class="pool from-lamp" aria-hidden="true"></i>
+    <div class="dial" role="group" aria-label="House lights">
+      <div class="groove"><div class="strip" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><div class="run"><button class="knob" type="button" role="slider" aria-label="How much of the story to show" aria-valuemin="1" aria-valuemax="5" aria-valuenow="1" aria-valuetext="Listen, for anyone"></button></div></div>
+      <div class="stops">
+        <button type="button" aria-pressed="true"><b>Listen</b><span>Anyone</span></button>
+        <button type="button" aria-pressed="false"><b>Tell</b><span>A child with a grown-up</span></button>
+        <button type="button" aria-pressed="false"><b>Arrange</b><span>A parent or teacher</span></button>
+        <button type="button" aria-pressed="false"><b>Direct</b><span>An author or producer</span></button>
+        <button type="button" aria-pressed="false"><b>Build</b><span>A developer</span></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="act" data-house="3">
+  <div class="act-top">
+    <h2>Two people, one story, <br>each at their own depth.</h2>
+    <p>Pull a pause at the desk, or change a feeling. The tablet has it before you let go.</p>
+    <p>The dial is a working sketch. Today's app has two separate doors, a Reader and a Creator.</p>
+  </div>
+  <div class="flats">
+    <div class="flat bed" data-depth="1">
+      <div class="flat-top"><h3>In bed</h3><div class="dial-here"></div></div>
+      <svg class="quilt" viewBox="0 0 720 400" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+          <path class="q-r" d="M-71 202 -51 201 -31 198 -10 195 12 190 33 182 31 187 28 192 26 199 22 206 19 213 -2 218 -24 222 -45 225 -65 226 -84 226 -81 220 -78 215 -75 210 -73 205zM531 63 543 66 555 72 567 80 581 92 595 105 597 111 598 119 600 128 602 137 605 147 589 134 574 122 560 113 547 106 534 103 533 93 533 84 532 76 531 68zM595 105 611 120 628 136 647 150 667 162 687 171 689 176 692 182 694 188 698 195 701 203 680 196 659 187 640 175 622 162 605 147 602 137 600 128 598 119 597 111zM-84 226 -65 226 -45 225 -24 222 -2 218 19 213 16 221 12 229 8 236 4 245 1 253 -21 256 -42 258 -63 260 -83 260 -101 260 -98 253 -94 246 -91 239 -88 232zM115 148 131 130 146 114 160 101 173 91 186 83 185 94 184 106 183 118 181 130 180 143 166 151 151 162 136 175 120 190 102 205 105 194 108 182 111 170 113 159zM701 203 722 207 744 210 765 213 785 214 804 214 808 221 811 228 814 235 818 242 821 250 803 250 783 250 762 248 741 246 719 244 716 235 712 227 708 219 704 211zM258 166 277 184 296 202 317 218 338 230 360 235 360 243 360 252 360 261 360 269 360 279 338 275 317 266 296 253 276 238 257 224 257 212 257 200 258 189 258 177zM719 244 741 246 762 248 783 250 803 250 821 250 825 257 828 265 832 273 835 282 839 290 821 290 802 290 781 290 760 289 739 287 735 278 731 269 727 261 723 252zM87 265 106 253 124 241 141 229 157 218 173 210 172 224 170 238 168 252 166 267 165 282 147 289 129 298 110 307 90 316 70 323 73 311 77 300 80 289 84 277zM173 210 189 204 205 203 221 206 239 213 257 224 256 237 256 249 256 262 255 275 255 288 236 280 218 276 200 274 182 276 165 282 166 267 168 252 170 238 172 224zM-38 338 -16 337 6 335 27 332 49 328 70 323 66 334 63 345 59 356 56 367 52 378 30 380 9 381 -13 382 -35 383 -57 383 -53 374 -49 365 -46 356 -42 347zM165 282 182 276 200 274 218 276 236 280 255 288 255 301 254 315 254 329 254 343 253 357 233 353 213 350 194 350 174 352 155 356 157 341 159 326 161 311 163 296zM360 326 382 325 403 321 425 314 445 305 465 297 465 310 466 323 466 335 466 348 467 362 446 366 425 370 404 374 382 376 360 377 360 366 360 356 360 346 360 336zM52 378 73 374 94 370 115 366 135 361 155 356 152 371 150 386 148 401 145 415 143 430 121 430 99 430 78 430 56 430 34 430 38 420 41 409 45 399 48 388zM565 358 585 362 605 366 626 370 647 373 668 376 672 387 675 397 679 408 682 419 686 430 664 430 642 430 621 430 599 430 577 430 575 416 572 401 570 387 568 373z"/>
+          <path class="q-g" d="M189 41 202 38 215 40 229 48 244 61 261 80 260 84 260 91 260 99 260 107 260 116 243 99 227 87 213 81 199 80 186 83 187 73 187 63 188 54 189 46zM261 80 278 102 298 126 318 147 339 162 360 169 360 172 360 178 360 183 360 190 360 196 339 191 317 177 297 158 278 136 260 116 260 107 260 99 260 91 260 84zM19 213 40 206 61 195 80 181 98 165 115 148 113 159 111 170 108 182 105 194 102 205 84 220 64 232 44 241 22 248 1 253 4 245 8 236 12 229 16 221zM102 205 120 190 136 175 151 162 166 151 180 143 179 155 178 169 176 182 175 196 173 210 157 218 141 229 124 241 106 253 87 265 90 253 93 241 96 229 99 217zM462 183 479 171 496 162 511 157 525 156 540 157 541 169 542 182 544 194 545 207 547 220 531 217 515 218 499 221 481 228 463 238 463 226 463 215 462 204 462 194zM540 157 554 162 569 170 584 179 600 191 618 203 621 215 624 226 627 238 630 250 633 262 614 252 596 242 579 233 563 225 547 220 545 207 544 194 542 182 541 169zM463 238 481 228 499 221 515 218 531 217 547 220 548 233 550 247 552 260 554 274 555 288 538 285 520 284 502 286 484 291 465 297 465 285 464 273 464 261 464 249zM547 220 563 225 579 233 596 242 614 252 633 262 636 273 640 285 643 297 647 308 650 320 630 313 610 306 591 299 573 293 555 288 554 274 552 260 550 247 548 233zM70 323 90 316 110 307 129 298 147 289 165 282 163 296 161 311 159 326 157 341 155 356 135 361 115 366 94 370 73 374 52 378 56 367 59 356 63 345 66 334zM255 288 275 298 295 308 317 317 338 323 360 326 360 336 360 346 360 356 360 366 360 377 338 375 316 372 295 367 274 362 253 357 254 343 254 329 254 315 255 301zM360 377 382 376 404 374 425 370 446 366 467 362 467 375 467 389 468 402 468 416 469 430 447 430 425 430 403 430 382 430 360 430 360 419 360 408 360 398 360 387z"/>
+          <path class="q-c" d="M360 169 381 166 402 156 422 139 442 120 459 102 460 106 460 113 460 120 460 128 460 136 442 153 423 170 403 185 381 194 360 196 360 190 360 183 360 178 360 172zM459 102 476 86 491 74 505 67 518 63 531 63 531 68 532 76 533 84 533 93 534 103 521 102 507 104 493 111 477 122 460 136 460 128 460 120 460 113 460 106zM260 116 278 136 297 158 317 177 339 191 360 196 360 204 360 211 360 219 360 227 360 235 338 230 317 218 296 202 277 184 258 166 258 155 259 145 259 135 259 125zM460 136 477 122 493 111 507 104 521 102 534 103 535 113 536 123 537 134 539 146 540 157 525 156 511 157 496 162 479 171 462 183 462 173 461 163 461 154 461 145zM605 147 622 162 640 175 659 187 680 196 701 203 704 211 708 219 712 227 716 235 719 244 698 240 676 234 656 225 636 215 618 203 615 191 612 180 609 169 607 158zM-101 260 -83 260 -63 260 -42 258 -21 256 1 253 -3 261 -7 269 -11 278 -15 286 -19 295 -40 297 -61 298 -82 298 -101 298 -119 298 -115 290 -112 282 -108 274 -105 267zM1 253 22 248 44 241 64 232 84 220 102 205 99 217 96 229 93 241 90 253 87 265 67 275 46 283 25 288 3 292 -19 295 -15 286 -11 278 -7 269 -3 261zM360 235 382 233 403 225 424 212 443 197 462 183 462 194 462 204 463 215 463 226 463 238 444 249 424 261 403 271 382 277 360 279 360 269 360 261 360 252 360 243zM-19 295 3 292 25 288 46 283 67 275 87 265 84 277 80 289 77 300 73 311 70 323 49 328 27 332 6 335 -16 337 -38 338 -34 329 -30 321 -27 312 -23 303zM633 262 653 270 674 277 695 282 717 285 739 287 743 296 747 305 750 314 754 324 758 333 736 332 714 330 693 328 671 324 650 320 647 308 643 297 640 285 636 273zM555 288 573 293 591 299 610 306 630 313 650 320 654 331 657 342 661 353 664 364 668 376 647 373 626 370 605 366 585 362 565 358 563 344 561 330 559 316 557 302zM155 356 174 352 194 350 213 350 233 353 253 357 253 371 253 386 252 400 252 415 251 430 230 430 208 430 186 430 165 430 143 430 145 415 148 401 150 386 152 371zM253 357 274 362 295 367 316 372 338 375 360 377 360 387 360 398 360 408 360 419 360 430 338 430 317 430 295 430 273 430 251 430 252 415 252 400 253 386 253 371zM668 376 690 377 711 379 733 380 755 380 777 381 780 390 784 400 787 410 791 420 794 430 773 430 751 430 729 430 707 430 686 430 682 419 679 408 675 397 672 387z"/>
+          <path class="q-b" d="M33 182 53 172 73 158 92 141 109 122 125 103 123 109 122 117 120 127 118 137 115 148 98 165 80 181 61 195 40 206 19 213 22 206 26 199 28 192 31 187zM125 103 139 85 153 69 165 56 177 47 189 41 189 46 188 54 187 63 187 73 186 83 173 91 160 101 146 114 131 130 115 148 118 137 120 127 122 117 123 109zM687 171 708 178 730 182 751 185 771 188 791 188 793 192 795 197 798 202 801 208 804 214 785 214 765 213 744 210 722 207 701 203 698 195 694 188 692 182 689 176zM186 83 199 80 213 81 227 87 243 99 260 116 259 125 259 135 259 145 258 155 258 166 241 152 224 142 209 138 195 138 180 143 181 130 183 118 184 106 185 94zM360 196 381 194 403 185 423 170 442 153 460 136 461 145 461 154 461 163 462 173 462 183 443 197 424 212 403 225 382 233 360 235 360 227 360 219 360 211 360 204zM534 103 547 106 560 113 574 122 589 134 605 147 607 158 609 169 612 180 615 191 618 203 600 191 584 179 569 170 554 162 540 157 539 146 537 134 536 123 535 113zM180 143 195 138 209 138 224 142 241 152 258 166 258 177 258 189 257 200 257 212 257 224 239 213 221 206 205 203 189 204 173 210 175 196 176 182 178 169 179 155zM618 203 636 215 656 225 676 234 698 240 719 244 723 252 727 261 731 269 735 278 739 287 717 285 695 282 674 277 653 270 633 262 630 250 627 238 624 226 621 215zM257 224 276 238 296 253 317 266 338 275 360 279 360 288 360 297 360 307 360 316 360 326 338 323 317 317 295 308 275 298 255 288 255 275 256 262 256 249 256 237zM360 279 382 277 403 271 424 261 444 249 463 238 464 249 464 261 464 273 465 285 465 297 445 305 425 314 403 321 382 325 360 326 360 316 360 307 360 297 360 288zM465 297 484 291 502 286 520 284 538 285 555 288 557 302 559 316 561 330 563 344 565 358 546 356 526 355 507 356 487 358 467 362 466 348 466 335 466 323 465 310zM650 320 671 324 693 328 714 330 736 332 758 333 762 342 766 352 769 361 773 371 777 381 755 380 733 380 711 379 690 377 668 376 664 364 661 353 657 342 654 331zM-57 383 -35 383 -13 382 9 381 30 380 52 378 48 388 45 399 41 409 38 420 34 430 13 430 -9 430 -31 430 -53 430 -74 430 -71 421 -67 411 -64 402 -60 393zM467 362 487 358 507 356 526 355 546 356 565 358 568 373 570 387 572 401 575 416 577 430 555 430 534 430 512 430 490 430 469 430 468 416 468 402 467 389 467 375z"/>
+          <path class="q-dot" d="M0 198h.01M206 48h.01M237 63h.01M221 61h.01M204 68h.01M238 83h.01M482 89h.01M514 72h.01M499 86h.01M482 107h.01M516 91h.01M719 186h.01M42 215h.01M87 186h.01M62 213h.01M33 236h.01M82 210h.01M284 157h.01M330 196h.01M307 189h.01M283 177h.01M332 216h.01M554 124h.01M586 144h.01M572 146h.01M556 150h.01M592 172h.01M122 204h.01M158 173h.01M138 202h.01M115 234h.01M155 204h.01M389 244h.01M436 217h.01M414 243h.01M388 264h.01M438 239h.01M648 235h.01M694 250h.01M675 256h.01M655 259h.01M706 272h.01M193 224h.01M231 228h.01M211 240h.01M189 258h.01M231 261h.01M488 244h.01M526 235h.01M509 252h.01M489 273h.01M531 267h.01M35 344h.01M7 359h.01M29 368h.01M282 320h.01M329 336h.01M306 342h.01M280 348h.01M332 361h.01M583 315h.01M626 328h.01M608 337h.01M588 347h.01M636 357h.01M76 391h.01M123 382h.01M389 392h.01M438 385h.01M703 394h.01"/>
+          <path class="q-shade" d="M250 67 248 81 245 101 242 124 237 149 233 178 230 209 226 242 222 276 218 313 211 350 206 390 200 430 355 430 355 403 355 377 355 351 355 326 355 301 355 278 355 256 355 234 355 214 355 196 355 180 355 168zM566 79 567 96 567 117 570 144 571 171 574 201 575 231 578 263 580 295 584 329 585 362 587 396 591 430 783 430 775 405 766 380 757 356 747 332 738 309 728 286 718 264 709 242 699 220 690 200 682 181 677 167z"/>
+          <path class="q-seam" d="M33 182 28 193 21 208 14 224 6 241 -2 259 -10 276 -19 295 -27 313 -35 332 -43 351 -51 370 -59 390 -67 410 -74 430M125 103 121 119 117 140 112 164 106 188 100 214 94 240 87 265 80 290 72 315 65 339 57 362 50 385 42 408 34 430M189 41 188 55 186 76 184 99 182 125 179 152 176 180 173 210 170 240 166 271 162 303 158 335 153 367 148 399 143 430M261 80 260 92 260 109 259 129 259 151 258 174 257 199 257 224 256 251 255 279 255 307 254 337 253 367 252 398 251 430M360 169 360 178 360 192 360 207 360 223 360 241 360 259 360 279 360 299 360 319 360 340 360 362 360 384 360 407 360 430M459 102 460 114 460 130 461 148 461 169 462 191 463 213 463 238 464 263 465 288 465 315 466 343 467 371 468 400 469 430M531 63 532 77 534 96 536 117 538 141 541 166 544 192 547 220 550 249 554 278 558 308 562 338 567 369 572 399 577 430M595 105 599 120 603 140 608 163 614 187 620 211 626 236 633 262 640 287 648 311 655 336 663 360 670 383 678 407 686 430M687 171 692 183 699 198 706 214 714 232 722 250 730 268 739 287 747 307 755 326 763 346 771 367 779 388 787 409 794 430M-43 225 1 218 45 203 86 176 122 140 153 107 180 86 208 80 239 96 275 133 316 176 360 196 404 184 445 150 481 119 512 103 540 104 567 117 598 142 634 171 675 194 719 207 763 213M-17 255 28 247 71 228 110 199 144 168 174 145 204 138 237 149 274 181 315 217 360 235 405 224 446 195 483 168 516 156 546 159 576 174 610 198 649 222 692 238 737 246M-37 296 8 291 53 280 95 260 132 235 167 213 200 203 234 211 273 236 315 265 360 279 405 270 447 247 486 226 520 217 553 222 588 237 625 258 667 275 712 284 757 289M-56 339 -11 337 35 331 78 320 119 302 157 285 194 275 231 279 272 296 315 316 360 326 405 320 448 304 489 289 526 284 563 290 601 303 642 317 685 327 731 332 776 334M-30 383 16 381 61 376 105 368 146 358 187 351 228 352 271 361 315 372 360 377 405 374 449 365 492 357 533 355 574 360 615 368 659 375 704 378 750 380"/>
+          <path class="q-hem" d="M-20 197 -2 193 15 189 33 182 50 174 67 163 82 150 97 135 111 119 125 103 137 88 148 74 159 62 169 53 179 46 189 41 200 38 210 39 222 43 234 51 247 64 261 80 275 98 291 118 308 137 325 153 342 164 360 169 378 167 395 160 412 148 429 133 445 117 459 102 473 88 486 78 498 70 510 65 520 63 531 63 541 65 551 70 561 76 572 84 583 94 595 105 609 118 623 130 638 143 653 154 670 164 687 171 705 177 722 181 740 184"/>
+      </svg>
+      <div class="lap">
+        <div class="hold">
+          <svg class="hands" viewBox="0 0 560 260" aria-hidden="true">
+            <g id="arm"><path class="skin" d="M58 104C42 122 38 152 53 174c16 23 60 27 82 8 15-14 11-52-3-74z"/><path class="skin-2" d="M44 150c2 40 58 58 91 32 8-8 10-22 7-37-20 32-66 36-98 5z"/>
+            <path class="sleeve" d="M58 150c-32 28-80 78-114 134l100 58c20-50 46-90 74-122-26-8-48-34-60-70z"/><path class="stripe" d="M34 176c10 26 30 48 56 60M4 206c12 28 34 52 60 66M-24 238c14 28 36 52 62 68"/><path class="cuff" d="M52 144c-9 5-17 12-23 19 9 33 32 60 61 70 7-9 14-17 21-24-29-8-52-34-59-65z"/></g><use href="#arm" transform="translate(560 0) scale(-1 1)"/>
+          </svg>
+          <div class="tablet"><div class="view dev small"><img src="../kit/art/p5.webp" alt="The story on a tablet" width="1024" height="1024"></div></div>
+          <svg class="hands" viewBox="0 0 560 260" aria-hidden="true">
+            <g id="thumb"><path class="skin" d="M60 134C64 104 88 70 106 48c10-11 28-7 31 8 3 14-8 31-17 48-10 18-16 38-32 52-15 12-31 0-28-22z"/><path class="skin-2" d="M120 104c-10 18-16 38-32 52-8 6-17 5-22-1 20-8 30-28 54-51z"/><path class="nail" d="M117 52c7-5 14-1 14 7 0 7-5 14-9 18-6-3-11-8-13-13 2-5 5-9 8-12z"/></g><use href="#thumb" transform="translate(560 0) scale(-1 1)"/>
+          </svg>
+        </div>
+        <p class="slip" aria-live="polite">Change something at the desk and it lands here.</p>
+      </div>
+    </div>
+    <div class="flat desk" data-depth="4">
+      <div class="flat-top"><h3>At the desk</h3><div class="dial-here"></div></div>
+      <i class="top" aria-hidden="true"></i>
+      <svg class="shine" viewBox="0 0 280 330" preserveAspectRatio="none" aria-hidden="true"><path d="M92 0L0 290h270L214 0z"/><ellipse cx="135" cy="288" rx="150" ry="36"/></svg>
+      <div class="monitor"><svg class="stand" viewBox="0 0 240 70" aria-hidden="true"><ellipse class="cast" cx="132" cy="58" rx="112" ry="10"/><path d="M92 0h56l5 46H87z"/><ellipse cx="120" cy="50" rx="100" ry="11"/></svg><div class="view dev wide"><img src="../kit/art/p5.webp" alt="The story on a desk screen" width="1024" height="1024"></div></div>
+      <svg class="thing arm-lamp" viewBox="0 0 280 470" aria-hidden="true">
+          <ellipse class="cast" cx="48" cy="453" rx="52" ry="12"/><path class="red" d="M-16 440a50 12 0 0 1 100 0v5a50 12 0 0 1-100 0z"/><ellipse class="red-1" cx="34" cy="440" rx="50" ry="12"/>
+          <path class="rod" d="M34 440L10 250 112 108"/><circle class="joint" cx="10" cy="250" r="11"/>
+          <g transform="rotate(-24 128 118)"><path class="red" d="M112 66h32v22c26 10 44 34 48 66H64c4-32 22-56 48-66z"/><path class="red-2" d="M130 66h14v22c26 10 44 34 48 66h-34c0-34-10-58-28-66z"/><path class="red-0" d="M92 106c-9 9-15 21-17 34h10c2-12 7-22 14-30z"/><ellipse class="red-3" cx="128" cy="154" rx="64" ry="12"/><path class="bulb" d="M98 157a30 16 0 0 0 60 0 30 5 0 0 0-60 0z"/></g>
+      </svg>
+      <svg class="thing sheet" viewBox="0 0 290 150" aria-hidden="true">
+          <path class="cast" d="M6 135L240 135 266 19 262 16 236 132 2 132z"/>
+          <path class="paper" d="M74 16 262 16 236 132 2 132z"/>
+          <path class="pencil" d="M82.1 24.5 158.7 24.5 145.3 55.4 63.8 55.4zM170.1 24.5 246.7 24.5 238.9 55.4 157.5 55.4zM54.5 71.1 138.4 71.1 122.2 108.4 32.4 108.4zM151.0 71.1 235.0 71.1 225.6 108.4 135.7 108.4zM69.0 50.0 78.3 47.6 87.1 45.9 95.3 45.2 102.9 45.6 110.0 47.1 116.7 49.4 123.5 51.7 130.5 53.7 138.0 54.7 146.0 54.6M145.1 35.4 144.1 38.2 141.8 40.9 138.4 43.2 134.0 45.0 128.9 46.1 123.3 46.6 117.7 46.2 112.4 45.1 107.9 43.4 104.5 41.1 102.6 38.5 102.3 35.6 103.8 32.8 107.0 30.2 111.8 28.0 117.9 26.3 125.0 25.2 132.7 24.7 140.5 25.0 147.9 26.0 154.4 27.5 159.6 29.6M162.9 52.1 165.4 45.7 179.4 40.5 189.4 45.7 187.1 52.1zM199.3 52.1 202.4 42.6 218.2 36.4 230.2 42.6 227.6 52.1zM160.1 74.6 152.0 95.4 184.9 95.4 191.8 74.6zM190.9 104.5 197.1 91.6 214.5 91.6 213.2 104.5M216.3 85.5 215.1 87.6 213.1 89.4 210.4 90.8 207.3 91.6 204.3 91.5 201.7 90.8 199.8 89.4 198.9 87.5 199.0 85.4 200.2 83.3 202.3 81.5 205.0 80.2 208.0 79.5 211.0 79.5 213.5 80.2 215.4 81.6 216.3 83.5 216.2 85.6"/>
+          <path class="pencil faint" d="M63.6 59.2 131.3 59.2M157.9 59.2 211.3 59.2M31.8 113.1 99.8 113.1M136.0 113.1 181.3 113.1"/>
+          <path class="gold" d="M131.8 28.6 132.5 32.9 139.7 33.3 132.6 36.4 132.1 41.1 127.0 38.5 119.3 41.1 123.4 36.4 119.3 33.3 126.9 32.9zM191.9 27.8 192.9 31.3 198.8 31.7 193.4 34.2 193.4 38.0 189.0 35.9 183.0 38.0 185.8 34.2 182.2 31.7 188.3 31.3zM93.0 77.8 93.6 84.9 104.4 85.6 93.3 90.8 92.0 98.7 84.5 94.4 72.5 98.7 79.4 90.8 73.6 85.6 85.1 84.9zM174.7 78.2 175.6 82.0 181.3 82.4 175.9 85.1 175.8 89.2 171.5 87.0 165.6 89.2 168.5 85.1 165.0 82.4 171.0 82.0z"/>
+          <g transform="translate(254 116) rotate(-32)"><path class="cast" d="M2 14h90l13 5-13 4H2z"/><path class="joint" d="M0 0h86v11H0z"/><path class="gold-2" d="M0 7h86v4H0z"/><path class="wood" d="M86 0l17 5.500L86 11z"/><path class="tip" d="M98 3.800l5 1.700-5 1.800z"/><path class="red" d="M-12 0H0v11h-12c-4 0-6-2-6-5.500S-16 0-12 0z"/></g>
+      </svg>
+      <svg class="thing mug" viewBox="0 0 150 130" aria-hidden="true">
+          <path class="cast" d="M34 112c30 14 84 12 112-4 6-12-10-22-34-24l-60 10z"/><path class="ear" d="M92 44c30-8 40 40-4 44"/><path class="ear in" d="M94 47c30-8 40 40-4 44"/>
+          <path class="red" d="M18 24l6 76c2 14 66 14 68 0l6-76z"/><path class="red-2" d="M74 34l-4 74c12-2 21-4 22-8l6-70z"/><ellipse class="red-0" cx="58" cy="24" rx="40" ry="11"/><ellipse class="red-3" cx="58" cy="25" rx="33" ry="8"/><path class="tea" d="M27 27c8 7 54 7 62 0-6-5-56-5-62 0z"/>
+      </svg>
+      <svg class="thing mouse" viewBox="0 0 270 210" aria-hidden="true">
+          <path class="cast" d="M74 60c20-14 64-6 76 20l130 86v56H150c-30-30-70-96-76-162z"/>
+          <g transform="rotate(-10 88 74)"><path class="paper" d="M56 58c0-22 14-34 33-34s33 12 33 34v44c0 20-12 32-33 32s-33-12-33-32z"/><path class="paper-2" d="M104 28c11 6 18 16 18 30v44c0 20-12 32-33 32 10-6 15-16 15-30z"/></g>
+          <path class="blue" d="M142 118c26-22 44-18 62-2l130 110H176c-20-26-34-74-34-108z"/><path class="blue-2" d="M150 150c6 24 16 52 28 76h100c-50-14-98-38-128-76z"/><path class="paper" d="M136 122c12-16 28-26 46-28 8 4 14 10 18 16-18 6-34 20-44 42-10-8-18-18-20-30z"/>
+          <path class="skin" d="M84 92c0-22 16-34 36-32 26 2 52 18 62 38-14 8-28 20-36 38-32 2-62-14-62-44z"/><path class="finger" d="M96 84L80 44M112 76L102 36M130 78L124 46M92 104C76 104 66 96 60 84"/><path class="finger little" d="M146 86L144 62"/>
+          <path class="crease" d="M104 74l-6-20M121 70l-4-18M138 74l-2-14M86 94c-6-1-10-4-14-9"/><path class="skin-2" d="M88 108c8 20 32 30 58 28 6-14 16-26 28-34-16 6-26 12-36 20-16 4-36-2-50-14z"/><path class="nail" d="M74 38c1-5 9-7 11-1l2 6-10 3zM97 30c1-5 9-6 10-1l1 7-10 2zM119 41c1-4 8-5 9-1l1 6-9 1z"/>
+      </svg>
+    </div>
+  </div>
+  <p class="plain">Both screens run on this page. The file does not store the sound levels at the desk yet.</p>
+</section>
+
+<section class="same" data-house="4.6">
+  <h2>The same at every depth</h2>
+  <p>The page <span class="in-pic" data-now-pic aria-hidden="true"><img src="../kit/art/s1.webp" alt="" width="400" height="400"></span> a child is looking at is the page an author is timing.</p>
+  <p>One file, <span class="in-file">.storysync</span>, keeps the pages, voices, feelings and pauses they both worked on.</p>
+  <p>One play <span class="one">button <button class="in-play" type="button" aria-label="Play the story"><svg viewBox="0 0 24 24" aria-hidden="true"><use class="g-play" href="#i-play"/><use class="g-pause" href="#i-pause"/></svg></button></span> means the same thing to everybody.</p>
+</section>
+
+<section class="memory" data-house="2">
+  <button class="book" type="button">
+    <svg viewBox="0 0 760 580" aria-hidden="true">
+      <path class="cast" d="M22 40h720v534H22z"/><rect class="cloth" x="6" y="14" width="748" height="544" rx="7"/><path class="spine" d="M366 14h28v544h-28z"/>
+      <path class="lining" d="M20 28h352v516H20z"/><path class="ruled" d="M34 42h324v488H34z"/>
+      <g class="due"><path class="paper" d="M98 60h196v170H98z"/><path class="wood" d="M98 60h196v32H98z"/><path class="ruled" d="M98 124h196M98 156h196M196 92v114"/><text x="112" y="82">Date due</text><text class="stamp" transform="translate(112 117) rotate(-3)">9 Mar</text><text class="stamp late" transform="translate(210 119) rotate(2)">30 Mar</text><text class="stamp" transform="translate(114 149) rotate(1.500)">20 Apr</text></g>
+      <g class="cassette"><rect class="shell" x="62" y="206" width="268" height="172" rx="11"/><rect class="shell-1" x="66" y="206" width="260" height="5" rx="2.500"/><path class="shell-2" d="M112 378l12-34h144l12 34z"/><circle class="shell-1" cx="74" cy="218" r="3.500"/><circle class="shell-1" cx="318" cy="218" r="3.500"/>
+        <rect class="wood" x="80" y="222" width="232" height="114" rx="5"/><path class="rule-red" d="M80 252h232M80 258h232"/><text x="94" y="244">The Brave Little Star</text>
+        <rect class="shell" x="118" y="268" width="156" height="50" rx="25"/><path class="reel-tape" d="M172 280h48v26h-48z"/>
+        <g class="hub"><circle class="paper" cx="150" cy="293" r="18"/><path class="shell" d="M150 283a10 10 0 1 0 .1 0zM147.500 276h5v8h-5zM133 291h8v5h-8zM159 291h8v5h-8zM147.500 302h5v8h-5z"/></g><g class="hub b"><circle class="paper" cx="242" cy="293" r="18"/><path class="shell" d="M242 283a10 10 0 1 0 .1 0zM239.500 276h5v8h-5zM225 291h8v5h-8zM251 291h8v5h-8zM239.500 302h5v8h-5z"/></g></g>
+      <path class="sleeve-back" d="M44 304h304v210a10 10 0 0 1-10 10H54a10 10 0 0 1-10-10z"/><path class="weld" d="M44 304h304M53 312v202h286V312"/><path class="gleam" d="M124 306h58L96 521H54a7 7 0 0 1-7-7v-22z"/>
+      <path class="edge-2" d="M380 28h356v516H380z"/><path class="edge-1" d="M380 28h351v516H380z"/><path class="edge-2" d="M380 28h346v516H380z"/><path class="paper" d="M380 28h341v516H380z"/>
+      <svg class="plate" x="399" y="46" width="304" height="304" viewBox="0 0 1024 1024"><image href="../kit/art/p1.webp" width="1024" height="1024"/></svg>
+      <g class="plate-words"><text x="399" y="384">Once upon a time, in a sky full of</text><text x="399" y="410">stars, there was one little star</text><text x="399" y="436">who shone just a bit brighter than</text><text x="399" y="462">the rest.</text></g>
+      <path class="gutter" d="M380 28h15v516h-15z"/>
+      <g class="curl"><path class="edge-1" d="M721 544V440L617 544z"/><path class="edge-2" d="M617 544L721 440C687 448 647 452 625 446 621 474 623 510 617 544z"/><path class="turned" d="M617 544L721 440C691 446 661 450 637 448 631 480 627 510 617 544z"/></g>
+    </svg>
+    <span>Ring the chime</span>
+  </button>
+  <div>
+    <h2>The chime meant<br> turn the page</h2>
+    <p>Some library books came with a cassette in a plastic sleeve. A narrator read, a melody ran along underneath, and when the chime rang you turned the page yourself. For a few minutes there was nothing else in the room.</p>
+    <p>StorySync brings back the narrator and the melody, and this time the narrator can be someone you love. Today's app marks the turn with a soft paper sound. The chime comes next.</p>
+  </div>
+</section>
+
+<section class="parents" data-house="3">
+  <img src="../kit/art/p6.webp" alt="A child in bed reaching out to a small bright star at the window" width="1024" height="1024">
+  <div>
+    <h2>For the <span class="one">grown-up</span> in the room</h2>
+    <p>Pictures and voices are made on your own device. The app asks for a grown-up before anything is shared, and the file keeps a note of whose voice it is and who said yes.</p>
+    <p>Delete a story while you are online, and its pictures, voices and link go too. A file you have already sent stays with whoever has it. There are no ads and no trackers.</p>
+  </div>
+</section>
+
+<section class="runs" data-house="5">
+  <h2>Where it runs</h2>
+  <dl>
+    <div><dt>Today</dt><dd><b>In your browser.</b> There is nothing to install. The app has two doors: a <a href="https://storysynchq.vercel.app/read" target="_blank" rel="noopener">Reader</a> and a <a href="https://storysynchq.vercel.app/studio" target="_blank" rel="noopener">Creator</a>.</dd></div>
+    <div><dt>Next</dt><dd><b>On the desktop.</b> Omarchy Linux first, then Windows and Mac. The dial on this page is a working sketch of how the two doors become one.</dd></div>
+    <div><dt>Either way</dt><dd><b>One file, <code>.storysync</code></b> It is a ZIP with a manifest, your pictures and your voices inside. The <a href="https://storysynchq.vercel.app/protocol" target="_blank" rel="noopener">format</a> is public and so is the <a href="https://github.com/Navigata1/storysynchq" target="_blank" rel="noopener">source</a>. No licence has been chosen yet.</dd></div>
+  </dl>
+</section>
+
+<section class="ending">
+  <div class="last">
+    <h2>The End</h2>
+    <div class="spill">
+    <p>Your turn. Photograph a drawing, read it aloud, send it to someone.</p>
+    <a class="big" href="https://storysynchq.vercel.app/studio" target="_blank" rel="noopener">Make your own</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <p>StorySync, a product of Island Development Crew.</p>
+  <nav aria-label="Footer">
+    <a href="https://storysynchq.vercel.app/read" target="_blank" rel="noopener">Reader</a>
+    <a href="https://storysynchq.vercel.app/studio" target="_blank" rel="noopener">Creator</a>
+    <a href="https://storysynchq.vercel.app/protocol" target="_blank" rel="noopener">Format</a>
+    <a href="https://github.com/Navigata1/storysynchq" target="_blank" rel="noopener">Source</a>
+  </nav>
+  <p>This page keeps nothing about you. A voice you record here goes when you close the tab.</p>
+</footer>
+
+<script src="../kit/engine.js"></script>
+<script src="../kit/story.js"></script>
+<script src="../kit/deck.js"></script>
+<script src="../kit/tape.js"></script>
+<script src="page.js"></script>
+</body>
+</html>
